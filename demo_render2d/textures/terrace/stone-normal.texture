@@ -1,0 +1,8 @@
+{
+  "PathTexture": [
+    "/textures/terrace/stone-normal.png"
+  ],
+  "UseMipmap": false,
+  "MinFilter": "NEAREST",
+  "MagFilter": "NEAREST"
+}

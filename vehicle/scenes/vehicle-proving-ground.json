@@ -42,6 +42,30 @@
           "LinearDamping": 0.01
         },
         {
+          "AudioBlendComponentType": "AudioBlendComponent",
+          "Parameters": [
+            { "Name": "RPM", "Initial": 1100 },
+            { "Name": "Load", "Initial": 0 }
+          ],
+          "Layers": [
+            {
+              "Source": "Engine idle",
+              "Curves": [
+                { "Parameter": "RPM", "Target": "Gain", "Keys": [{ "X": 1100, "Y": 1 }, { "X": 3500, "Y": 0 }] },
+                { "Parameter": "RPM", "Target": "Pitch", "Keys": [{ "X": 282.5, "Y": 0.25 }, { "X": 4520, "Y": 4 }] }
+              ]
+            },
+            {
+              "Source": "Engine load",
+              "Curves": [
+                { "Parameter": "RPM", "Target": "Gain", "Keys": [{ "X": 1100, "Y": 0 }, { "X": 3500, "Y": 1 }] },
+                { "Parameter": "Load", "Target": "Gain", "Keys": [{ "X": 0, "Y": 0.23 }, { "X": 1, "Y": 0.48 }] },
+                { "Parameter": "RPM", "Target": "Pitch", "Keys": [{ "X": 786, "Y": 0.15 }, { "X": 18340, "Y": 3.5 }] }
+              ]
+            }
+          ]
+        },
+        {
           "VehicleComponentType": "VehicleComponent",
           "Profile": "Simulation",
           "Keyboard": true,

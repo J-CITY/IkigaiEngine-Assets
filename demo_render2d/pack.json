@@ -1,0 +1,5 @@
+{
+  "id": "demo_render2d",
+  "platforms": ["windows", "linux", "macos"],
+  "requires": ["render2d"]
+}

@@ -1,0 +1,8 @@
+{
+  "PathTexture": [
+    "/textures/terrace/blossom.png"
+  ],
+  "UseMipmap": false,
+  "MinFilter": "NEAREST",
+  "MagFilter": "NEAREST"
+}

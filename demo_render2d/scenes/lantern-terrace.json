@@ -1,0 +1,992 @@
+{
+  "RenderPipeline": "/renderPipeline/vector-sdf.json",
+  "Objects": [
+    {
+      "Name": "Terrace camera",
+      "Id": 1,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "CameraComponentType": "CameraComponent",
+          "Mode": "PERSPECTIVE",
+          "Fov": 44,
+          "Near": 0.1,
+          "Far": 100,
+          "Size": 6,
+          "GeometryCulling": false,
+          "GeometryBVHCulling": false,
+          "LightCulling": false
+        },
+        {
+          "Camera2DComponentType": "Camera2DComponent",
+          "ReferenceHeight": 180,
+          "PixelPerfect": true,
+          "Ambient": {
+            "X": 0.7,
+            "Y": 0.72,
+            "Z": 0.92
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Ember sky",
+      "Id": 2,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/sunset.texture",
+          "Layer": -5
+        },
+        {
+          "ParallaxLayerComponentType": "ParallaxLayerComponent",
+          "Factor": {
+            "X": 0,
+            "Y": 0
+          },
+          "Speed": {
+            "X": 0,
+            "Y": 0
+          },
+          "RepeatX": true
+        }
+      ]
+    },
+    {
+      "Name": "Distant peaks",
+      "Id": 3,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/ridge.texture",
+          "Layer": -4
+        },
+        {
+          "ParallaxLayerComponentType": "ParallaxLayerComponent",
+          "Factor": {
+            "X": 0.18,
+            "Y": 0.18
+          },
+          "Speed": {
+            "X": -0.75,
+            "Y": 0
+          },
+          "RepeatX": true
+        }
+      ]
+    },
+    {
+      "Name": "Pine forest",
+      "Id": 4,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/forest.texture",
+          "Layer": -3
+        },
+        {
+          "ParallaxLayerComponentType": "ParallaxLayerComponent",
+          "Factor": {
+            "X": 0.42,
+            "Y": 0.42
+          },
+          "Speed": {
+            "X": -2,
+            "Y": 0
+          },
+          "RepeatX": true
+        }
+      ]
+    },
+    {
+      "Name": "Flowering cherry",
+      "Id": 5,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -74,
+            "Y": -6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/blossom.texture",
+          "Layer": -2,
+          "YSort": true
+        }
+      ]
+    },
+    {
+      "Name": "Lantern gate",
+      "Id": 6,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 20,
+            "Y": 4,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/gate.texture",
+          "Layer": -1,
+          "Lit": true,
+          "YSort": true
+        }
+      ]
+    },
+    {
+      "Name": "West lantern",
+      "Id": 7,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -103,
+            "Y": -19,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/lamp.texture",
+          "Layer": 1,
+          "Columns": 2,
+          "Frames": 2,
+          "FPS": 3
+        },
+        {
+          "Light2DComponentType": "Light2DComponent",
+          "Color": {
+            "X": 1,
+            "Y": 0.5,
+            "Z": 0.17
+          },
+          "Intensity": 1.6,
+          "Radius": 54,
+          "Height": 30.240000000000002
+        }
+      ]
+    },
+    {
+      "Name": "East lantern",
+      "Id": 8,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -38,
+            "Y": -11,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/lamp.texture",
+          "Layer": 1,
+          "Columns": 2,
+          "Frames": 2,
+          "FPS": 3
+        },
+        {
+          "Light2DComponentType": "Light2DComponent",
+          "Color": {
+            "X": 1,
+            "Y": 0.5,
+            "Z": 0.17
+          },
+          "Intensity": 1.6,
+          "Radius": 54,
+          "Height": 30.240000000000002
+        }
+      ]
+    },
+    {
+      "Name": "Temple lantern",
+      "Id": 9,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -6,
+            "Y": 7,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/lamp.texture",
+          "Layer": 1,
+          "Columns": 2,
+          "Frames": 2,
+          "FPS": 3
+        },
+        {
+          "Light2DComponentType": "Light2DComponent",
+          "Color": {
+            "X": 1,
+            "Y": 0.5,
+            "Z": 0.17
+          },
+          "Intensity": 1.6,
+          "Radius": 54,
+          "Height": 30.240000000000002
+        }
+      ]
+    },
+    {
+      "Name": "Hanging lamp",
+      "Id": 10,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 46,
+            "Y": 7,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/lamp.texture",
+          "Layer": 1,
+          "Columns": 2,
+          "Frames": 2,
+          "FPS": 3
+        },
+        {
+          "Light2DComponentType": "Light2DComponent",
+          "Color": {
+            "X": 1,
+            "Y": 0.5,
+            "Z": 0.17
+          },
+          "Intensity": 1.6,
+          "Radius": 54,
+          "Height": 30.240000000000002
+        }
+      ]
+    },
+    {
+      "Name": "Pillar shadow",
+      "Id": 11,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 39,
+            "Y": 15,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ShadowOccluder2DComponentType": "ShadowOccluder2DComponent",
+          "Closed": false,
+          "Points": [
+            {
+              "X": 0,
+              "Y": 0
+            },
+            {
+              "X": 0,
+              "Y": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Moonlight",
+      "Id": 12,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 100,
+            "Y": 27,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Light2DComponentType": "Light2DComponent",
+          "Color": {
+            "X": 0.46,
+            "Y": 0.65,
+            "Z": 1
+          },
+          "Intensity": 1.8,
+          "Radius": 96,
+          "Height": 53.760000000000005
+        }
+      ]
+    },
+    {
+      "Name": "Stone terrace",
+      "Id": 13,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -384,
+            "Y": 42,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "TileMapComponentType": "TileMapComponent",
+          "Texture": "/textures/terrace/masonry.texture",
+          "NormalMap": "/textures/terrace/stone-normal.texture",
+          "Lit": true,
+          "Columns": 2,
+          "Layer": 2,
+          "Width": 48,
+          "Height": 6,
+          "CellSize": {
+            "X": 16,
+            "Y": 16
+          },
+          "Tiles": [
+            {
+              "Frame": 0,
+              "Solid": true,
+              "Rules": [
+                {
+                  "Mask": 1,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 3,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 5,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 7,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 9,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 11,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 13,
+                  "Frame": 1
+                },
+                {
+                  "Mask": 15,
+                  "Frame": 1
+                }
+              ]
+            },
+            {
+              "Frame": 1,
+              "Cost": 3
+            }
+          ],
+          "Cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Collision": true
+        }
+      ]
+    },
+    {
+      "Name": "Token frame",
+      "Id": 14,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -115,
+            "Y": 69,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/rim.texture",
+          "Layer": 10,
+          "Size": {
+            "X": 58,
+            "Y": 18
+          }
+        },
+        {
+          "NineSliceComponentType": "NineSliceComponent",
+          "Margins": {
+            "X": 4,
+            "Y": 4,
+            "Z": 4,
+            "W": 4
+          }
+        },
+        {
+          "ParallaxLayerComponentType": "ParallaxLayerComponent",
+          "Factor": {
+            "X": 0,
+            "Y": 0
+          },
+          "Speed": {
+            "X": 0,
+            "Y": 0
+          },
+          "RepeatX": false
+        }
+      ]
+    },
+    {
+      "Name": "Sun tokens",
+      "Id": 15,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -115,
+            "Y": 69,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "Sprite2DComponentType": "Sprite2DComponent",
+          "Texture": "/textures/terrace/tokens.texture",
+          "Layer": 11
+        },
+        {
+          "ParallaxLayerComponentType": "ParallaxLayerComponent",
+          "Factor": {
+            "X": 0,
+            "Y": 0
+          },
+          "Speed": {
+            "X": 0,
+            "Y": 0
+          },
+          "RepeatX": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "PathTexture": [
+    "/textures/terrace/sunset.png"
+  ],
+  "UseMipmap": false,
+  "MinFilter": "NEAREST",
+  "MagFilter": "NEAREST"
+}

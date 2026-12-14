@@ -539,6 +539,24 @@
         "textures/vehicle/plume.png": "40bbccc05e3f57b63803ac612d3cfffbadd6dd2c519b5c7acf14353911a86863",
         "textures/vehicle/spray.png": "1b6ef5c1a16fa00f73dd8d8c2af61f7c1be29753335e93e0a792e0589013638a"
       }
+    },
+    "demo_render2d": {
+      "version": 1,
+      "sha256": "686da03a9b7cccaf4694d901e0690468aff03409a10a451ed79cb0a8dedb79b9",
+      "sizeBytes": 11697,
+      "driveFileId": "",
+      "files": {
+        "textures/terrace/blossom.png": "c7b52fe025e6327d1dd6e8967e820df51a3bab90c391b4e5fbe90ef4a65d2f3c",
+        "textures/terrace/forest.png": "b24faf882d38985eee94a46e17abd9b48c112a5231bf39a01ca416d5e4c65e8c",
+        "textures/terrace/gate.png": "f0e13ae9556e6c1e7edaa6ed4345efb8da5bcef982e9a2261d2e72c18d1e028d",
+        "textures/terrace/lamp.png": "9303cdbd7204df385bd7c8eca9491de76583997616291ed0d80d33b4ee5d6996",
+        "textures/terrace/masonry.png": "a2c1a4f9fe70d453b52814a6e64ae9b8a8367a9724e336048a861e4fbd94fc1a",
+        "textures/terrace/ridge.png": "b563677832dd8f909652b7c73b27240dead6d3942c08d2016220ca946fddfdef",
+        "textures/terrace/rim.png": "d66d202e9c7b18df394ff4b55ab6067838fcc71ec03205ac31c8bb72037a5c77",
+        "textures/terrace/stone-normal.png": "a72c80d326ee06be9196f25056e0dc3743eaca3c380e91f1b7d43ab01e85e425",
+        "textures/terrace/sunset.png": "fba905009660a9185ba010fb2de3298932317ebe8289c58275df2d6a9f232c3f",
+        "textures/terrace/tokens.png": "fe3a325ada76ff8e04ed51bce21c20331b2e77244c72057812fd89be993687a7"
+      }
     }
   }
 }

@@ -170,6 +170,17 @@
           ]
         },
         {
+          "SpeechComponentType": "SpeechComponent",
+          "AutoPlay": false,
+          "Voice": {
+            "Frequency": 1280,
+            "FrameMilliseconds": 9.0,
+            "Declination": 0.45,
+            "Waveform": "Triangle",
+            "TransitionSeconds": 0.035
+          }
+        },
+        {
           "FacialAnimationComponentType": "FacialAnimationComponent",
           "Clips": [
             {

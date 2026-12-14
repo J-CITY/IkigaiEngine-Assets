@@ -1,0 +1,5 @@
+{
+  "id": "render2d",
+  "platforms": ["*"],
+  "requires": []
+}

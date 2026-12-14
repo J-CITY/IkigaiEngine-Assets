@@ -1,0 +1,8 @@
+{
+  "PathTexture": [
+    "/textures/terrace/ridge.png"
+  ],
+  "UseMipmap": false,
+  "MinFilter": "NEAREST",
+  "MagFilter": "NEAREST"
+}

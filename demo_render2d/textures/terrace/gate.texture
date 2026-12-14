@@ -1,0 +1,8 @@
+{
+  "PathTexture": [
+    "/textures/terrace/gate.png"
+  ],
+  "UseMipmap": false,
+  "MinFilter": "NEAREST",
+  "MagFilter": "NEAREST"
+}

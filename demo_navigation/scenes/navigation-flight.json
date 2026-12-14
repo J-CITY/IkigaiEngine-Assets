@@ -1,0 +1,1329 @@
+{
+  "RenderPipeline": "/renderPipeline/migrated-lite.json",
+  "Objects": [
+    {
+      "Name": "Overview",
+      "Id": 1,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 13,
+            "Z": -16
+          },
+          "LocalRotation": {
+            "X": 39,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "CameraComponentType": "CameraComponent",
+          "Mode": "PERSPECTIVE",
+          "Fov": 46,
+          "Near": 0.1,
+          "Far": 80,
+          "Size": 5,
+          "GeometryCulling": false,
+          "GeometryBVHCulling": false,
+          "LightCulling": false
+        }
+      ]
+    },
+    {
+      "Name": "Key light",
+      "Id": 2,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -3,
+            "Y": 9,
+            "Z": -6
+          },
+          "LocalRotation": {
+            "X": 53,
+            "Y": 37,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "DirectionalLightType": "DirectionalLight",
+          "Color": {
+            "X": 1,
+            "Y": 0.91,
+            "Z": 0.78
+          },
+          "Intensity": 2.8,
+          "Distance": 40,
+          "CastShadows": true,
+          "ShadowFar": 38
+        }
+      ]
+    },
+    {
+      "Name": "Fill light",
+      "Id": 3,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -3,
+            "Y": 9,
+            "Z": -6
+          },
+          "LocalRotation": {
+            "X": 28,
+            "Y": -122,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "DirectionalLightType": "DirectionalLight",
+          "Color": {
+            "X": 0.63,
+            "Y": 0.79,
+            "Z": 1
+          },
+          "Intensity": 1.3,
+          "Distance": 40,
+          "CastShadows": false,
+          "ShadowFar": 38
+        }
+      ]
+    },
+    {
+      "Name": "Slate platform",
+      "Id": 4,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -0.28,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 18,
+            "Y": 0.56,
+            "Z": 10
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/ground.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flight volume",
+      "Id": 5,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 3,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "NavMeshComponentType": "NavMeshComponent",
+          "Mode": "Volume",
+          "Size": {
+            "X": 17,
+            "Y": 6,
+            "Z": 9
+          },
+          "CellSize": 0.5,
+          "Radius": 0.45
+        }
+      ]
+    },
+    {
+      "Name": "Fly over",
+      "Id": 6,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 1.45,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 2.9,
+            "Z": 10
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/ground.mat"
+          ]
+        },
+        {
+          "NavObstacleComponentType": "NavObstacleComponent",
+          "Size": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Signal",
+      "Id": 7,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 7,
+            "Y": 1,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "StimulusComponentType": "StimulusComponent",
+          "Team": 2,
+          "NoiseRadius": 18,
+          "Height": 0
+        }
+      ]
+    },
+    {
+      "Name": "Amber beacon",
+      "Id": 8,
+      "ParentId": 7,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.32,
+            "Y": 0.32,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/environment/sphere.obj"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "default"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Signal light",
+      "Id": 9,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 7,
+            "Y": 2,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "PointLightType": "PointLight",
+          "Color": {
+            "X": 1,
+            "Y": 0.45,
+            "Z": 0.08
+          },
+          "Intensity": 3,
+          "Constant": 1,
+          "Linear": 0.4,
+          "Quadratic": 1.4,
+          "CastShadows": false
+        }
+      ]
+    },
+    {
+      "Name": "Scout",
+      "Id": 10,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -7,
+            "Y": 1,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 90,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "PerceptionComponentType": "PerceptionComponent",
+          "Team": 1,
+          "Fov": 150,
+          "Range": 17,
+          "EyeHeight": 0,
+          "Hearing": 18,
+          "Memory": 1.5
+        },
+        {
+          "SteeringComponentType": "SteeringComponent",
+          "Mode": "FollowPath",
+          "UsePerception": true,
+          "Speed": 1.65,
+          "SlowRadius": 1,
+          "Tolerance": 0.65
+        }
+      ]
+    },
+    {
+      "Name": "Blue scout",
+      "Id": 11,
+      "ParentId": 10,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.45,
+            "Y": 0.45,
+            "Z": 0.45
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/environment/sphere.obj"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "default"
+          ],
+          "Materials": [
+            "/materials/physics-demo/blue.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Scout light",
+      "Id": 12,
+      "ParentId": 10,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0.8,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "PointLightType": "PointLight",
+          "Color": {
+            "X": 0.05,
+            "Y": 0.55,
+            "Z": 1
+          },
+          "Intensity": 3,
+          "Constant": 1,
+          "Linear": 0.4,
+          "Quadratic": 1.4,
+          "CastShadows": false
+        }
+      ]
+    },
+    {
+      "Name": "Border",
+      "Id": 13,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -8.6,
+            "Y": 0.03,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.12,
+            "Y": 0.06,
+            "Z": 9.6
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/blue.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Border",
+      "Id": 14,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 8.6,
+            "Y": 0.03,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.12,
+            "Y": 0.06,
+            "Z": 9.6
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/blue.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Border",
+      "Id": 15,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0.03,
+            "Z": -4.82
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 17.32,
+            "Y": 0.06,
+            "Z": 0.12
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/blue.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Border",
+      "Id": 16,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0.03,
+            "Z": 4.82
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 17.32,
+            "Y": 0.06,
+            "Z": 0.12
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/blue.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 17,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -8,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 18,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -7,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 19,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -6,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 20,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -5,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 21,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -4,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 22,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -3,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 23,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -2,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 24,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -1,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 25,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 26,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 1,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 27,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 2,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 28,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 3,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 29,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 4,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 30,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 5,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 31,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 32,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 7,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.15
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Distance mark",
+      "Id": 33,
+      "ParentId": -1,
+      "IsActive": true,
+      "IsVisible": true,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 8,
+            "Y": 0.04,
+            "Z": -4.55
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.06,
+            "Y": 0.08,
+            "Z": 0.32
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/physics-demo/unit-box.gltf"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Demo"
+          ],
+          "Materials": [
+            "/materials/physics-demo/amber.mat"
+          ]
+        }
+      ]
+    }
+  ]
+}
