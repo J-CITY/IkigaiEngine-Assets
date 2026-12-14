@@ -1,0 +1,14 @@
+newmtl bark
+Kd .5 .5 .5
+
+newmtl leaves
+Kd .5 .5 .5
+
+newmtl grass
+Kd .5 .5 .5
+
+newmtl stem
+Kd .5 .5 .5
+
+newmtl petal
+Kd .5 .5 .5
