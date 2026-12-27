@@ -19,8 +19,13 @@ The manifest records archive and file SHA-256 hashes. Entries marked `local`
 need a matching ZIP in the cache until an author publishes them to Drive.
 Use `--cache PATH` to share an offline archive directory.
 
-Authors can run `pack --all` to build ZIPs and `push --all` to build and upload
-them using the engine's rclone configuration. A list of pack IDs also works.
+Authors can connect Google Drive with `run.cmd utils/assets/sync_assets.py config`.
+The engine uses rclone from PATH or installs a verified copy in its local cache.
+Run `pack --all` to build ZIPs, then `push --all --dry-run` to check pending
+archives offline. Use `push --all` to upload the same verified ZIPs without
+repacking. Pass `--cache PATH` to use a prepared directory of individual ZIPs.
+Both commands accept a list of pack IDs. The directories `demo_adam`,
+`demo_time_ghost` and `game-animation-sample` stay local.
 Keep the Drive files readable by link and retain previous versions for old
 engine revisions. Commit `binaries.lock.json` after publication, push this
 repository, then update the submodule pointer in the engine.

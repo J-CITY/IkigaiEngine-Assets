@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import contextmanager
+import hashlib
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
@@ -59,7 +60,7 @@ def payload_path(base, name):
 
 def inventory(directory):
     files = {}
-    for path in content_packs.asset_files(directory):
+    for path in content_packs.asset_files(directory, for_drive=True):
         name = path.relative_to(directory).as_posix()
         if any(part.startswith(".") for part in Path(name).parts) or not binary(path):
             continue
@@ -78,7 +79,8 @@ def archive_path(cache, pack_id, entry):
 def build(cache, pack_id, previous):
     directory = PACKS / pack_id
     files = inventory(directory)
-    missing = set(previous.get("files", {})) - files.keys()
+    missing = {name for name in previous.get("files", {})
+               if name not in files and not content_packs.excluded_from_drive(name)}
     if missing:
         raise ValueError(f"{pack_id}: missing previously packed files, e.g. {min(missing)}. Install first.")
     if not files:
@@ -114,17 +116,55 @@ def build(cache, pack_id, previous):
         return previous if previous.get("sha256") == digest else entry
 
 
-def upload(archive):
+def checked_archive(cache, pack_id, entry):
+    if content_packs.excluded_from_drive(pack_id):
+        raise ValueError(f"{pack_id}: local-only pack")
+    archive = archive_path(cache, pack_id, entry)
+    if not archive.is_file() or content_packs.is_link(archive):
+        raise ValueError(f"Missing regular ZIP {archive}. Check --cache or run pack first.")
+    if archive.stat().st_size != entry["sizeBytes"] or drive.file_sha256(archive) != entry["sha256"]:
+        raise ValueError(f"Archive does not match binaries.lock.json: {archive.name}")
+    expected = entry["files"]
+    with zipfile.ZipFile(archive) as bundle:
+        names = bundle.namelist()
+        if set(names) != expected.keys() or len({n.casefold() for n in names}) != len(names):
+            raise ValueError(f"{pack_id}: archive entries differ from the manifest or collide")
+        for name in names:
+            if content_packs.excluded_from_drive(name):
+                raise ValueError(f"{pack_id}: local-only content in {name}. Run pack again.")
+            payload_path(PACKS / pack_id, name)
+            with bundle.open(name) as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != expected[name]:
+                    raise ValueError(f"{pack_id}: SHA-256 mismatch for {name}")
+    return archive
+
+
+def publish(cache, selected, manifest, dry_run):
+    # Check the entire batch before connecting. Never rebuild ZIPs from the author's working tree here.
+    entries = manifest["packs"]
+    pending = {}
+    for name in selected:
+        entry = entries.get(name)
+        if entry and not entry["driveFileId"]:
+            pending[name] = checked_archive(cache, name, entry)
+            print(f"Checked {pending[name].name} ({len(entry['files'])} files)")
+    if dry_run or not pending:
+        count = sum(len(entries[name]["files"]) for name in pending)
+        print(f"{len(pending)} archive(s) pending, {count} files. Nothing uploaded.")
+        return
+
     exe = drive.rclone_exe()
     config = drive.read_remote_config(ROOT)
     remote = drive.resolve_rclone_remote(exe, config)
     spec, extra = drive.rclone_target(drive.load_source(ROOT), config, remote)
     folder = spec.rstrip("/") + ("" if spec.endswith(":") else "/") + "pack-binaries"
-    drive.run_rclone(exe, ["copy", str(archive), folder, "--immutable", *extra])
-    file_id = drive.drive_file_id(exe, folder, extra, archive.name)
-    if not file_id:
-        raise RuntimeError(f"Cannot resolve Drive ID for {archive.name}")
-    return file_id
+    for name, archive in pending.items():
+        drive.run_rclone(exe, ["copy", str(archive), folder, "--immutable", *extra])
+        file_id = drive.drive_file_id(exe, folder, extra, archive.name)
+        if not file_id:
+            raise RuntimeError(f"Cannot resolve Drive ID for {archive.name}")
+        entries[name]["driveFileId"] = file_id
+        write_json(LOCK, manifest)
 
 
 def obtain(cache, pack_id, entry):
@@ -226,12 +266,18 @@ def main():
     parser.add_argument("packs", nargs="*", help="Pack IDs including their dependencies")
     parser.add_argument("--all", action="store_true", help="Select all packs")
     parser.add_argument("--cache", type=Path, default=CACHE, help="Local ZIP directory")
+    parser.add_argument("--dry-run", action="store_true", help="With push: verify pending ZIPs offline")
     args = parser.parse_args()
+    if args.dry_run and args.action != "push":
+        parser.error("--dry-run requires push")
     if args.all and args.packs:
         parser.error("Use either pack IDs or --all")
     if not args.packs and not args.all and args.action in ("install", "push"):
         parser.error("Specify pack IDs or --all")
-    packs = content_packs.read_packs(ROOT)
+    for_drive = args.action in ("pack", "push")
+    if for_drive and any(content_packs.excluded_from_drive(name) for name in args.packs):
+        parser.error("Local-only packs cannot be packaged or published")
+    packs = content_packs.read_packs(ROOT, for_drive=for_drive)
     selected = content_packs.resolve_packs(packs, args.packs or packs)
     tracked = set()
     if (PACKS / ".git").exists():
@@ -241,6 +287,8 @@ def main():
     if cache.is_relative_to(PACKS) or cache.is_relative_to(ROOT / "assets"):
         parser.error("Keep the archive cache outside resource roots")
     with exclusive():
+        if args.action == "push" and not LOCK.is_file():
+            raise ValueError("Missing binaries.lock.json. Run pack first.")
         manifest = drive.read_json(LOCK) if LOCK.exists() else {"schemaVersion": 1, "packs": {}}
         if manifest["schemaVersion"] != 1:
             raise ValueError("Unsupported binaries.lock.json schema")
@@ -249,18 +297,19 @@ def main():
             for path in entries.get(name, {}).get("files", {}):
                 if f"{name}/{path}".casefold() in tracked:
                     raise ValueError(f"Archive overlaps a Git file: {name}/{path}")
-        if args.action in ("pack", "push", "install"):
+        if args.action == "push":
+            publish(cache, selected, manifest, args.dry_run)
+            return
+        if args.action in ("pack", "install"):
             cache.mkdir(parents=True, exist_ok=True)
         failed = False
         for name in selected:
             entry = entries.get(name)
-            if args.action in ("pack", "push"):
+            if args.action == "pack":
                 entry = build(cache, name, entry or {})
                 if entry:
                     if any(f"{name}/{path}".casefold() in tracked for path in entry["files"]):
                         raise ValueError(f"{name}: binary files must be removed from the Git index before packing")
-                    if args.action == "push" and not entry["driveFileId"]:
-                        entry["driveFileId"] = upload(archive_path(cache, name, entry))
                     entries[name] = entry
                     write_json(LOCK, manifest)
             if not entry:
