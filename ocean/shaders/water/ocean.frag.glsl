@@ -30,7 +30,8 @@ vec2 foamCoordinates(vec2 point) {
     vec2 displacement = vec2(0);
     vec4 waves[3] = vec4[3](water_.WaveA, water_.WaveB, water_.WaveC);
     for (int i = 0; i < 3; ++i) {
-        displacement += normalize(waves[i].xy) * waves[i].z * cos(dot(point, waves[i].xy) + waves[i].w);
+        float phase = waterProfilePhase(dot(point, waves[i].xy) + waves[i].w, water_.Profile.x);
+        displacement += normalize(waves[i].xy) * waves[i].z * cos(phase);
     }
     return point + 0.58 * displacement;
 }
@@ -106,6 +107,8 @@ void main() {
     float breaking = smoothstep(.16, .85, crest);
     float receding = smoothstep(.18, .82, passedCrest) * smoothstep(-.08, .41, passedCrest - crest);
     float waveAir = water_.Weather.y * breakage * max(breaking, .65 * receding);
+    float compression = steepness * max(crest, 0.0) / (1.0 - water_.Profile.x * crest);
+    waveAir = max(waveAir, water_.Profile.y * smoothstep(.08, .35, compression));
     float hullAir = hullFroth(World.xz, smallFlakes * 2.0 - .65, length(fwidth(World.xz)));
     float air = max(waveAir, hullAir);
     // Lower aeration exposes only isolated white knots; dense breaking crests

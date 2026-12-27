@@ -1,0 +1,6 @@
+{
+  "PathTexture": ["/textures/surface/garden/rock.png"],
+  "UseMipmap": true,
+  "WrapS": "REPEAT",
+  "WrapT": "REPEAT"
+}

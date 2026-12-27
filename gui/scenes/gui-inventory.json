@@ -1,0 +1,557 @@
+{
+  "RenderPipeline": "/renderPipeline/vector-sdf.json",
+  "Objects": [
+    {"Name":"Camera","Id":1,"IsActive":true, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":-7},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"CameraComponentType":"class IKIGAI::ECS::CameraComponent","Mode":"PERSPECTIVE","Fov":60,"Near":0.1,"Far":100,"Size":5,"GeometryCulling":false,"GeometryBVHCulling":false,"LightCulling":false}
+    ]},
+    {"Name":"Viewport","Id":2,"IsActive":true, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorCanvasComponentType":"class IKIGAI::ECS::VectorCanvasComponent"},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":0,"Padding":{"X":0,"Y":0,"Z":0,"W":0}},"FillHeight":true},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":800,"Y":600},"Radii":{"X":0,"Y":0},"Order":-20},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Width":800,"Height":600},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":800,"Height":600,"Focusable":false},
+      {"ScrollViewComponentType":"class IKIGAI::ECS::ScrollViewComponent","Content":"Inventory"},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Page"},
+      {
+        "GuiThemeComponentType": "class IKIGAI::ECS::GuiThemeComponent",
+        "Styles": [
+          {
+            "Name": "Page",
+            "Color": {
+              "X": 0.038,
+              "Y": 0.053,
+              "Z": 0.082,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0,
+              "W": 1
+            }
+          },
+          {
+            "Name": "Title",
+            "Color": {
+              "X": 0.93,
+              "Y": 0.96,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 36
+          },
+          {
+            "Name": "Help",
+            "Color": {
+              "X": 0.7,
+              "Y": 0.77,
+              "Z": 0.88,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 15
+          },
+          {
+            "Name": "LanguageButton",
+            "Color": {
+              "X": 0.146,
+              "Y": 0.237,
+              "Z": 0.359,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0.16,
+              "Y": 0.21,
+              "Z": 0.38,
+              "W": 1
+            }
+          },
+          {
+            "Name": "LanguageName",
+            "Color": {
+              "X": 0.91,
+              "Y": 0.97,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 18
+          },
+          {
+            "Name": "Slot",
+            "Color": {
+              "X": 0.083,
+              "Y": 0.117,
+              "Z": 0.175,
+              "W": 1
+            }
+          },
+          {
+            "Name": "ItemName",
+            "Color": {
+              "X": 0.94,
+              "Y": 0.96,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 19
+          },
+          {
+            "Name": "ItemCount",
+            "Color": {
+              "X": 0.7,
+              "Y": 0.78,
+              "Z": 0.91,
+              "W": 1
+            },
+            "TextSize": 15
+          }
+        ],
+        "States": {
+          "Focus": {
+            "X": 0.26,
+            "Y": 0.34,
+            "Z": 0.52,
+            "W": 1
+          },
+          "Selected": {
+            "X": 0.08,
+            "Y": 0.305,
+            "Z": 0.3,
+            "W": 1
+          },
+          "Pressed": {
+            "X": 0.16,
+            "Y": 0.41,
+            "Z": 0.37,
+            "W": 1
+          },
+          "Hover": {
+            "X": 0.15,
+            "Y": 0.22,
+            "Z": 0.33,
+            "W": 1
+          }
+        },
+        "ContrastStates": {
+          "Focus": {
+            "X": 1,
+            "Y": 0.38,
+            "Z": 0.08,
+            "W": 1
+          },
+          "Hover": {
+            "X": 0.4,
+            "Y": 0.55,
+            "Z": 1,
+            "W": 1
+          },
+          "Selected": {
+            "X": 0.08,
+            "Y": 0.21,
+            "Z": 0.74,
+            "W": 1
+          },
+          "Disabled": {
+            "X": 0.34,
+            "Y": 0.34,
+            "Z": 0.34,
+            "W": 1
+          },
+          "Pressed": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          }
+        }
+      },
+      {"GuiLocaleComponentType":"class IKIGAI::ECS::GuiLocaleComponent","Catalog":"/locales/gui.json","Language":"ru","Fallback":"en"}
+    ]},
+    {"Name":"Inventory","Id":3,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Shrink":0}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":16,"Padding":{"X":20,"Y":92,"Z":20,"W":60}},"Breakpoints":[{"MinWidth":840,"Style":{"Direction":"Column","Align":"Stretch","Gap":20,"Padding":{"X":52,"Y":108,"Z":52,"W":60}}}]}
+    ]},
+    {"Name":"Header","Id":39,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Gap":12}}
+    ]},
+    {"Name":"Title","Id":4,"IsActive":true,"ParentId":39, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Инвентарь","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Title"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.title"},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Grow":1,"Basis":0}}
+    ]},
+    {"Name":"Language","Id":40,"IsActive":true,"ParentId":39, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Size":{"X":104,"Y":38},"Shrink":0}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Justify":"Center"}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":104,"Y":38},"Radii":{"X":12,"Y":12},"Order":0},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"LanguageButton"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"NextLanguage","Target":"Activate"}
+    ]},
+    {"Name":"Next language","Id":41,"IsActive":true,"ParentId":40, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"English","Order":4},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"language.next"},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"LanguageName"}
+    ]},
+    {"Name":"Instructions","Id":5,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Стрелки — навигация     Пробел — выбрать","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Help"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.help"}
+    ]},
+    {"Name":"Items","Id":6,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Grid":{"MinColumnWidth":144,"MinRowHeight":124},"Gap":12,"LineGap":12}},
+      {"GuiSelectionComponentType":"class IKIGAI::ECS::GuiSelectionComponent","Selected":"map"}
+    ]},
+    {"Name":"map","Id":100,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":true},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"ColumnSpan":2}}
+    ]},
+    {"Name":"Icon","Id":101,"IsActive":true,"ParentId":100, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 9 L 16 3 L 31 9 L 46 3 L 46 36 L 31 42 L 16 36 L 2 42 Z M 16 3 L 16 36 M 31 9 L 31 42 M 5 23 L 11 17 M 5 17 L 11 23 M 35 23 L 41 18 L 41 25","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":102,"IsActive":true,"ParentId":100, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Карта долины","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.map"}
+    ]},
+    {"Name":"Quantity","Id":103,"IsActive":true,"ParentId":100, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"1","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"1"}}
+    ]},
+    {"Name":"Mark","Id":104,"IsActive":true,"ParentId":100, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"gem","Id":105,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":106,"IsActive":true,"ParentId":105, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 4 16 L 14 5 L 34 5 L 44 16 L 24 43 Z M 4 16 L 44 16 M 14 5 L 17 16 L 24 43 L 31 16 L 34 5 M 17 16 L 24 5 L 31 16","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.61,"Y":0.77,"Z":1,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":107,"IsActive":true,"ParentId":105, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Лунный камень","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.gem"}
+    ]},
+    {"Name":"Quantity","Id":108,"IsActive":true,"ParentId":105, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"3","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"3"}}
+    ]},
+    {"Name":"Mark","Id":109,"IsActive":true,"ParentId":105, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"leaf","Id":110,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":111,"IsActive":true,"ParentId":110, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 5 42 L 34 13 M 12 35 Q 3 8 42 4 Q 40 44 12 35 Z M 19 28 L 19 17 M 24 23 L 35 23","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.67,"Y":0.87,"Z":0.44,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":112,"IsActive":true,"ParentId":110, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Мята","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.leaf"}
+    ]},
+    {"Name":"Quantity","Id":113,"IsActive":true,"ParentId":110, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"12","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"12"}}
+    ]},
+    {"Name":"Mark","Id":114,"IsActive":true,"ParentId":110, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"potion","Id":115,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":116,"IsActive":true,"ParentId":115, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 16 3 L 32 3 L 32 9 L 16 9 Z M 19 9 L 19 16 C 0 23 7 45 24 44 C 41 45 48 23 29 16 L 29 9 M 10 29 Q 16 24 24 29 Q 31 34 38 29 M 18 36 L 20 37","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":1,"Y":0.56,"Z":0.57,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":117,"IsActive":true,"ParentId":115, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Эликсир","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.potion"}
+    ]},
+    {"Name":"Quantity","Id":118,"IsActive":true,"ParentId":115, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"4","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"4"}}
+    ]},
+    {"Name":"Mark","Id":119,"IsActive":true,"ParentId":115, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"star","Id":120,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":121,"IsActive":true,"ParentId":120, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 23 4 L 28 18 L 42 23 L 28 28 L 23 42 L 18 28 L 4 23 L 18 18 Z M 37 3 L 37 11 M 33 7 L 41 7 M 8 34 L 8 42 M 4 38 L 12 38","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.8,"Y":0.63,"Z":1,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":122,"IsActive":true,"ParentId":120, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Звёздная пыль","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.star"}
+    ]},
+    {"Name":"Quantity","Id":123,"IsActive":true,"ParentId":120, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"8","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"8"}}
+    ]},
+    {"Name":"Mark","Id":124,"IsActive":true,"ParentId":120, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"key","Id":125,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":126,"IsActive":true,"ParentId":125, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 21 22 L 5 38 L 10 43 L 14 39 L 18 42 L 22 38 L 19 35 L 22 32 L 25 35 L 29 31 L 26 28 L 29 25 C 46 29 50 5 33 4 C 24 3 18 12 21 22 Z M 32 13 L 35 10 L 38 13 L 35 16 Z","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":1,"Y":0.76,"Z":0.43,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":127,"IsActive":true,"ParentId":125, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Медный ключ","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.key"}
+    ]},
+    {"Name":"Quantity","Id":128,"IsActive":true,"ParentId":125, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"2","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"2"}}
+    ]},
+    {"Name":"Mark","Id":129,"IsActive":true,"ParentId":125, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"book","Id":130,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":131,"IsActive":true,"ParentId":130, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 9 4 L 40 4 L 40 43 L 10 43 Q 3 43 6 36 L 6 9 Q 6 5 9 4 Z M 6 38 Q 6 34 11 34 L 40 34 M 14 4 L 14 34 M 21 14 L 33 14 M 21 21 L 30 21","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":132,"IsActive":true,"ParentId":130, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Дневник","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.book"}
+    ]},
+    {"Name":"Quantity","Id":133,"IsActive":true,"ParentId":130, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"1","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"1"}}
+    ]},
+    {"Name":"Mark","Id":134,"IsActive":true,"ParentId":130, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"mushroom","Id":135,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":136,"IsActive":true,"ParentId":135, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 3 23 Q 6 3 24 3 Q 42 3 45 23 Q 24 31 3 23 Z M 18 26 L 15 41 Q 24 45 33 41 L 30 26 M 13 18 L 16 15 M 24 10 L 26 10 M 34 17 L 35 19","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.61,"Y":0.77,"Z":1,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":137,"IsActive":true,"ParentId":135, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Белый гриб","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.mushroom"}
+    ]},
+    {"Name":"Quantity","Id":138,"IsActive":true,"ParentId":135, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"5","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"5"}}
+    ]},
+    {"Name":"Mark","Id":139,"IsActive":true,"ParentId":135, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"sun","Id":140,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":141,"IsActive":true,"ParentId":140, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 24 4 L 39 12 L 42 28 L 31 42 L 15 42 L 5 29 L 9 13 Z M 9 13 L 18 17 L 24 4 M 18 17 L 15 30 L 5 29 M 15 30 L 31 42 L 34 23 L 18 17 M 34 23 L 39 12","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.67,"Y":0.87,"Z":0.44,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":142,"IsActive":true,"ParentId":140, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Янтарь","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.sun"}
+    ]},
+    {"Name":"Quantity","Id":143,"IsActive":true,"ParentId":140, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"6","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"6"}}
+    ]},
+    {"Name":"Mark","Id":144,"IsActive":true,"ParentId":140, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"shell","Id":145,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":146,"IsActive":true,"ParentId":145, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 17 40 L 3 17 Q 2 11 10 12 Q 10 5 18 7 Q 24 0 30 7 Q 38 5 38 12 Q 46 11 45 17 L 31 40 Z M 10 12 L 20 40 M 18 7 L 23 40 M 30 7 L 25 40 M 38 12 L 28 40","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":1,"Y":0.56,"Z":0.57,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":147,"IsActive":true,"ParentId":145, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Ракушка","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.shell"}
+    ]},
+    {"Name":"Quantity","Id":148,"IsActive":true,"ParentId":145, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"7","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"7"}}
+    ]},
+    {"Name":"Mark","Id":149,"IsActive":true,"ParentId":145, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"berry","Id":150,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":151,"IsActive":true,"ParentId":150, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 23 26 C 23 12 4 12 4 26 C 4 40 23 40 23 26 Z M 23 31 C 24 17 44 17 44 31 C 44 45 23 45 23 31 Z M 13 16 L 27 3 L 33 21 M 28 4 Q 45 1 44 13 Q 31 16 28 4 Z","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":0.8,"Y":0.63,"Z":1,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":152,"IsActive":true,"ParentId":150, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Ягоды","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.berry"}
+    ]},
+    {"Name":"Quantity","Id":153,"IsActive":true,"ParentId":150, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"9","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"9"}}
+    ]},
+    {"Name":"Mark","Id":154,"IsActive":true,"ParentId":150, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]},
+    {"Name":"feather","Id":155,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":140,"Y":124},"Radii":{"X":15,"Y":15},"Order":1},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Slot"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Icon","Id":156,"IsActive":true,"ParentId":155, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":13,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 4 44 L 33 15 M 10 38 L 12 22 L 30 4 Q 49 1 42 18 L 36 24 L 28 24 L 32 28 L 23 37 Z M 18 30 L 18 23","Filled":false,"StrokeWidth":2.7,"StrokeColor":{"X":1,"Y":0.76,"Z":0.43,"W":1},"Join":1,"Cap":1,"Order":3}
+    ]},
+    {"Name":"Name","Id":157,"IsActive":true,"ParentId":155, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":70,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Перо","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemName"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"item.feather"}
+    ]},
+    {"Name":"Quantity","Id":158,"IsActive":true,"ParentId":155, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":16,"Y":97,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"2","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"ItemCount"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"inventory.count","Arguments":{"count":"2"}}
+    ]},
+    {"Name":"Mark","Id":159,"IsActive":true,"ParentId":155, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":98,"Y":18,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M 2 10 L 9 17 L 22 3","Filled":false,"StrokeWidth":4,"StrokeColor":{"X":0.35,"Y":0.91,"Z":0.77,"W":1},"Cap":1,"Join":1,"Order":5}
+    ]}
+  ]
+}

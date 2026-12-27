@@ -10,6 +10,7 @@
 //   Without RAY_QUERY: DDGI at the probe position along the ray direction, the rest from the environment.
 // Screen hits and invalid probes are copied. Output alpha is the SP_KIND_* of the source (screenProbeMath.glsl).
 #include "../../raytracing/frame.glsl"
+#include "../../render/lib/pbrAlbedo.glsl"
 #include "../../raytracing/ddgiSample.glsl"
 #include "screenProbeSettings.glsl"
 #include "screenProbeMath.glsl"
@@ -97,7 +98,7 @@ bool spTraceClosest(vec3 origin,vec3 dir,float maxDistance,out vec3 radiance,out
     if(dot(n,dir)>0)n=-n;
     vec3 p=origin+distance*dir;
     vec2 uv=t.UV01.xy*b.x+t.UV01.zw*b.y+t.UV2.xy*b.z;
-    vec3 albedo=pow(max(t.Albedo.rgb*textureLod(RTAlbedoMaps[nonuniformEXT(albedoSlot)],uv,0).rgb,vec3(0)),vec3(2.2));
+    vec3 albedo=pbrLinearAlbedo(textureLod(RTAlbedoMaps[nonuniformEXT(albedoSlot)],uv,0).rgb,t.Albedo.rgb);
     float roughness=clamp(t.Properties.x,.04,1);
     float metallic=clamp(t.Properties.y,0,1);
     vec3 emissive=max(vec3(t.Properties.zw,t.UV2.z),vec3(0));

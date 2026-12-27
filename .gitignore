@@ -1,6 +1,8 @@
 /.installed/
 /.install-*/
 /.sync.lock
+/demo_adam/
+/demo_time_ghost/
 __pycache__/
 *.pyc
 .DS_Store

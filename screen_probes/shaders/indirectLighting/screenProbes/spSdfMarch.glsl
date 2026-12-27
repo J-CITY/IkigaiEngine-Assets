@@ -1,6 +1,9 @@
 // World-space voxel centers are packed with X and Y in the atlas column and Z in the row.
 // The final row contains the world-space origin, voxel spacing, and baked material table.
-layout(set=0,binding=16) uniform sampler2D SdfAtlas;
+#ifndef SP_SDF_BINDING
+#define SP_SDF_BINDING 16
+#endif
+layout(set=0,binding=SP_SDF_BINDING) uniform sampler2D SdfAtlas;
 const int SP_SDF_MAX_STEPS=96;
 const float SP_SDF_MAX_RANGE=128.0;
 const int SP_SDF_MAX_REGIONS=8;

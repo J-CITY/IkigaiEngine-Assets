@@ -2,36 +2,49 @@
   "$schema": "../../../../assets/engine/ui/view.schema.json",
   "version": 1,
   "id": "render_pipeline_editor",
-  "title": "Render Pipeline",
+  "title": "Render Graph Editor",
   "initiallyOpen": false,
-  "initialSize": [1120, 720],
+  "initialSize": [1320, 800],
   "controller": { "backend": "native", "name": "render_pipeline_editor" },
   "children": [
     {
       "type": "row", "id": "file_bar", "children": [
-        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "pipeline.path" } },
-        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "pipeline.open" } },
-        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "pipeline.reload" } }
+        {"type": "inputText", "id": "path", "label": "Asset", "value": {"bind": "pipeline.path"}, "enabled": {"bind": "pipeline.available"}},
+        {"type": "button", "id": "open", "label": "Open", "onClick": {"command": "pipeline.open"}, "enabled": {"bind": "pipeline.available"}},
+        {"type": "button", "id": "active", "label": "Active", "onClick": {"command": "pipeline.active"}, "enabled": {"bind": "pipeline.available"}},
+        {"type": "button", "id": "new", "label": "New", "onClick": {"command": "pipeline.new"}, "enabled": {"bind": "pipeline.available"}},
+        {"type": "button", "id": "reload", "label": "Reload", "onClick": {"command": "pipeline.reload"}, "enabled": {"bind": "pipeline.reloadable"}}
       ]
     },
     {
       "type": "row", "id": "toolbar", "children": [
-        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "pipeline.save" } },
-        { "type": "button", "id": "validate", "label": "Validate", "onClick": { "command": "pipeline.validate" } },
-        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "pipeline.undo" } },
-        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "pipeline.redo" } }
+        {"type": "button", "id": "save", "label": "Save", "onClick": {"command": "pipeline.save"}, "enabled": {"bind": "pipeline.editable"}},
+        {"type": "button", "id": "saveAs", "label": "Save As", "onClick": {"command": "pipeline.saveAs"}, "enabled": {"bind": "pipeline.editable"}},
+        {"type": "button", "id": "undo", "label": "Undo", "onClick": {"command": "pipeline.undo"}, "enabled": {"bind": "pipeline.canUndo"}},
+        {"type": "button", "id": "redo", "label": "Redo", "onClick": {"command": "pipeline.redo"}, "enabled": {"bind": "pipeline.canRedo"}},
+        {"type": "button", "id": "validate", "label": "Validate", "onClick": {"command": "pipeline.validate"}, "enabled": {"bind": "pipeline.editable"}},
+        {"type": "button", "id": "fit", "label": "Fit", "onClick": {"command": "pipeline.fit"}, "enabled": {"bind": "pipeline.editable"}},
+        {"type": "button", "id": "layout", "label": "Arrange", "onClick": {"command": "pipeline.layout"}, "enabled": {"bind": "pipeline.editable"}},
+        {"type": "button", "id": "applyGraph", "label": "Apply graph", "onClick": {"command": "pipeline.applyGraph"}, "enabled": {"bind": "pipeline.canApply"}},
+        {"type": "button", "id": "apply", "label": "Apply settings", "onClick": {"command": "pipeline.apply"}, "enabled": {"bind": "pipeline.canApply"}}
       ]
     },
     { "type": "text", "id": "status", "value": { "bind": "pipeline.status" } },
     {
-      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.24,
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.17,
       "children": [
         { "type": "custom", "id": "sections", "widget": "pipeline.sections" },
         {
-          "type": "split", "id": "details_and_schedule", "direction": "vertical", "ratio": 0.74,
+          "type": "split", "id": "graph_and_details", "direction": "horizontal", "ratio": 0.70,
           "children": [
-            { "type": "custom", "id": "details", "widget": "pipeline.details" },
-            { "type": "custom", "id": "schedule", "widget": "pipeline.schedule" }
+            {
+              "type": "split", "id": "graph_and_schedule", "direction": "vertical", "ratio": 0.70,
+              "children": [
+                { "type": "custom", "id": "canvas", "widget": "pipeline.canvas" },
+                { "type": "custom", "id": "schedule", "widget": "pipeline.schedule" }
+              ]
+            },
+            { "type": "custom", "id": "details", "widget": "pipeline.details" }
           ]
         }
       ]

@@ -1,0 +1,13 @@
+{
+  "ShaderPath": "/shaders/render/portable/tonemapExposure.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOBloomStrength": 0.08,
+    "data_UBOGamma": 2.2,
+    "data_UBOCurve": { "X": 0.0, "Y": 0.0, "Z": 0.0, "W": 0.0 }
+  }
+}

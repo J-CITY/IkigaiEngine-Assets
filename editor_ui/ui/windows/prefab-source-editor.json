@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "prefab_source_editor",
+  "title": "Prefab Editor",
+  "initiallyOpen": false,
+  "initialSize": [950, 660],
+  "controller": { "backend": "native", "name": "prefab_source_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "prefab.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "prefab.path" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "prefab.open" } },
+        { "type": "button", "id": "reload", "label": "Reload source", "onClick": { "command": "prefab.reload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "actions", "children": [
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "prefab.save" } },
+        { "type": "button", "id": "copy", "label": "Save As", "onClick": { "command": "prefab.saveAs" } },
+        { "type": "button", "id": "validate", "label": "Validate", "onClick": { "command": "prefab.validate" } },
+        { "type": "button", "id": "instances", "label": "Reload Instances", "onClick": { "command": "prefab.reloadInstances" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "prefab.undo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "prefab.redo" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "prefab.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.32,
+      "children": [
+        { "type": "custom", "id": "hierarchy", "widget": "prefab.hierarchy" },
+        { "type": "custom", "id": "fields", "widget": "prefab.fields" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ShaderPath": "/shaders/render/portable/vegetation.shader",
+  "IsDeferred": true,
+  "BackfaceCulling": true,
+  "PbrLayers": {
+    "Version": 1,
+    "AlphaMode": "Opaque",
+    "Layers": [
+      {
+        "AlbedoMap": "/textures/meadow/terrain/grass_path_2_diff.texture",
+        "Color": {
+          "X": 0.88,
+          "Y": 0.78,
+          "Z": 0.64,
+          "W": 1
+        },
+        "Roughness": 1,
+        "NormalMap": "/textures/meadow/terrain/grass_path_2_nor_gl.texture",
+        "OrmMap": "/textures/meadow/terrain/grass_path_2_arm.texture",
+        "HeightMap": "/textures/meadow/terrain/grass_path_2_disp.texture",
+        "NormalStrength": 1.18
+      }
+    ]
+  },
+  "Uniforms": {}
+}

@@ -1,0 +1,15 @@
+{
+  "ShaderPath": "/shaders/weather/foliageTaa.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOHistoryWeight": 0.85,
+    "data_UBODepthThreshold": 0.002,
+    "data_UBOJitter": { "X": 0.0, "Y": 0.0 },
+    "data_UBOStability": { "X": 0.075, "Y": 0.9, "Z": 1.25, "W": 0.68 },
+    "data_UBOCoverage": { "X": 0.85, "Y": 3.0 }
+  }
+}

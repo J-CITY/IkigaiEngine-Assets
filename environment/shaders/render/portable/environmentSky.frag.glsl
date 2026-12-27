@@ -38,5 +38,28 @@ return color;
 }
 vec3 rotateY(vec3 d,float angle) {float c=cos(angle),s=sin(angle);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 
-void main() {Color=texture(Scene,UV);float surfaceDepth=texture(Depth,UV).r; if(surfaceDepth<.999999) { Color.rgb=environmentFog(Color.rgb,worldPosition(UV,surfaceDepth),engine_UBO.ViewPos); return; }
-vec3 ray=normalize(worldPosition(UV,1)-engine_UBO.ViewPos);Color=vec4(environmentEnabled()?environmentSky(ray):textureLod(Environment,ray,0).rgb,1);}
+#include "../lib/waterOptics.glsl"
+void main() {
+    vec4 optics = engine_Environment.WaterOptics;
+    vec2 uv = underwaterUV(UV, optics.w);
+    Color = texture(Scene, uv);
+    float surfaceDepth = texture(Depth, uv).r;
+    vec3 eye = engine_UBO.ViewPos;
+    bool sky = surfaceDepth >= .999999;
+    vec3 world = worldPosition(uv, sky ? 1.0 : surfaceDepth);
+    float path = 0.0;
+    if (optics.y > 0.0 || (!sky && optics.z > 0.0)) {
+        float endDepth = opticalWaterLevel(world.xz) - world.y;
+        if (optics.y > 0.0) {
+            path = underwaterLength(eye, world - eye, endDepth);
+        }
+        if (!sky && optics.z > 0.0) Color.rgb = waterCaustics(Color.rgb, world, endDepth, optics.z);
+    }
+    if (sky) {
+        vec3 ray = normalize(world - eye);
+        Color = vec4(environmentEnabled() ? environmentSky(ray) : textureLod(Environment, ray, 0).rgb, 1);
+        if (path > 0.0) Color.rgb = underwaterScatter(Color.rgb, path);
+    } else {
+        Color.rgb = environmentFogPath(Color.rgb, world, eye, path);
+    }
+}

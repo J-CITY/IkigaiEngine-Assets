@@ -4,6 +4,7 @@
     "*"
   ],
   "requires": [
-    "environment"
+    "environment",
+    "post"
   ]
 }

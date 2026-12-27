@@ -1,0 +1,7 @@
+{
+  "ShaderPath": "/shaders/relay/arena.shader",
+  "DepthTest": true,
+  "DepthWriting": true,
+  "BackfaceCulling": false,
+  "Uniforms": {}
+}

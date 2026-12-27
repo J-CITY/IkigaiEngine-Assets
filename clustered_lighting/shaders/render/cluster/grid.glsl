@@ -1,4 +1,5 @@
 #include "../lib/rasterLights.glsl"
+#include "../lib/rectEmitter.glsl"
 layout(std140, set=0, binding=32) uniform ClusterParams {
     vec4 Grid;  // tiles X/Y, depth slices, 32-bit words per cell
     float NearPlane;
@@ -8,7 +9,7 @@ layout(std140, set=0, binding=32) uniform ClusterParams {
 } engine_ClusterParams;
 
 bool boundedLight(Light light) {
-    return (light.type == 0 || light.type == 2) && light.radius > 0.0 && !isinf(light.radius);
+    return (light.type == 0 || light.type == 2 || light.type == RECT_LIGHT) && light.radius > 0.0 && !isinf(light.radius);
 }
 
 uint maskOffset(uvec3 cell) {

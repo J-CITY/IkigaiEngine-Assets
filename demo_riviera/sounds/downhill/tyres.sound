@@ -1,0 +1,11 @@
+{
+  "Type": "SOUND",
+  "Volume": 1,
+  "InitialGain": 0,
+  "State": "PLAY",
+  "Pan": 0,
+  "Is3D": false,
+  "IsLooped": true,
+  "Bus": "SFX",
+  "PathSoundSource": "/sounds/downhill/tyres.wav"
+}

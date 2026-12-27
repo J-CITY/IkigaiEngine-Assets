@@ -1,0 +1,45 @@
+{
+  "##parent": "/materials/render/optics/geometry.mat",
+  "##patch": [
+    {
+      "op": "add",
+      "path": "/IsDeferred",
+      "value": true
+    },
+    {
+      "op": "replace",
+      "path": "/Uniforms/data_UBOu_Albedo",
+      "value": {
+        "X": 0.21,
+        "Y": 0.32,
+        "Z": 0.31,
+        "W": 1
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/Uniforms/data_UBOu_Roughness",
+      "value": 0.21
+    },
+    {
+      "op": "replace",
+      "path": "/Uniforms/data_UBOu_Metallic",
+      "value": 0.2
+    },
+    {
+      "op": "replace",
+      "path": "/Uniforms/optics_FilmStrength",
+      "value": 1.0
+    },
+    {
+      "op": "replace",
+      "path": "/Uniforms/optics_FilmThickness",
+      "value": 445.0
+    },
+    {
+      "op": "replace",
+      "path": "/Uniforms/optics_FilmIOR",
+      "value": 1.58
+    }
+  ]
+}

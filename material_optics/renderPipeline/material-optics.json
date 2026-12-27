@@ -1,0 +1,230 @@
+{
+  "##parent": "/renderPipeline/migrated.json",
+  "##patch": [
+    {
+      "op": "replace",
+      "path": "/Name",
+      "value": "MaterialOptics"
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "SurfaceLight",
+        "Size": "RENDER",
+        "Scale": 1,
+        "History": false,
+        "Resource": {
+          "Width": 0,
+          "Height": 0,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "LINEAR",
+          "MagFilter": "LINEAR"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "Scattered",
+        "Size": "RENDER",
+        "Scale": 1,
+        "History": false,
+        "Resource": {
+          "Width": 0,
+          "Height": 0,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "LINEAR",
+          "MagFilter": "LINEAR"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "ScatterX",
+        "Size": "RENDER",
+        "Scale": 1,
+        "History": false,
+        "Resource": {
+          "Width": 0,
+          "Height": 0,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "LINEAR",
+          "MagFilter": "LINEAR"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "OpaqueScene",
+        "Size": "RENDER",
+        "Scale": 1,
+        "History": false,
+        "Resource": {
+          "Width": 0,
+          "Height": 0,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "LINEAR",
+          "MagFilter": "LINEAR"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/FrameBuffers/-",
+      "value": {
+        "Name": "OpticalLighting",
+        "Textures": [
+          "SurfaceLight",
+          "Scattered"
+        ],
+        "Depth": ""
+      }
+    },
+    {
+      "op": "add",
+      "path": "/FrameBuffers/-",
+      "value": {
+        "Name": "ScatterX",
+        "Textures": [
+          "ScatterX"
+        ],
+        "Depth": ""
+      }
+    },
+    {
+      "op": "add",
+      "path": "/FrameBuffers/-",
+      "value": {
+        "Name": "OpaqueScene",
+        "Textures": [
+          "OpaqueScene"
+        ],
+        "Depth": ""
+      }
+    },
+    {
+      "op": "test",
+      "path": "/Stages/3/Name",
+      "value": "Geometry"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/3/Material",
+      "value": "/materials/render/optics/geometry.mat"
+    },
+    {
+      "op": "test",
+      "path": "/Stages/8/Name",
+      "value": "Lighting"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/8/Material",
+      "value": "/materials/render/optics/lighting.mat"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/8/FrameBuffer",
+      "value": "OpticalLighting"
+    },
+    {
+      "op": "add",
+      "path": "/Stages/8/Uniforms/MotionParameters",
+      "value": "Velocity"
+    },
+    {
+      "op": "test",
+      "path": "/Stages/12/Name",
+      "value": "Transparent"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/12/Material",
+      "value": "/materials/render/optics/transparent.mat"
+    },
+    {
+      "op": "add",
+      "path": "/Stages/12/Uniforms/OpaqueScene",
+      "value": "OpaqueScene"
+    },
+    {
+      "op": "add",
+      "path": "/Stages/12/Uniforms/OpaqueSurface",
+      "value": "Roughness"
+    },
+    {
+      "op": "add",
+      "path": "/Stages/12",
+      "value": {
+        "Name": "CaptureOpaque",
+        "Draw": "QUAD",
+        "Material": "/materials/render/portable/copy.mat",
+        "FrameBuffer": "OpaqueScene",
+        "Uniforms": {
+          "Scene": "Composed"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Stages/9",
+      "value": {
+        "Name": "DiffusionHorizontal",
+        "Draw": "QUAD",
+        "Material": "/materials/render/optics/diffusionHorizontal.mat",
+        "FrameBuffer": "ScatterX",
+        "Uniforms": {
+          "ScatterInput": "Scattered",
+          "Roughness": "Roughness",
+          "Normals": "Normals"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Stages/10",
+      "value": {
+        "Name": "DiffusionVertical",
+        "Draw": "QUAD",
+        "Material": "/materials/render/optics/diffusionVertical.mat",
+        "FrameBuffer": "Lighting",
+        "Uniforms": {
+          "ScatterInput": "ScatterX",
+          "Roughness": "Roughness",
+          "Normals": "Normals",
+          "Unfiltered": "Scattered",
+          "SurfaceLight": "SurfaceLight",
+          "MotionParameters": "Velocity"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    }
+  ]
+}

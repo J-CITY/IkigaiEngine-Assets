@@ -1,0 +1,7 @@
+{
+  "##parent": "/renderPipeline/migrated.json",
+  "##patch": [
+    { "op": "replace", "path": "/Name", "value": "ProjectedDecals" },
+    { "op": "add", "path": "/ProjectedDecals", "value": { "Enabled": true } }
+  ]
+}

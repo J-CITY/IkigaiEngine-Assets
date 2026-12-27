@@ -340,7 +340,7 @@
         "MinFilter": "LINEAR",
         "MagFilter": "LINEAR"
       },
-      "Size": "RENDER"
+      "Size": "DISPLAY"
     },
     {
       "Name": "DepthHistory",

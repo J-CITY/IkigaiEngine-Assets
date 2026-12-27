@@ -15,6 +15,7 @@ layout(std430,set=0,binding=1) readonly buffer Lights { Light lights[]; } engine
 layout(std140,set=0,binding=5) uniform ShadowData {
 mat4 Matrices[11]; vec4 CascadeSplits; vec4 LightIndices;
 vec4 PointPositionRange; vec4 Settings;
+vec4 CascadeFilter; vec4 Penumbra; vec4 ShadowPages[16];
 } engine_ShadowData;
 layout(location=0) in vec2 UV; layout(location=1) in vec3 World; layout(location=2) in mat3 TBN;
 layout(location=5) in vec4 PreviousClip;
@@ -52,13 +53,13 @@ float visibility=0;
 for(int y=-1;y<=1;++y) for(int x=-1;x<=1;++x) visibility+=step(depth-engine_ShadowData.Settings.x,texture(atlas,clamp(uv+vec2(x,y)*texel,low,high)).r);
 return visibility/9;
 }
-float shadowFor(int index,vec3 p) {
+#define IKIGAI_SHADOW engine_ShadowData
+#include "../lib/cascadedShadow.glsl"
+#undef IKIGAI_SHADOW
+
+float shadowFor(int index,vec3 p,vec3 n) {
 if(index==int(engine_ShadowData.LightIndices.x)) {
-float depth=viewDepth(p); int c=0;
-if(depth>engine_ShadowData.CascadeSplits.x)c=1;
-if(depth>engine_ShadowData.CascadeSplits.y)c=2;
-if(depth>engine_ShadowData.CascadeSplits.z)c=3;
-return shadowPCF(c,p,DirectionalShadow,vec2(c%2,c/2),vec2(2));
+return directionalVisibility(p,n);
 }
 if(index==int(engine_ShadowData.LightIndices.y)) return shadowPCF(4,p,SpotShadow,vec2(0),vec2(1));
 if(index==int(engine_ShadowData.LightIndices.z)) {
@@ -78,7 +79,7 @@ float nv=clamp(dot(n,v),.0001,1.0);vec3 f0=mix(vec3(.04),albedo.rgb,albedo.a);
 vec3 f=f0+(max(vec3(1-rough),f0)-f0)*pow(1-nv,5);
 vec2 brdf=texture(BrdfLut,vec2(nv,rough)).rg;weight=f0*brdf.x+brdf.y;
 diffuse=texture(Irradiance,n).rgb*albedo.rgb*(1-f)*(1-albedo.a)*ao;
-specular=textureLod(Prefilter,reflect(-v,n),rough*float(textureQueryLevels(Prefilter)-1)).rgb*weight*ao;
+specular=textureLod(Prefilter,reflect(-v,n),rough*floor(log2(float(textureSize(Prefilter,0).x)))).rgb*weight*ao;
 }
 
 layout(set=0,binding=7) uniform sampler2D u_MetallicMap;
@@ -87,11 +88,12 @@ layout(set=0,binding=14) uniform sampler2D u_AmbientOcclusionMap;
 layout(set=0,binding=15) uniform sampler2D u_HeightMap;
 #include "../lib/pbrLayers.glsl"
 #include "../lib/surfaceWeather.glsl"
+#include "../lib/rectLight.glsl"
 void main() { surfaceCoverage(UV);
 
 PbrSurface surface=EvaluatePbrSurface(UV);
 if(PbrDiscard(surface.opacity)) discard;
-vec3 p=World,n=normalize(TBN*surface.normal);
+vec3 p=World,n=pbrWorldNormal(surface.normal);
 if(!gl_FrontFacing) n=-n;
 surfaceWeather(surface.color,surface.roughness,n,World);
 vec4 sampleColor=vec4(surface.color,surface.opacity);
@@ -106,6 +108,10 @@ bool affected=light.type==3 ? all(lessThanEqual(abs(p-light.pos),abs(vec3(light.
 if(affected) result+=a.rgb*light.color*light.intensity*surface.ao;
 continue;
 }
+if (light.type == RECT_LIGHT) {
+    result += rectLighting(light, p, n, v, a, rough);
+    continue;
+}
 if(light.type<0||light.type>2) continue;
 vec3 delta=light.pos-p; float distance=max(length(delta),1e-4);
 vec3 l=light.type==1?normalize(-light.forward):delta/distance;
@@ -119,7 +125,7 @@ float k=(rough+1)*(rough+1)/8;
 float geometry=(nv/max(nv*(1-k)+k,1e-5))*(nl/max(nl*(1-k)+k,1e-5));
 vec3 fresnel=f0+(1-f0)*pow(1-hv,5);
 vec3 spec=distribution*geometry*fresnel/max(4*nv*nl,1e-5);
-float shadow=shadowFor(i,p);
+float shadow=shadowFor(i,p,n);
 if(light.type==1 && environmentIsSunLight(i)) shadow*=environmentCloudShadow(p,l);
 
 result+=((1-fresnel)*a.rgb*(1-a.a)/3.14159265+spec)*nl*environmentSurfaceLight(p,light.type,i,light.color*light.intensity)*attenuation*shadow;

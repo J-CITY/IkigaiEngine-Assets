@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "particle_editor",
+  "title": "Particle Editor",
+  "initiallyOpen": false,
+  "initialSize": [1120, 710],
+  "controller": { "backend": "native", "name": "particle_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "particle.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "particle.path" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "particle.open" } },
+        { "type": "button", "id": "new2D", "label": "New 2D", "onClick": { "command": "particle.new2D" } },
+        { "type": "button", "id": "new3D", "label": "New 3D", "onClick": { "command": "particle.new3D" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "particle.reload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "actions", "children": [
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "particle.save" } },
+        { "type": "button", "id": "copy", "label": "Save As", "onClick": { "command": "particle.saveAs" } },
+        { "type": "custom", "id": "browse", "widget": "particle.browse" },
+        { "type": "button", "id": "apply", "label": "Apply to selected", "onClick": { "command": "particle.apply" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "particle.undo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "particle.redo" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "particle.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.52,
+      "children": [
+        { "type": "custom", "id": "properties", "widget": "particle.properties" },
+        { "type": "custom", "id": "preview", "widget": "particle.preview" }
+      ]
+    }
+  ]
+}

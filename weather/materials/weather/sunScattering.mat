@@ -1,0 +1,15 @@
+{
+  "ShaderPath": "/shaders/weather/sunScattering.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOMaxDistance": 30.0,
+    "data_UBODensity": 0.005,
+    "data_UBOAnisotropy": 0.74,
+    "data_UBOStrength": 0.8,
+    "data_UBOSamples": 32
+  }
+}

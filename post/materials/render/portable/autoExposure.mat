@@ -1,0 +1,19 @@
+{
+  "ShaderPath": "/shaders/render/portable/autoExposure.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOMode": 2,
+    "data_UBOExposure": 1.0,
+    "data_UBOCompensation": 0.0,
+    "data_UBOMinEV100": -6.0,
+    "data_UBOMaxEV100": 16.0,
+    "data_UBOSpeedUp": 3.0,
+    "data_UBOSpeedDown": 1.0,
+    "data_UBOLowPercent": 0.02,
+    "data_UBOHighPercent": 0.98
+  }
+}

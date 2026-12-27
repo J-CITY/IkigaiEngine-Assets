@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "play_controls",
+  "title": "Play Controls",
+  "initiallyOpen": true,
+  "controller": { "backend": "native", "name": "play_controls" },
+  "children": [
+    { "type": "button", "id": "start", "label": "Play (F5)", "visible": { "bind": "play.editing" }, "enabled": { "bind": "play.canStart" }, "onClick": { "command": "play.start" } },
+    {
+      "type": "row", "id": "runtime", "visible": { "bind": "play.running" }, "children": [
+        { "type": "button", "id": "stop", "label": "Stop (F5)", "enabled": { "bind": "play.canStop" }, "onClick": { "command": "play.stop" } },
+        { "type": "button", "id": "pause", "label": "Pause", "enabled": { "bind": "play.canPause" }, "onClick": { "command": "play.pause" } },
+        { "type": "button", "id": "resume", "label": "Resume", "enabled": { "bind": "play.canResume" }, "onClick": { "command": "play.resume" } },
+        { "type": "button", "id": "step", "label": "Step", "enabled": { "bind": "play.canResume" }, "onClick": { "command": "play.step" } }
+      ]
+    }
+  ]
+}

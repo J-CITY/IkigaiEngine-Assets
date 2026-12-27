@@ -1,0 +1,19 @@
+{
+  "ShaderPath": "/shaders/render/portable/vegetation.shader",
+  "IsDeferred": true,
+  "BackfaceCulling": false,
+  "PbrLayers": {
+    "Version": 1,
+    "AlphaMode": "Masked",
+    "AlphaCutoff": 0.4,
+    "Layers": [
+      {
+        "AlbedoMap": "/textures/meadow/litter-1.texture",
+        "NormalMap": "/textures/meadow/litter-0.texture",
+        "NormalStrength": 0.65,
+        "Roughness": 0.9
+      }
+    ]
+  },
+  "Uniforms": {}
+}

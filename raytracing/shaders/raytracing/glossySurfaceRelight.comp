@@ -38,7 +38,7 @@ void main() {
     // Visibility depends on the light and the surface sample, so every view bin shares one shadow query.
     for(int i=0;i<engine_Lights.lights.length();++i) {
         Light light=engine_Lights.lights[i];
-        if(light.type<0||light.type>2||light.intensity<=0)continue;
+        if(!rtDirectLightEnabled(light))continue;
         vec3 l;
         float distance;
         float attenuation=rtLightAttenuation(light,p,l,distance);

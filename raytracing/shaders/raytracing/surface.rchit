@@ -3,6 +3,7 @@
 #extension GL_GOOGLE_include_directive : require
 #extension GL_EXT_nonuniform_qualifier : require
 #include "surface.glsl"
+#include "../render/lib/pbrAlbedo.glsl"
 layout(location=0) rayPayloadInEXT SurfacePayload hit;
 hitAttributeEXT vec2 bary;
 struct Triangle {vec4 P0,P1,P2,N0,N1,N2,Albedo,Properties,UV01,UV2;};
@@ -20,7 +21,7 @@ void main() {
     hit.N=normalize(n);if(dot(hit.N,gl_WorldRayDirectionEXT)>0)hit.N=-hit.N;
     hit.P=gl_WorldRayOriginEXT+gl_HitTEXT*gl_WorldRayDirectionEXT;hit.T=gl_HitTEXT;
     vec2 uv=t.UV01.xy*b.x+t.UV01.zw*b.y+t.UV2.xy*b.z;
-    hit.Albedo=pow(max(t.Albedo.rgb*textureLod(RTAlbedoMaps[nonuniformEXT(albedoSlot)],uv,0).rgb,vec3(0)),vec3(2.2));
+    hit.Albedo=pbrLinearAlbedo(textureLod(RTAlbedoMaps[nonuniformEXT(albedoSlot)],uv,0).rgb,t.Albedo.rgb);
     hit.Roughness=clamp(t.Properties.x,.04,1);hit.Metallic=clamp(t.Properties.y,0,1);
     hit.Emissive=max(vec3(t.Properties.zw,t.UV2.z),vec3(0));
 }

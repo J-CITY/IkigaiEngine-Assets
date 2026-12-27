@@ -1,0 +1,18 @@
+{
+  "ShaderPath": "/shaders/render/portable/groundScattering.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBODensity": 0.0,
+    "data_UBOBaseHeight": 0.0,
+    "data_UBOFalloff": 0.15,
+    "data_UBOMaxDistance": 80.0,
+    "data_UBOAnisotropy": 0.4,
+    "data_UBOScatteringAlbedo": 0.8,
+    "data_UBOSamples": 12,
+    "data_UBOAmbient": { "X": 0.12, "Y": 0.14, "Z": 0.16 }
+  }
+}

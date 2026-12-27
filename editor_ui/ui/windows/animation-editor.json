@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "animation_editor",
+  "title": "Animation Editor",
+  "initiallyOpen": true,
+  "initialSize": [940, 670],
+  "controller": { "backend": "native", "name": "animation_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "timeline.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "timeline.path" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "timeline.open" } },
+        { "type": "button", "id": "new", "label": "New", "onClick": { "command": "timeline.new" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "timeline.reload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "actions", "children": [
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "timeline.save" } },
+        { "type": "button", "id": "saveAs", "label": "Save As", "onClick": { "command": "timeline.saveAs" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "timeline.undo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "timeline.redo" } }
+      ]
+    },
+    {
+      "type": "row", "id": "playback", "children": [
+        { "type": "button", "id": "play", "label": "Play / Pause", "onClick": { "command": "timeline.play" } },
+        { "type": "button", "id": "stop", "label": "Stop", "onClick": { "command": "timeline.stop" } },
+        { "type": "button", "id": "copy", "label": "Copy", "onClick": { "command": "timeline.copy" } },
+        { "type": "button", "id": "paste", "label": "Paste", "onClick": { "command": "timeline.paste" } },
+        { "type": "button", "id": "delete", "label": "Delete keys", "onClick": { "command": "timeline.delete" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "timeline.status" } },
+    { "type": "custom", "id": "transport", "widget": "timeline.transport" },
+    {
+      "type": "row", "id": "rangeActions", "enabled": { "bind": "timeline.rangeActionsEnabled" }, "children": [
+        { "type": "button", "id": "rangeStart", "label": "Go to start", "onClick": { "command": "timeline.rangeStart" } },
+        { "type": "button", "id": "addRange", "label": "Add range", "onClick": { "command": "timeline.addRange" } },
+        { "type": "button", "id": "removeRange", "label": "Remove range", "enabled": { "bind": "timeline.hasSelectedRange" }, "onClick": { "command": "timeline.removeRange" } }
+      ]
+    },
+    { "type": "custom", "id": "ranges", "widget": "timeline.ranges" },
+    { "type": "custom", "id": "tracks", "widget": "timeline.tracks" }
+  ]
+}

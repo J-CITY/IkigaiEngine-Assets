@@ -13,6 +13,7 @@ float radius; float padding0; float padding1; float padding2; };
 layout(std430,set=0,binding=1) readonly buffer Lights { Light lights[]; } engine_Lights;
 layout(std140,set=0,binding=5) uniform CurrentShadow {
 mat4 Matrices[4]; vec4 CascadeSplits; vec4 PositionRange; vec4 Settings; vec4 LightInfo;
+vec4 CascadeFilter; vec4 Penumbra; vec4 ShadowPages[16];
 } engine_CurrentShadow;
 layout(location=0) in vec2 UV;
 layout(location=0) out vec4 Color;
@@ -74,24 +75,25 @@ for(int y=-1;y<=1;++y) for(int x=-1;x<=1;++x) visibility+=step(depth-engine_Curr
 return visibility/9;
 }
 
-float shadowFor(int index,vec3 p) {
+#define IKIGAI_SHADOW engine_CurrentShadow
+#include "../lib/cascadedShadow.glsl"
+#undef IKIGAI_SHADOW
+
+float shadowFor(int index,vec3 p,vec3 n) {
 if(engine_CurrentShadow.LightInfo.z<.5) return 1;
 int type=int(engine_CurrentShadow.LightInfo.y);
 if(type==1) {
-float depth=viewDepth(p);int c=0;
-if(depth>engine_CurrentShadow.CascadeSplits.x)c=1;
-if(depth>engine_CurrentShadow.CascadeSplits.y)c=2;
-if(depth>engine_CurrentShadow.CascadeSplits.z)c=3;
-return shadowPCF(c,p,DirectionalShadow,vec2(c%2,c/2),vec2(2));
+return directionalVisibility(p,n);
 }
 if(type==2) return shadowPCF(0,p,SpotShadow,vec2(0),vec2(1));
 return pointVisibility(p);
 }
 float shadowSurface(int index,vec3 p,vec3 n) {
-return shadowFor(index,p+(int(engine_CurrentShadow.LightInfo.y)==0?n*max(point_UBO.NormalBias,0):vec3(0)));
+return shadowFor(index,p+(int(engine_CurrentShadow.LightInfo.y)==0?n*max(point_UBO.NormalBias,0):vec3(0)),n);
 }
 
 layout(set=0,binding=20) uniform sampler2D RTVisibility;
+#include "../lib/rectLight.glsl"
 void main() {
 float d=texture(Depth,UV).r; if(d>=0.999999) { Color=vec4(0); return; }
 vec3 p=worldPosition(UV,d),n=normalize(texture(Normals,UV).xyz);
@@ -99,6 +101,12 @@ vec4 a=texture(Albedo,UV); float rough=texture(Roughness,UV).r;
 vec3 v=normalize(engine_UBO.ViewPos-p),result=vec3(0);
 int i=int(engine_CurrentShadow.LightInfo.x); {
 Light light=engine_Lights.lights[i];
+if (light.type == RECT_LIGHT) {
+    vec4 visibility = texture(RTVisibility, UV);
+    float mask = engine_CurrentShadow.LightInfo.z > 0.5 && visibility.a > 0.5 ? visibility.r : 1.0;
+    Color = vec4(rectLighting(light, p, n, v, a, rough) * mask, 0);
+    return;
+}
 vec3 delta=light.pos-p; float distance=max(length(delta),1e-4);
 vec3 l=light.type==1?normalize(-light.forward):delta/distance;
 float attenuation=light.type==1?1:1/max(light.constant+light.linear*distance+light.quadratic*distance*distance,1e-4);

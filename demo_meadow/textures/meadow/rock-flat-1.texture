@@ -1,0 +1,11 @@
+{
+  "PathTexture": [
+    "/textures/meadow/rock-flat-1.png"
+  ],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 8,
+  "WrapS": "CLAMP_TO_EDGE",
+  "WrapT": "CLAMP_TO_EDGE"
+}

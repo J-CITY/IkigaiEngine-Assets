@@ -1,0 +1,41 @@
+{
+  "ShaderPath": "/shaders/render/optics/geometry.shader",
+  "DepthTest": true,
+  "DepthWriting": true,
+  "BackfaceCulling": true,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOu_Albedo": {
+      "X": 1,
+      "Y": 1,
+      "Z": 1,
+      "W": 1
+    },
+    "data_UBOu_TextureTiling": {
+      "X": 1,
+      "Y": 1
+    },
+    "data_UBOu_TextureOffset": {
+      "X": 0,
+      "Y": 0
+    },
+    "data_UBOu_Metallic": 0.0,
+    "data_UBOu_Roughness": 0.6,
+    "data_UBOu_DecalChannels": 0.0,
+    "data_UBOu_EnableNormalMapping": false,
+    "optics_ClearCoat": 0.0,
+    "optics_CoatRoughness": 0.14,
+    "optics_ToonBands": 0.0,
+    "optics_Rim": 0.18,
+    "optics_ShadowLevel": 0.25,
+    "optics_Anisotropy": 0.0,
+    "optics_Rotation": 0.0,
+    "optics_ScatterStrength": 0.0,
+    "optics_ScatterRadius": 0.025,
+    "optics_FilmStrength": 0.0,
+    "optics_FilmThickness": 350.0,
+    "optics_FilmIOR": 1.4,
+    "optics_UseThicknessMap": 0.0
+  }
+}

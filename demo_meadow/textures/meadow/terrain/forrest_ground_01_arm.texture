@@ -1,0 +1,9 @@
+{
+  "PathTexture": ["/textures/meadow/terrain/forrest_ground_01_arm.jpg"],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 11,
+  "WrapS": "REPEAT",
+  "WrapT": "REPEAT"
+}

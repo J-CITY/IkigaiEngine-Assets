@@ -1,0 +1,11 @@
+{
+  "PathTexture": [
+    "/textures/meadow/beech-1.png"
+  ],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 12,
+  "WrapS": "REPEAT",
+  "WrapT": "MIRRORED_REPEAT"
+}

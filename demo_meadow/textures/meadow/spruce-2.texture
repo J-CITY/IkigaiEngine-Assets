@@ -1,0 +1,11 @@
+{
+  "PathTexture": [
+    "/textures/meadow/spruce-2.png"
+  ],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 11,
+  "WrapS": "CLAMP_TO_EDGE",
+  "WrapT": "CLAMP_TO_EDGE"
+}

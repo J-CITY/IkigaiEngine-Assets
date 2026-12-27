@@ -1,0 +1,16 @@
+{
+  "ShaderPath": "/shaders/render/portable/sunContact.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOContact": {
+      "X": 0.25,
+      "Y": 0.085,
+      "Z": 0.55,
+      "W": 24
+    }
+  }
+}

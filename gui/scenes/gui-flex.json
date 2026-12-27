@@ -1,0 +1,496 @@
+{
+  "RenderPipeline": "/renderPipeline/vector-sdf.json",
+  "Objects": [
+    {"Name":"Camera","Id":1,"IsActive":true, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":-7},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"CameraComponentType":"class IKIGAI::ECS::CameraComponent","Mode":"PERSPECTIVE","Fov":60,"Near":0.1,"Far":100,"Size":5,"GeometryCulling":false,"GeometryBVHCulling":false,"LightCulling":false}
+    ]},
+    {"Name":"Viewport","Id":2,"IsActive":true, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorCanvasComponentType":"class IKIGAI::ECS::VectorCanvasComponent"},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":0,"Padding":{"X":0,"Y":0,"Z":0,"W":0}},"FillHeight":true},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":800,"Y":600},"Radii":{"X":0,"Y":0},"Order":-20},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Width":800,"Height":600},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":800,"Height":600,"Focusable":false},
+      {"ScrollViewComponentType":"class IKIGAI::ECS::ScrollViewComponent","Content":"Settings"},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Page"},
+      {
+        "GuiThemeComponentType": "class IKIGAI::ECS::GuiThemeComponent",
+        "Styles": [
+          {
+            "Name": "Page",
+            "Color": {
+              "X": 0.038,
+              "Y": 0.053,
+              "Z": 0.082,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0,
+              "W": 1
+            }
+          },
+          {
+            "Name": "Card",
+            "Color": {
+              "X": 0.088,
+              "Y": 0.118,
+              "Z": 0.172,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0.04,
+              "Y": 0.055,
+              "Z": 0.09,
+              "W": 1
+            },
+            "Gap": 18,
+            "Padding": {
+              "X": 24,
+              "Y": 24,
+              "Z": 24,
+              "W": 24
+            }
+          },
+          {
+            "Name": "Title",
+            "Color": {
+              "X": 0.93,
+              "Y": 0.96,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 36
+          },
+          {
+            "Name": "AudioHeading",
+            "Color": {
+              "X": 0.26,
+              "Y": 0.91,
+              "Z": 0.76,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0.12,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 25
+          },
+          {
+            "Name": "InterfaceHeading",
+            "Color": {
+              "X": 0.56,
+              "Y": 0.72,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 0.86,
+              "Z": 0.17,
+              "W": 1
+            },
+            "TextSize": 25
+          },
+          {
+            "Name": "Label",
+            "Color": {
+              "X": 0.93,
+              "Y": 0.96,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 18
+          },
+          {
+            "Name": "Control",
+            "Color": {
+              "X": 0.26,
+              "Y": 0.38,
+              "Z": 0.5,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0.73,
+              "Y": 0.77,
+              "Z": 0.87,
+              "W": 1
+            }
+          },
+          {
+            "Name": "Thumb",
+            "Color": {
+              "X": 0.26,
+              "Y": 0.91,
+              "Z": 0.76,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0.12,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            }
+          },
+          {
+            "Name": "Mark",
+            "Color": {
+              "X": 0.56,
+              "Y": 0.72,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 0.86,
+              "Z": 0.17,
+              "W": 1
+            }
+          },
+          {
+            "Name": "Help",
+            "Color": {
+              "X": 0.7,
+              "Y": 0.77,
+              "Z": 0.88,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 15
+          },
+          {
+            "Name": "LanguageButton",
+            "Color": {
+              "X": 0.146,
+              "Y": 0.237,
+              "Z": 0.359,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 0.16,
+              "Y": 0.21,
+              "Z": 0.38,
+              "W": 1
+            }
+          },
+          {
+            "Name": "LanguageName",
+            "Color": {
+              "X": 0.91,
+              "Y": 0.97,
+              "Z": 1,
+              "W": 1
+            },
+            "Contrast": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1,
+              "W": 1
+            },
+            "TextSize": 18
+          }
+        ],
+        "States": {
+          "Focus": {
+            "X": 0.85,
+            "Y": 0.53,
+            "Z": 0.11,
+            "W": 1
+          },
+          "Selected": {
+            "X": 0.18,
+            "Y": 0.34,
+            "Z": 0.58,
+            "W": 1
+          }
+        },
+        "ContrastStates": {
+          "Focus": {
+            "X": 1,
+            "Y": 0.38,
+            "Z": 0.08,
+            "W": 1
+          },
+          "Hover": {
+            "X": 0.4,
+            "Y": 0.55,
+            "Z": 1,
+            "W": 1
+          },
+          "Selected": {
+            "X": 0.08,
+            "Y": 0.21,
+            "Z": 0.74,
+            "W": 1
+          },
+          "Disabled": {
+            "X": 0.34,
+            "Y": 0.34,
+            "Z": 0.34,
+            "W": 1
+          },
+          "Pressed": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          }
+        }
+      },
+      {"VariableContextComponentType":"class IKIGAI::ECS::VariableContextComponent","Variables":{"ShowHints":{"Type":"Bool","Default":{"Type":"Bool","Bool":true}}}},
+      {"GuiLocaleComponentType":"class IKIGAI::ECS::GuiLocaleComponent","Catalog":"/locales/gui.json","Language":"ru","Fallback":"en"}
+    ]},
+    {"Name":"Settings","Id":3,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Shrink":0}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":16,"Padding":{"X":20,"Y":92,"Z":20,"W":60}},"Breakpoints":[{"MinWidth":840,"Style":{"Direction":"Column","Align":"Stretch","Gap":20,"Padding":{"X":52,"Y":108,"Z":52,"W":60}}}]}
+    ]},
+    {"Name":"Header","Id":39,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Gap":12}}
+    ]},
+    {"Name":"Title","Id":4,"IsActive":true,"ParentId":39, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Настройки","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Title"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.title"},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Grow":1,"Basis":0}}
+    ]},
+    {"Name":"Language","Id":40,"IsActive":true,"ParentId":39, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Size":{"X":104,"Y":38},"Shrink":0}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Justify":"Center"}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":104,"Y":38},"Radii":{"X":12,"Y":12},"Order":0},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"LanguageButton"},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":100,"Height":38,"Focusable":true},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"NextLanguage","Target":"Activate"}
+    ]},
+    {"Name":"Next language","Id":41,"IsActive":true,"ParentId":40, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"English","Order":4},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"language.next"},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"LanguageName"}
+    ]},
+    {"Name":"Sections","Id":5,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":16,"Padding":{"X":0,"Y":0,"Z":0,"W":0}},"Breakpoints":[{"MinWidth":680,"Style":{"Direction":"Row","Align":"Stretch","Gap":20,"Padding":{"X":0,"Y":0,"Z":0,"W":0}}}]}
+    ]},
+    {"Name":"Audio","Id":6,"IsActive":true,"ParentId":5, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch"}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":310,"Y":240},"Radii":{"X":18,"Y":18},"Order":-5},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Card"}
+    ]},
+    {"Name":"Mixer","Id":7,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Звук","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"AudioHeading"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.audio"}
+    ]},
+    {"Name":"Общая громкость","Id":8,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":12,"Padding":{"X":6,"Y":4,"Z":6,"W":4}}}
+    ]},
+    {"Name":"Label","Id":9,"IsActive":true,"ParentId":8, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Общая громкость","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Label"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"Property","Reference":{"Target":{"ObjectId":10,"Component":"SliderComponent"},"Property":"Value"},"Target":"Percent"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.master"}
+    ]},
+    {"Name":"Slider","Id":10,"IsActive":true,"ParentId":8, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":180,"Y":16},"Radii":{"X":8,"Y":8},"Color":{"X":1,"Y":1,"Z":1,"W":0.66},"Order":1},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":180,"Height":16,"Focusable":true},
+      {"SliderComponentType":"class IKIGAI::ECS::SliderComponent","Step":0.05,"Value":1,"Thumb":"Thumb"},
+      {"GuiAnimationComponentType":"class IKIGAI::ECS::GuiAnimationComponent","Bindings":[{"Event":"FocusIn","Property":"Opacity","Keys":[{"Time":0.12,"Value":1}]},{"Event":"FocusOut","Property":"Opacity","Keys":[{"Time":0.12,"Value":0.66}]}]},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Control"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"BusVolume","Bus":"Master","Target":"Slider"}
+    ]},
+    {"Name":"Thumb","Id":11,"IsActive":true,"ParentId":10, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}}
+    ]},
+    {"Name":"Knob","Id":12,"IsActive":true,"ParentId":11, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-12,"Y":-4,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":24,"Y":24},"Radii":{"X":12,"Y":12},"Order":2},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Thumb"}
+    ]},
+    {"Name":"Музыка","Id":13,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":12,"Padding":{"X":6,"Y":4,"Z":6,"W":4}}}
+    ]},
+    {"Name":"Label","Id":14,"IsActive":true,"ParentId":13, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Музыка","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Label"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"Property","Reference":{"Target":{"ObjectId":15,"Component":"SliderComponent"},"Property":"Value"},"Target":"Percent"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.music"}
+    ]},
+    {"Name":"Slider","Id":15,"IsActive":true,"ParentId":13, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":180,"Y":16},"Radii":{"X":8,"Y":8},"Color":{"X":1,"Y":1,"Z":1,"W":0.66},"Order":1},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":180,"Height":16,"Focusable":true},
+      {"SliderComponentType":"class IKIGAI::ECS::SliderComponent","Step":0.05,"Value":1,"Thumb":"Thumb"},
+      {"GuiAnimationComponentType":"class IKIGAI::ECS::GuiAnimationComponent","Bindings":[{"Event":"FocusIn","Property":"Opacity","Keys":[{"Time":0.12,"Value":1}]},{"Event":"FocusOut","Property":"Opacity","Keys":[{"Time":0.12,"Value":0.66}]}]},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Control"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"BusVolume","Bus":"Music","Target":"Slider"}
+    ]},
+    {"Name":"Thumb","Id":16,"IsActive":true,"ParentId":15, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}}
+    ]},
+    {"Name":"Knob","Id":17,"IsActive":true,"ParentId":16, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-12,"Y":-4,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":24,"Y":24},"Radii":{"X":12,"Y":12},"Order":2},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Thumb"}
+    ]},
+    {"Name":"Эффекты","Id":18,"IsActive":true,"ParentId":6, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch","Gap":12,"Padding":{"X":6,"Y":4,"Z":6,"W":4}}}
+    ]},
+    {"Name":"Label","Id":19,"IsActive":true,"ParentId":18, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Эффекты","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Label"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"Property","Reference":{"Target":{"ObjectId":20,"Component":"SliderComponent"},"Property":"Value"},"Target":"Percent"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.effects"}
+    ]},
+    {"Name":"Slider","Id":20,"IsActive":true,"ParentId":18, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":180,"Y":16},"Radii":{"X":8,"Y":8},"Color":{"X":1,"Y":1,"Z":1,"W":0.66},"Order":1},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":180,"Height":16,"Focusable":true},
+      {"SliderComponentType":"class IKIGAI::ECS::SliderComponent","Step":0.05,"Value":1,"Thumb":"Thumb"},
+      {"GuiAnimationComponentType":"class IKIGAI::ECS::GuiAnimationComponent","Bindings":[{"Event":"FocusIn","Property":"Opacity","Keys":[{"Time":0.12,"Value":1}]},{"Event":"FocusOut","Property":"Opacity","Keys":[{"Time":0.12,"Value":0.66}]}]},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Control"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"BusVolume","Bus":"SFX","Target":"Slider"}
+    ]},
+    {"Name":"Thumb","Id":21,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}}
+    ]},
+    {"Name":"Knob","Id":22,"IsActive":true,"ParentId":21, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-12,"Y":-4,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":24,"Y":24},"Radii":{"X":12,"Y":12},"Order":2},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Thumb"}
+    ]},
+    {"Name":"Gameplay","Id":23,"IsActive":true,"ParentId":5, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Column","Align":"Stretch"}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":310,"Y":240},"Radii":{"X":18,"Y":18},"Order":-5},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Card"}
+    ]},
+    {"Name":"Gameplay title","Id":24,"IsActive":true,"ParentId":23, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Интерфейс","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"InterfaceHeading"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.interface"}
+    ]},
+    {"Name":"Показывать подсказки","Id":25,"IsActive":true,"ParentId":23, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Gap":16,"Padding":{"X":0,"Y":9,"Z":0,"W":9}}}
+    ]},
+    {"Name":"Checkbox","Id":26,"IsActive":true,"ParentId":25, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Shrink":0}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":30,"Y":30},"Radii":{"X":8,"Y":8},"Color":{"X":1,"Y":1,"Z":1,"W":0.66},"Order":1},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":30,"Height":30,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":true},
+      {"GuiAnimationComponentType":"class IKIGAI::ECS::GuiAnimationComponent","Bindings":[{"Event":"FocusIn","Property":"Opacity","Keys":[{"Time":0.12,"Value":1}]},{"Event":"FocusOut","Property":"Opacity","Keys":[{"Time":0.12,"Value":0.66}]}]},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Control"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"Variable","Reference":{"Target":{"ObjectId":2,"Component":"VariableContextComponent"},"Property":"ShowHints"},"Target":"Checkbox"}
+    ]},
+    {"Name":"Mark","Id":27,"IsActive":true,"ParentId":26, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":6,"Y":6,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":18,"Y":18},"Radii":{"X":5,"Y":5},"Order":2},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Mark"}
+    ]},
+    {"Name":"Caption","Id":28,"IsActive":true,"ParentId":25, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Показывать подсказки","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Label"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.hints"}
+    ]},
+    {"Name":"Высокая контрастность","Id":29,"IsActive":true,"ParentId":23, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Gap":16,"Padding":{"X":0,"Y":9,"Z":0,"W":9}}}
+    ]},
+    {"Name":"Checkbox","Id":30,"IsActive":true,"ParentId":29, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Shrink":0}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":30,"Y":30},"Radii":{"X":8,"Y":8},"Color":{"X":1,"Y":1,"Z":1,"W":0.66},"Order":1},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":30,"Height":30,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false},
+      {"GuiAnimationComponentType":"class IKIGAI::ECS::GuiAnimationComponent","Bindings":[{"Event":"FocusIn","Property":"Opacity","Keys":[{"Time":0.12,"Value":1}]},{"Event":"FocusOut","Property":"Opacity","Keys":[{"Time":0.12,"Value":0.66}]}]},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Control"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"HighContrast","Target":"Checkbox"}
+    ]},
+    {"Name":"Mark","Id":31,"IsActive":true,"ParentId":30, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":6,"Y":6,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":18,"Y":18},"Radii":{"X":5,"Y":5},"Order":2},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Mark"}
+    ]},
+    {"Name":"Caption","Id":32,"IsActive":true,"ParentId":29, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Высокая контрастность","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Label"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.contrast"}
+    ]},
+    {"Name":"Отключить звук","Id":33,"IsActive":true,"ParentId":23, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexLayoutComponentType":"class IKIGAI::ECS::FlexLayoutComponent","Style":{"Direction":"Row","Align":"Center","Gap":16,"Padding":{"X":0,"Y":9,"Z":0,"W":9}}}
+    ]},
+    {"Name":"Checkbox","Id":34,"IsActive":true,"ParentId":33, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"FlexItemComponentType":"class IKIGAI::ECS::FlexItemComponent","Sizing":{"Shrink":0}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":30,"Y":30},"Radii":{"X":8,"Y":8},"Color":{"X":1,"Y":1,"Z":1,"W":0.66},"Order":1},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":30,"Height":30,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false},
+      {"GuiAnimationComponentType":"class IKIGAI::ECS::GuiAnimationComponent","Bindings":[{"Event":"FocusIn","Property":"Opacity","Keys":[{"Time":0.12,"Value":1}]},{"Event":"FocusOut","Property":"Opacity","Keys":[{"Time":0.12,"Value":0.66}]}]},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Control"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"BusMuted","Bus":"Master","Target":"Checkbox"}
+    ]},
+    {"Name":"Mark","Id":35,"IsActive":true,"ParentId":34, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":6,"Y":6,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":18,"Y":18},"Radii":{"X":5,"Y":5},"Order":2},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Mark"}
+    ]},
+    {"Name":"Caption","Id":36,"IsActive":true,"ParentId":33, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Отключить звук","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Label"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.mute"}
+    ]},
+    {"Name":"Controls","Id":37,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Tab — выбор     Стрелки — громкость     Пробел — переключить","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Help"},
+      {"GuiBindingComponentType":"class IKIGAI::ECS::GuiBindingComponent","Source":"Variable","Reference":{"Target":{"ObjectId":2,"Component":"VariableContextComponent"},"Property":"ShowHints"},"Target":"Visible"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.controls"}
+    ]},
+    {"Name":"Audio note","Id":38,"IsActive":true,"ParentId":3, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Громкость применяется сразу и действует до закрытия игры.","Order":4},
+      {"GuiStyleComponentType":"class IKIGAI::ECS::GuiStyleComponent","Style":"Help"},
+      {"GuiLocalizedTextComponentType":"class IKIGAI::ECS::GuiLocalizedTextComponent","Key":"settings.note"}
+    ]}
+  ]
+}

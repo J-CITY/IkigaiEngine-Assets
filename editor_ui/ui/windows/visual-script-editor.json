@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "visual_script_editor",
+  "title": "Visual Scripting Editor",
+  "initiallyOpen": false,
+  "initialSize": [1160, 750],
+  "controller": { "backend": "native", "name": "visual_script_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "visual.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Graph", "value": { "bind": "visual.path" }, "enabled": { "bind": "visual.editable" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "visual.open" }, "enabled": { "bind": "visual.editable" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "visual.reload" }, "enabled": { "bind": "visual.canReload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "documentCommands", "children": [
+        { "type": "button", "id": "new", "label": "New Graph", "onClick": { "command": "visual.new" }, "enabled": { "bind": "visual.editable" } },
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "visual.save" }, "enabled": { "bind": "visual.canSave" } },
+        { "type": "button", "id": "saveAs", "label": "Save As", "onClick": { "command": "visual.saveAs" }, "enabled": { "bind": "visual.canSave" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "visual.undo" }, "enabled": { "bind": "visual.canUndo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "visual.redo" }, "enabled": { "bind": "visual.canRedo" } }
+      ]
+    },
+    {
+      "type": "row", "id": "scriptCommands", "children": [
+        { "type": "button", "id": "compile", "label": "Compile", "onClick": { "command": "visual.compile" }, "enabled": { "bind": "visual.canCompile" } },
+        { "type": "button", "id": "export", "label": "Export .ik", "onClick": { "command": "visual.export" }, "enabled": { "bind": "visual.canExport" } },
+        { "type": "button", "id": "attach", "label": "Attach to Selection", "onClick": { "command": "visual.attach" }, "enabled": { "bind": "visual.canAttach" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "visual.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.64,
+      "children": [
+        {
+          "type": "split", "id": "graphAndDiagnostics", "direction": "vertical", "ratio": 0.77,
+          "children": [
+            { "type": "custom", "id": "canvas", "widget": "visual.canvas" },
+            { "type": "custom", "id": "diagnostics", "widget": "visual.diagnostics" }
+          ]
+        },
+        {
+          "type": "split", "id": "inspectorAndSource", "direction": "vertical", "ratio": 0.48,
+          "children": [
+            { "type": "custom", "id": "inspector", "widget": "visual.inspector" },
+            { "type": "custom", "id": "code", "widget": "visual.source" }
+          ]
+        }
+      ]
+    }
+  ]
+}

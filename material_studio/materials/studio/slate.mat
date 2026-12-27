@@ -1,0 +1,7 @@
+{
+  "##parent": "/materials/lighting-demo/Stone.mat",
+  "##patch": [
+    { "op": "replace", "path": "/Uniforms/data_UBOu_Albedo", "value": { "X": 0.065, "Y": 0.1, "Z": 0.16, "W": 1.0 } },
+    { "op": "replace", "path": "/Uniforms/data_UBOu_Roughness", "value": 0.96 }
+  ]
+}

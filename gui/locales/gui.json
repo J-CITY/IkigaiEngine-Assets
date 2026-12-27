@@ -1,0 +1,68 @@
+{
+  "Languages": [
+    {
+      "Id": "ru",
+      "Messages": {
+        "settings.title": "Настройки",
+        "settings.audio": "Звук",
+        "settings.master": "Общая громкость {value}",
+        "settings.music": "Музыка {value}",
+        "settings.effects": "Эффекты {value}",
+        "settings.interface": "Интерфейс",
+        "settings.hints": "Показывать подсказки",
+        "settings.contrast": "Высокая контрастность",
+        "settings.mute": "Отключить звук",
+        "settings.controls": "Tab — выбор     Стрелки — громкость     Пробел — переключить",
+        "settings.note": "Громкость применяется сразу и действует до закрытия игры.",
+        "language.next": "English",
+        "inventory.title": "Инвентарь",
+        "inventory.help": "Стрелки — навигация     Пробел — выбрать",
+        "inventory.count": "{count} шт.",
+        "item.map": "Карта долины",
+        "item.gem": "Лунный камень",
+        "item.leaf": "Мята",
+        "item.potion": "Эликсир",
+        "item.star": "Звёздная пыль",
+        "item.key": "Медный ключ",
+        "item.book": "Дневник",
+        "item.mushroom": "Белый гриб",
+        "item.sun": "Янтарь",
+        "item.shell": "Ракушка",
+        "item.berry": "Ягоды",
+        "item.feather": "Перо"
+      }
+    },
+    {
+      "Id": "en",
+      "Messages": {
+        "settings.title": "Settings",
+        "settings.audio": "Audio",
+        "settings.master": "Master volume {value}",
+        "settings.music": "Music {value}",
+        "settings.effects": "Sound effects {value}",
+        "settings.interface": "Interface",
+        "settings.hints": "Show hints",
+        "settings.contrast": "High contrast",
+        "settings.mute": "Mute audio",
+        "settings.controls": "Tab — navigate     Arrows — volume     Space — toggle",
+        "settings.note": "Volume changes apply immediately for this session.",
+        "language.next": "Русский",
+        "inventory.title": "Inventory",
+        "inventory.help": "Arrows — navigate     Space — select",
+        "inventory.count": "Qty {count}",
+        "item.map": "Valley map",
+        "item.gem": "Moonstone",
+        "item.leaf": "Mint",
+        "item.potion": "Elixir",
+        "item.star": "Stardust",
+        "item.key": "Copper key",
+        "item.book": "Journal",
+        "item.mushroom": "Forest cap",
+        "item.sun": "Amber",
+        "item.shell": "Seashell",
+        "item.berry": "Berries",
+        "item.feather": "Feather"
+      }
+    }
+  ]
+}

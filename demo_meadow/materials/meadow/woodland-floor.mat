@@ -7,14 +7,18 @@
     "AlphaMode": "Opaque",
     "Layers": [
       {
-        "AlbedoMap": "/textures/meadow/soil.texture",
+        "AlbedoMap": "/textures/meadow/terrain/forrest_ground_01_diff.texture",
         "Color": {
-          "X": 0.55,
-          "Y": 0.53,
-          "Z": 0.4,
+          "X": 0.72,
+          "Y": 0.68,
+          "Z": 0.54,
           "W": 1
         },
-        "Roughness": 0.94
+        "Roughness": 1,
+        "NormalMap": "/textures/meadow/terrain/forrest_ground_01_nor_gl.texture",
+        "OrmMap": "/textures/meadow/terrain/forrest_ground_01_arm.texture",
+        "HeightMap": "/textures/meadow/terrain/forrest_ground_01_disp.texture",
+        "NormalStrength": 0.85
       }
     ]
   },

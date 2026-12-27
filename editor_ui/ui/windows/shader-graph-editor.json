@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "shader_graph_editor",
+  "title": "Shader Graph Editor",
+  "initiallyOpen": false,
+  "initialSize": [1220, 780],
+  "controller": { "backend": "native", "name": "shader_graph_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "shaderGraph.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "shaderGraph.path" }, "enabled": { "bind": "shaderGraph.available" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "shaderGraph.open" }, "enabled": { "bind": "shaderGraph.available" } },
+        { "type": "button", "id": "new", "label": "New", "onClick": { "command": "shaderGraph.new" }, "enabled": { "bind": "shaderGraph.available" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "shaderGraph.reload" }, "enabled": { "bind": "shaderGraph.canReload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "actions", "children": [
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "shaderGraph.save" }, "enabled": { "bind": "shaderGraph.hasDocument" } },
+        { "type": "button", "id": "saveAs", "label": "Save As", "onClick": { "command": "shaderGraph.saveAs" }, "enabled": { "bind": "shaderGraph.hasDocument" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "shaderGraph.undo" }, "enabled": { "bind": "shaderGraph.canUndo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "shaderGraph.redo" }, "enabled": { "bind": "shaderGraph.canRedo" } }
+      ]
+    },
+    {
+      "type": "row", "id": "exportActions", "children": [
+        { "type": "inputText", "id": "exportPath", "label": "New material path", "value": { "bind": "shaderGraph.exportPath" }, "enabled": { "bind": "shaderGraph.hasDocument" } },
+        { "type": "button", "id": "export", "label": "Export material", "onClick": { "command": "shaderGraph.export" }, "enabled": { "bind": "shaderGraph.canExport" } }
+      ]
+    },
+    { "type": "text", "id": "exportHelp", "value": "Export requires a successful current GPU preview and a new material path." },
+    { "type": "text", "id": "status", "value": { "bind": "shaderGraph.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.64,
+      "children": [
+        {
+          "type": "split", "id": "graphAndDiagnostics", "direction": "vertical", "ratio": 0.78,
+          "children": [
+            { "type": "custom", "id": "canvas", "widget": "shaderGraph.canvas" },
+            { "type": "custom", "id": "diagnostics", "widget": "shaderGraph.diagnostics" }
+          ]
+        },
+        {
+          "type": "split", "id": "propertiesAndPreview", "direction": "vertical", "ratio": 0.48,
+          "children": [
+            { "type": "custom", "id": "properties", "widget": "shaderGraph.properties" },
+            { "type": "custom", "id": "preview", "widget": "shaderGraph.preview" }
+          ]
+        }
+      ]
+    }
+  ]
+}

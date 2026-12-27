@@ -35,7 +35,7 @@ void main() {
         uint first = word * 32u;
         for (uint i = first; i < min(first + 32u, count); ++i) {
             Light light = engine_Lights.lights[i];
-            if (light.type < 0 || light.type > 4) continue;
+            if (light.type < 0 || (light.type > 4 && light.type != RECT_LIGHT)) continue;
             if (boundedLight(light)) {
                 vec3 center = (engine_UBO.View * vec4(light.pos, 1.0)).xyz;
                 vec3 delta = center - clamp(center, lower, upper);

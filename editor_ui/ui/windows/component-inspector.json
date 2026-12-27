@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "component_inspector",
+  "title": "Component Inspector",
+  "initialSize": [
+    420,
+    640
+  ],
+  "controller": {
+    "backend": "native",
+    "name": "component_inspector"
+  },
+  "children": [
+    {
+      "type": "row",
+      "id": "toolbar",
+      "children": [
+        {
+          "type": "inputText",
+          "id": "search",
+          "label": "Filter",
+          "value": {
+            "bind": "filter"
+          }
+        }
+      ]
+    },
+    {
+      "type": "custom",
+      "id": "body",
+      "widget": "component_inspector.contents"
+    }
+  ]
+}

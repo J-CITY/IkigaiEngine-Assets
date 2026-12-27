@@ -1,0 +1,9 @@
+{
+  "PathTexture": ["/textures/meadow/birch-bark-diff.jpg"],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 12,
+  "WrapS": "REPEAT",
+  "WrapT": "REPEAT"
+}

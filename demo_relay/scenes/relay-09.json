@@ -1,0 +1,3575 @@
+{
+  "RenderPipeline": "/renderPipeline/startup.json",
+  "Objects": [
+    {
+      "Name": "Relay 09",
+      "Id": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 1.5,
+            "Z": -15
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "CameraComponentType": "CameraComponent",
+          "Far": 250.0,
+          "Near": 0.025,
+          "Fov": 72.0,
+          "Mode": "PERSPECTIVE",
+          "Size": 5.0,
+          "GeometryCulling": false,
+          "GeometryBVHCulling": false,
+          "LightCulling": false
+        },
+        {
+          "IkigaiScriptComponentType": "IkigaiScriptComponent",
+          "Path": "Relay.ik",
+          "Parameters": {
+            "Numbers": {
+              "Bots": 4,
+              "Sensitivity": 0.12,
+              "Port": 27950
+            },
+            "Strings": {
+              "Mode": "practice",
+              "Host": "127.0.0.1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Arena",
+      "Id": 10,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/arena.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Sky",
+      "Id": 11,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 1.5,
+            "Z": -15
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/sky.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Weapon",
+      "Id": 12,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 1.5,
+            "Z": -15
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/weapon.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body0",
+      "Id": 13,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL0",
+      "Id": 14,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR0",
+      "Id": 15,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle0",
+      "Id": 16,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow0",
+      "Id": 17,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace0",
+      "Id": 18,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash0",
+      "Id": 19,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body1",
+      "Id": 20,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL1",
+      "Id": 21,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR1",
+      "Id": 22,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle1",
+      "Id": 23,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow1",
+      "Id": 24,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace1",
+      "Id": 25,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash1",
+      "Id": 26,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body2",
+      "Id": 27,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL2",
+      "Id": 28,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR2",
+      "Id": 29,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle2",
+      "Id": 30,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow2",
+      "Id": 31,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace2",
+      "Id": 32,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash2",
+      "Id": 33,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body3",
+      "Id": 34,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL3",
+      "Id": 35,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR3",
+      "Id": 36,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle3",
+      "Id": 37,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow3",
+      "Id": 38,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace3",
+      "Id": 39,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash3",
+      "Id": 40,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body4",
+      "Id": 41,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL4",
+      "Id": 42,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR4",
+      "Id": 43,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle4",
+      "Id": 44,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow4",
+      "Id": 45,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace4",
+      "Id": 46,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash4",
+      "Id": 47,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body5",
+      "Id": 48,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL5",
+      "Id": 49,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR5",
+      "Id": 50,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle5",
+      "Id": 51,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow5",
+      "Id": 52,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace5",
+      "Id": 53,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash5",
+      "Id": 54,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body6",
+      "Id": 55,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL6",
+      "Id": 56,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR6",
+      "Id": 57,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle6",
+      "Id": 58,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow6",
+      "Id": 59,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace6",
+      "Id": 60,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash6",
+      "Id": 61,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Body7",
+      "Id": 62,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/body.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegL7",
+      "Id": 63,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "LegR7",
+      "Id": 64,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/leg.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Rifle7",
+      "Id": 65,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/rifle.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Shadow7",
+      "Id": 66,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/shadow.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Trace7",
+      "Id": 67,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/trace.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Flash7",
+      "Id": 68,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": -200,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/relay/flash.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "MaterialNames": [
+            "Relay"
+          ],
+          "Materials": [
+            "/materials/relay/arena.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": 1000,
+      "Name": "HUD Canvas",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorCanvasComponentType": "VectorCanvasComponent",
+          "SortingLayer": 12,
+          "DepthTest": false
+        }
+      ]
+    },
+    {
+      "Id": 1001,
+      "Name": "HUD Damage",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -640,
+            "Y": -360,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 1280,
+            "Y": 720
+          },
+          "Color": {
+            "X": 1,
+            "Y": 0.14,
+            "Z": 0.03,
+            "W": 0.13
+          },
+          "Order": 0
+        }
+      ],
+      "ParentId": 1000,
+      "IsActive": false
+    },
+    {
+      "Id": 1002,
+      "Name": "HUD Network",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -616,
+            "Y": -336,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 266,
+            "Y": 66
+          },
+          "Color": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "Order": 1
+        }
+      ],
+      "ParentId": 1000
+    },
+    {
+      "Id": 1003,
+      "Name": "HUD Session accent",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 4,
+            "Y": 66
+          },
+          "Color": {
+            "X": 0.25,
+            "Y": 0.92,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ],
+      "ParentId": 1002
+    },
+    {
+      "Id": 1004,
+      "Name": "HUD Status",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 8,
+            "Y": 9,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "PRACTICE",
+          "Size": 22,
+          "WrapWidth": 254,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.25,
+            "Y": 0.92,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1002
+    },
+    {
+      "Id": 1005,
+      "Name": "HUD Roster",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 8,
+            "Y": 36,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "P1    PLAYERS 1    BOTS 4",
+          "Size": 20,
+          "WrapWidth": 254,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.65,
+            "Y": 0.79,
+            "Z": 0.9,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1002
+    },
+    {
+      "Id": 1006,
+      "Name": "HUD Scoreboard",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -167,
+            "Y": -336,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 334,
+            "Y": 66
+          },
+          "Color": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "Order": 1
+        }
+      ],
+      "ParentId": 1000
+    },
+    {
+      "Id": 1007,
+      "Name": "HUD Time panel",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 105,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 124,
+            "Y": 66
+          },
+          "Color": {
+            "X": 0.15,
+            "Y": 0.26,
+            "Z": 0.39,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ],
+      "ParentId": 1006
+    },
+    {
+      "Id": 1008,
+      "Name": "HUD Local score",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "YOUR FRAGS",
+          "Size": 19,
+          "WrapWidth": 105,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.25,
+            "Y": 0.92,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1006
+    },
+    {
+      "Id": 1009,
+      "Name": "HUD Best score",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 229,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "TOP FRAGS",
+          "Size": 19,
+          "WrapWidth": 105,
+          "Alignment": 1,
+          "Color": {
+            "X": 1,
+            "Y": 0.55,
+            "Z": 0.21,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1006
+    },
+    {
+      "Id": 1010,
+      "Name": "HUD Frags",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 26,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "0",
+          "Size": 36,
+          "WrapWidth": 105,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1006
+    },
+    {
+      "Id": 1011,
+      "Name": "HUD Leader",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 229,
+            "Y": 26,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "0",
+          "Size": 36,
+          "WrapWidth": 105,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1006
+    },
+    {
+      "Id": 1012,
+      "Name": "HUD Time",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 105,
+            "Y": 15,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "03:00",
+          "Size": 40,
+          "WrapWidth": 124,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1006
+    },
+    {
+      "Id": 1013,
+      "Name": "HUD Health panel",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -616,
+            "Y": 260,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 180,
+            "Y": 76
+          },
+          "Color": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "Order": 1
+        }
+      ],
+      "ParentId": 1000
+    },
+    {
+      "Id": 1014,
+      "Name": "HUD Health",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 10,
+            "Y": 10,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "100",
+          "Size": 46,
+          "WrapWidth": 92,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1013
+    },
+    {
+      "Id": 1015,
+      "Name": "HUD Health units",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 103,
+            "Y": 23,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "HP",
+          "Size": 24,
+          "WrapWidth": 57,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.65,
+            "Y": 0.79,
+            "Z": 0.9,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1013
+    },
+    {
+      "Id": 1016,
+      "Name": "HUD Health track",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 12,
+            "Y": 59,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 156,
+            "Y": 6
+          },
+          "Color": {
+            "X": 0.15,
+            "Y": 0.26,
+            "Z": 0.39,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ],
+      "ParentId": 1013
+    },
+    {
+      "Id": 1017,
+      "Name": "HUD Health bar",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 12,
+            "Y": 59,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 156,
+            "Y": 6
+          },
+          "Color": {
+            "X": 0.25,
+            "Y": 0.92,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 3
+        }
+      ],
+      "ParentId": 1013
+    },
+    {
+      "Id": 1018,
+      "Name": "HUD Health low",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 156,
+            "Y": 6
+          },
+          "Color": {
+            "X": 1,
+            "Y": 0.55,
+            "Z": 0.21,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1017,
+      "IsActive": false
+    },
+    {
+      "Id": 1019,
+      "Name": "HUD Ammo panel",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 436,
+            "Y": 260,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 180,
+            "Y": 76
+          },
+          "Color": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "Order": 1
+        }
+      ],
+      "ParentId": 1000
+    },
+    {
+      "Id": 1020,
+      "Name": "HUD Ammo",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 10,
+            "Y": 10,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "24",
+          "Size": 46,
+          "WrapWidth": 84,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1019
+    },
+    {
+      "Id": 1021,
+      "Name": "HUD Ammo units",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 94,
+            "Y": 23,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "/ 24",
+          "Size": 24,
+          "WrapWidth": 72,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.65,
+            "Y": 0.79,
+            "Z": 0.9,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1019
+    },
+    {
+      "Id": 1022,
+      "Name": "HUD Ammo track",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 12,
+            "Y": 59,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 156,
+            "Y": 6
+          },
+          "Color": {
+            "X": 0.15,
+            "Y": 0.26,
+            "Z": 0.39,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ],
+      "ParentId": 1019
+    },
+    {
+      "Id": 1023,
+      "Name": "HUD Ammo bar",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 12,
+            "Y": 59,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 156,
+            "Y": 6
+          },
+          "Color": {
+            "X": 0.25,
+            "Y": 0.92,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 3
+        }
+      ],
+      "ParentId": 1019
+    },
+    {
+      "Id": 1024,
+      "Name": "HUD Ammo low",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 156,
+            "Y": 6
+          },
+          "Color": {
+            "X": 1,
+            "Y": 0.55,
+            "Z": 0.21,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1023,
+      "IsActive": false
+    },
+    {
+      "Id": 1025,
+      "Name": "HUD Reticle",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 5,
+          "Points": "M -14 0 L -6 0 M 6 0 L 14 0 M 0 -14 L 0 -6 M 0 6 L 0 14 M -1.5 0 L 1.5 0",
+          "Filled": false,
+          "StrokeColor": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "StrokeWidth": 5,
+          "Order": 2
+        }
+      ],
+      "ParentId": 1000,
+      "IsActive": false
+    },
+    {
+      "Id": 1026,
+      "Name": "HUD Reticle core",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 5,
+          "Points": "M -14 0 L -6 0 M 6 0 L 14 0 M 0 -14 L 0 -6 M 0 6 L 0 14 M -1.5 0 L 1.5 0",
+          "Filled": false,
+          "StrokeColor": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 2.5,
+          "Order": 3
+        }
+      ],
+      "ParentId": 1025
+    },
+    {
+      "Id": 1027,
+      "Name": "HUD Hit",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 5,
+          "Points": "M -13 -13 L -7 -7 M 13 -13 L 7 -7 M -13 13 L -7 7 M 13 13 L 7 7",
+          "Filled": false,
+          "StrokeColor": {
+            "X": 1,
+            "Y": 0.55,
+            "Z": 0.21,
+            "W": 1
+          },
+          "StrokeWidth": 2.5,
+          "Order": 3
+        }
+      ],
+      "ParentId": 1025,
+      "IsActive": false
+    },
+    {
+      "Id": 1028,
+      "Name": "HUD Notice",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -166,
+            "Y": 44,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 332,
+            "Y": 46
+          },
+          "Color": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "Order": 1
+        }
+      ],
+      "ParentId": 1000,
+      "IsActive": false
+    },
+    {
+      "Id": 1029,
+      "Name": "HUD Message",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 11,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "CONNECTING",
+          "Size": 25,
+          "WrapWidth": 332,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1028
+    },
+    {
+      "Id": 1030,
+      "Name": "HUD Menu",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -366,
+            "Y": 224,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 0,
+          "Size": {
+            "X": 732,
+            "Y": 112
+          },
+          "Color": {
+            "X": 0.025,
+            "Y": 0.065,
+            "Z": 0.13,
+            "W": 0.94
+          },
+          "Order": 1
+        }
+      ],
+      "ParentId": 1000
+    },
+    {
+      "Id": 1031,
+      "Name": "HUD Action",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 9,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "1  PRACTICE       2  HOST LAN       3  JOIN LAN",
+          "Size": 26,
+          "WrapWidth": 732,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.25,
+            "Y": 0.92,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1030
+    },
+    {
+      "Id": 1032,
+      "Name": "HUD Bots",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 44,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "- / +    BOTS NEXT GAME    4",
+          "Size": 21,
+          "WrapWidth": 732,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.65,
+            "Y": 0.79,
+            "Z": 0.9,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1030
+    },
+    {
+      "Id": 1033,
+      "Name": "HUD Bindings",
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 77,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "CLICK TO PLAY    WASD MOVE    SPACE JUMP    LMB FIRE    R RELOAD    ESC MENU",
+          "Size": 21,
+          "WrapWidth": 732,
+          "Alignment": 1,
+          "Color": {
+            "X": 0.95,
+            "Y": 0.98,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ],
+      "ParentId": 1030
+    }
+  ]
+}

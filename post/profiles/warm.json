@@ -1,0 +1,10 @@
+{
+  "Mode": "Histogram",
+  "MinEV100": -1,
+  "MaxEV100": 6,
+  "Lut": "/textures/grading/warm.cube",
+  "LutIntensity": 0.8,
+  "Saturation": 1.1,
+  "Vignette": 0.15,
+  "BloomStrength": 0.1
+}

@@ -1,0 +1,288 @@
+{
+  "Demos": [
+    {
+      "Label": "Startup - Cube",
+      "Scene": "/scenes/scene.json"
+    },
+    {
+      "Label": "ADAM - Airlock",
+      "Scene": "/scenes/adam-airlock.json",
+      "RequiredAsset": "/animations/airlock/adam/Passage.json"
+    },
+    {
+      "Label": "Time Ghost - Battle (Soldiers)",
+      "Scene": "/scenes/time-ghost-battle.json",
+      "RequiredAsset": "/animations/time-ghost/Battle.json"
+    },
+    {
+      "Label": "Time Ghost - Landscape Flyover",
+      "Scene": "/scenes/time-ghost-landscape.json",
+      "RequiredAsset": "/animations/time-ghost/Landscape.json"
+    },
+    {
+      "Label": "ADAM - Airlock + RT Reflections",
+      "Scene": "/scenes/adam-airlock-rt.json",
+      "RequiredAsset": "/animations/airlock/adam/Passage.json",
+      "RtPipeline": "/renderPipeline/adam-airlock-cinematic-high-rt.json"
+    },
+    {
+      "Label": "Time Ghost - Battle + RT Reflections",
+      "Scene": "/scenes/time-ghost-battle-rt.json",
+      "RequiredAsset": "/animations/time-ghost/Battle.json",
+      "RtPipeline": "/renderPipeline/time-ghost-battle-high-rt.json"
+    },
+    {
+      "Label": "Time Ghost - Landscape Flyover + RT Reflections",
+      "Scene": "/scenes/time-ghost-landscape-rt.json",
+      "RequiredAsset": "/animations/time-ghost/Landscape.json",
+      "RtPipeline": "/renderPipeline/time-ghost-high-rt.json"
+    },
+    {
+      "Label": "AI - Dynamic NavMesh",
+      "Scene": "/scenes/navigation-gate.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf",
+      "Feature": "AI"
+    },
+    {
+      "Label": "AI - 3D Flight",
+      "Scene": "/scenes/navigation-flight.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf",
+      "Feature": "AI"
+    },
+    {
+      "Label": "Rocket Lander",
+      "Scene": "/scenes/rocket-lander.json",
+      "RequiredAsset": "/models/lander/landing-platform.gltf",
+      "Feature": "Lua"
+    },
+    {
+      "Label": "Ragdoll",
+      "Scene": "/scenes/ragdoll-demo.json",
+      "RequiredAsset": "/models/physics-demo/mannequin.gltf",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Environment - Landscape and Weather",
+      "Scene": "/scenes/environment-demo.json",
+      "RequiredAsset": "/models/surface/pine.obj"
+    },
+    {
+      "Label": "Drifting Boat",
+      "Scene": "/scenes/drifting-boat.json",
+      "RequiredAsset": "/models/rowboat/rowboat.glb",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Vehicle proving ground",
+      "Scene": "/scenes/vehicle-proving-ground.json",
+      "RequiredAsset": "/models/vehicle/r32/body.glb",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Riviera Rush",
+      "Scene": "/scenes/riviera-rush.json",
+      "RequiredAsset": "/models/downhill/hatchback.glb",
+      "Feature": "IkigaiScript"
+    },
+    {
+      "Label": "3D Physics",
+      "Scene": "/scenes/physics-3d-demo.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Destruction Playground",
+      "Scene": "/scenes/destruction-playground.json",
+      "RequiredAsset": "/models/destruction-demo/column.gltf",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Layered Materials",
+      "Scene": "/scenes/layered-materials.json",
+      "RequiredAsset": "/textures/layered-demo/edge-wear.ppm"
+    },
+    {
+      "Label": "Layered Materials - Weathered Car",
+      "Scene": "/scenes/weathered-car.json",
+      "RequiredAsset": "/models/layered-demo/strada-weathered.glb"
+    },
+    {
+      "Label": "Facial Expressions",
+      "Scene": "/scenes/facial-expressions.json",
+      "RequiredAsset": "/models/face-demo/talking-bust.glb"
+    },
+    {
+      "Label": "2D Physics",
+      "Scene": "/scenes/physics-2d-demo.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf",
+      "Feature": "Physics2D"
+    },
+    {
+      "Label": "2D Cloth - Wind",
+      "Scene": "/scenes/physics2d-cloth-wind.json",
+      "Feature": "Physics2D"
+    },
+    {
+      "Label": "3D Cloth - Wind",
+      "Scene": "/scenes/physics3d-cloth.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "3D Soft Body",
+      "Scene": "/scenes/physics3d-soft.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Voxel Landscape",
+      "Scene": "/scenes/voxel-coast.json"
+    },
+    {
+      "Label": "GUI - Widget Playground",
+      "Scene": "/scenes/gui-widgets.json"
+    },
+    {
+      "Label": "GUI - Responsive Settings",
+      "Scene": "/scenes/gui-flex.json"
+    },
+    {
+      "Label": "GUI - Inventory Grid",
+      "Scene": "/scenes/gui-inventory.json"
+    },
+    {
+      "Label": "GUI - World and Masks",
+      "Scene": "/scenes/gui-world.json"
+    },
+    {
+      "Label": "GUI - Widgets and Curves",
+      "Scene": "/scenes/gui-demo.json"
+    },
+    {
+      "Label": "Particles - 2D and 3D",
+      "Scene": "/scenes/particles-demo.json"
+    },
+    {
+      "Label": "Particles - Events",
+      "Scene": "/scenes/particle-events-demo.json"
+    },
+    {
+      "Label": "VFX - Flame, Smoke, Explosion and Lightning",
+      "Scene": "/scenes/vfx-demo.json"
+    },
+    {
+      "Label": "Destruction City",
+      "Scene": "/scenes/destruction-city.json",
+      "RequiredAsset": "/models/city/road-0.glb",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Spruce Impostor",
+      "Scene": "/scenes/spruce-impostor.json",
+      "RequiredAsset": "/models/impostors/spruce.glb",
+      "Feature": "IkigaiScript"
+    },
+    {
+      "Label": "Spruce Forest LOD",
+      "Scene": "/scenes/spruce-forest.json",
+      "RequiredAsset": "/models/impostors/spruce.glb"
+    },
+    {
+      "Label": "Summer Meadow",
+      "Scene": "/scenes/summer-meadow.json",
+      "RequiredAsset": "/models/meadow/beech.glb"
+    },
+    {
+      "Label": "Alpine River",
+      "Scene": "/scenes/alpine-river.json",
+      "RequiredAsset": "/models/meadow/alpine-range.glb"
+    },
+    {
+      "Label": "Sponza - Light Shafts",
+      "Scene": "/scenes/sponza-light-shafts.json",
+      "RequiredAsset": "/models/sponza/sponza.obj",
+      "Feature": "IkigaiScript"
+    },
+    {
+      "Label": "Directional Sprite",
+      "Scene": "/scenes/directional-sprite.json",
+      "RequiredAsset": "/textures/locomotion/locomotion.png",
+      "Feature": "IkigaiScript"
+    },
+    {
+      "Label": "Layered Spine",
+      "Scene": "/scenes/layered-spine.json",
+      "RequiredAsset": "/spine/layered_robot/layered_robot.png"
+    },
+    {
+      "Label": "Spineboy - Animation Mixer",
+      "Scene": "/scenes/spineboy-mixer.json",
+      "RequiredAsset": "/spine/spineboy/spineboy-pma.png",
+      "Feature": "IkigaiScript"
+    },
+    {
+      "Label": "Spineboy - State Graph",
+      "Scene": "/scenes/spineboy-graph.json",
+      "RequiredAsset": "/spine/spineboy/spineboy-pma.png"
+    },
+    {
+      "Label": "Directional Rig",
+      "Scene": "/scenes/directional-rig.json",
+      "RequiredAsset": "/spine/robot_rig/robot_rig.png"
+    },
+    {
+      "Label": "Directional Spine",
+      "Scene": "/scenes/directional-spine.json",
+      "RequiredAsset": "/spine/robot_motion/robot_motion.png"
+    },
+    {
+      "Label": "Lumen-style - Screen Probe GI",
+      "Scene": "/scenes/screen-probe-room.json",
+      "RequiredAsset": "/models/physics-demo/unit-box.gltf"
+    },
+    {
+      "Label": "Nanite-style - Virtual Geometry",
+      "Scene": "/scenes/virtual-geometry-gallery.json",
+      "RequiredAsset": "/models/geometry-gallery/engraved-ring.vmesh"
+    },
+    {
+      "Label": "Fur - Rabbit",
+      "Scene": "/scenes/fur-rabbit.json",
+      "RequiredAsset": "/models/fur-rabbit/rabbit.glb"
+    },
+    {
+      "Label": "Third Person - Parkour Playground",
+      "Scene": "/third-person-traversal-demo.json",
+      "RequiredAsset": "/third-person/guy.fbx",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Third Person - UE Motion Matching",
+      "Scene": "/third-person/game-animation-sample/mannequin/preview.json",
+      "RequiredAsset": "/third-person/game-animation-sample/mannequin/motion.json",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Third Person - Active Ragdoll",
+      "Scene": "/third-person/game-animation-sample/mannequin/active-ragdoll.json",
+      "RequiredAsset": "/third-person/game-animation-sample/mannequin/active-ragdoll.json",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Relay 09 - FPS Arena (F5)",
+      "Scene": "/scenes/relay-09.json",
+      "RequiredAsset": "/scenes/relay-09.json"
+    },
+    {
+      "Label": "Knockdown - First Person",
+      "Scene": "/third-person/game-animation-sample/mannequin/knockdown.json",
+      "RequiredAsset": "/third-person/game-animation-sample/mannequin/knockdown.json",
+      "Feature": "Physics3D"
+    },
+    {
+      "Label": "Pica Pica - Hybrid PBR",
+      "Scene": "/scenes/pica-pica-demo.json",
+      "RequiredAsset": "/models/pica_pica/scene.bin"
+    }
+  ]
+}

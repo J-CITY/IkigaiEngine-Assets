@@ -1,0 +1,11 @@
+{
+  "PathTexture": [
+    "/textures/meadow/birch-3.png"
+  ],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 12,
+  "WrapS": "CLAMP_TO_EDGE",
+  "WrapT": "MIRRORED_REPEAT"
+}

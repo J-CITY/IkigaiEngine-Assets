@@ -1,0 +1,11 @@
+{
+  "##parent": "/materials/surface/garden/rock.mat",
+  "##patch": [
+    { "op": "test", "path": "/PbrLayers/Layers/0/AlbedoMap", "value": "/textures/surface/garden/rock.png" },
+    {
+      "op": "add",
+      "path": "/PbrLayers/Layers/0/Mapping",
+      "value": { "Parallax": "Simple", "Depth": 0.035, "FadeDistance": 25.0 }
+    }
+  ]
+}

@@ -11,23 +11,23 @@ layout(location=1) out vec4 PreviousClip;
 // The ocean mesh stores its largest adjacent cell interval in U, in model space.
 // Fade displacement as a wavelength falls below four cells. The material can
 // still resolve that scale as a normal where it covers several screen pixels.
-float geometricWave(vec4 wave, vec2 point, float phase, mat4 model) {
+float geometricWave(vec4 wave, vec2 point, float phase, float steepness, mat4 model) {
     float phasePerCell = Texcoord.x * length(vec2(dot(wave.xy, model[0].xz), dot(wave.xy, model[2].xz)));
     float weight = 1.0 - smoothstep(0.8, 2.6, phasePerCell);
-    return wave.z * weight * sin(dot(wave.xy, point) + phase);
+    return wave.z * weight * sin(waterProfilePhase(dot(wave.xy, point) + phase, steepness));
 }
 
-vec3 oceanPosition(mat4 model, vec3 phases) {
+vec3 oceanPosition(mat4 model, vec4 phases) {
     vec3 point = (model * vec4(Position, 1.0)).xyz;
-    point.y += geometricWave(water_.WaveA, point.xz, phases.x, model)
-             + geometricWave(water_.WaveB, point.xz, phases.y, model)
-             + geometricWave(water_.WaveC, point.xz, phases.z, model);
+    point.y += geometricWave(water_.WaveA, point.xz, phases.x, phases.w, model)
+             + geometricWave(water_.WaveB, point.xz, phases.y, phases.w, model)
+             + geometricWave(water_.WaveC, point.xz, phases.z, phases.w, model);
     return point;
 }
 
 void main() {
-    World = oceanPosition(engine_Model.model, vec3(water_.WaveA.w, water_.WaveB.w, water_.WaveC.w));
-    vec3 previous = oceanPosition(engine_Frame.PreviousModel, water_.PreviousPhases.xyz);
+    World = oceanPosition(engine_Model.model, vec4(water_.WaveA.w, water_.WaveB.w, water_.WaveC.w, water_.Profile.x));
+    vec3 previous = oceanPosition(engine_Frame.PreviousModel, water_.PreviousPhases);
     PreviousClip = engine_Frame.PreviousViewProjection * vec4(previous, 1.0);
     gl_Position = engine_UBO.Projection * engine_UBO.View * vec4(World, 1.0);
 }

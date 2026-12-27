@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "behavior_tree_editor",
+  "title": "Behavior Tree Editor",
+  "initiallyOpen": false,
+  "initialSize": [1220, 780],
+  "controller": { "backend": "native", "name": "behavior_tree_editor" },
+  "children": [
+    { "type": "text", "id": "title", "value": { "bind": "bt.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "bt.path" }, "enabled": { "bind": "bt.canOpen" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "bt.open" }, "enabled": { "bind": "bt.canOpen" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "bt.reload" }, "enabled": { "bind": "bt.editable" } }
+      ]
+    },
+    {
+      "type": "row", "id": "actions", "children": [
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "bt.save" }, "enabled": { "bind": "bt.editable" } },
+        { "type": "button", "id": "saveAs", "label": "Save As", "onClick": { "command": "bt.saveAs" }, "enabled": { "bind": "bt.editable" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "bt.undo" }, "enabled": { "bind": "bt.canUndo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "bt.redo" }, "enabled": { "bind": "bt.canRedo" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "bt.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.63,
+      "children": [
+        {
+          "type": "split", "id": "graphAndDiagnostics", "direction": "vertical", "ratio": 0.72,
+          "children": [
+            { "type": "custom", "id": "canvas", "widget": "bt.canvas" },
+            { "type": "custom", "id": "diagnostics", "widget": "bt.diagnostics" }
+          ]
+        },
+        {
+          "type": "split", "id": "inspectorAndLive", "direction": "vertical", "ratio": 0.48,
+          "children": [
+            { "type": "custom", "id": "inspector", "widget": "bt.inspector" },
+            { "type": "custom", "id": "live", "widget": "bt.live" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "scene_hierarchy",
+  "title": "Scene Hierarchy",
+  "initialSize": [
+    390,
+    550
+  ],
+  "controller": {
+    "backend": "native",
+    "name": "scene_hierarchy"
+  },
+  "children": [
+    {
+      "type": "row",
+      "id": "toolbar",
+      "children": [
+        {
+          "type": "button",
+          "id": "create",
+          "label": "New Object",
+          "onClick": {
+            "command": "create"
+          }
+        },
+        {
+          "type": "inputText",
+          "id": "search",
+          "label": "Filter",
+          "value": {
+            "bind": "filter"
+          }
+        }
+      ]
+    },
+    {
+      "type": "custom",
+      "id": "body",
+      "widget": "scene_hierarchy.contents"
+    }
+  ]
+}

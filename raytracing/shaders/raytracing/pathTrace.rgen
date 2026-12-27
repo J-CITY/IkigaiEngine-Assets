@@ -7,7 +7,8 @@ layout(location=0) rayPayloadEXT SurfacePayload hit;
 layout(location=1) rayPayloadEXT float visibility;
 layout(set=1,binding=0) uniform accelerationStructureEXT SceneAS;
 layout(set=2,binding=0,rgba32f) uniform image2D OutputRadiance;
-struct Light {vec3 pos;float cutoff;vec3 forward;float outerCutoff;vec3 color;float constant;int type;float linear;float quadratic;float intensity;float radius,pad0,pad1,pad2;};
+struct Light {vec3 pos;float cutoff;vec3 forward;float outerCutoff;vec3 color;float constant;int type;float linear;float quadratic;float intensity;float radius;int shadows;float nearPlane,farPlane;};
+#include "../render/lib/rectEmitter.glsl"
 layout(std430,set=0,binding=3) readonly buffer Lights {Light lights[];} engine_Lights;
 layout(push_constant) uniform Options {uint Bounces;uint Mode;float RayLength;float Bias;} settings;
 
@@ -19,17 +20,22 @@ float visible(vec3 p,vec3 n,vec3 l,float distance) {
 vec3 directLight(vec3 p,vec3 n,vec3 v,vec3 albedo,float metal,float rough) {
     vec3 result=vec3(0),f0=mix(vec3(.04),albedo,metal);
     for(int i=0;i<engine_Lights.lights.length();++i) {
-        Light light=engine_Lights.lights[i];if(light.type<0||light.type>2||light.intensity<=0)continue;
-        vec3 delta=light.pos-p;float d=max(length(delta),.001);
+        Light light=engine_Lights.lights[i];
+        bool rect = light.type == RECT_LIGHT;
+        if(light.type<0||(!rect&&light.type>2)||light.intensity<=0)continue;
+        vec3 delta=(rect?rectSample(light,vec2(randomFloat(),randomFloat())):light.pos)-p;
+        float d=max(length(delta),.001);
         vec3 l=light.type==1?normalize(-light.forward):delta/d;
         float attenuation=light.type==1?1:1/max(light.constant+light.linear*d+light.quadratic*d*d,.001);
+        if(rect) attenuation=rectSampleWeight(light,p,l,d);
         if(light.type==2){float outer=cos(radians(light.outerCutoff)),inner=cos(radians(light.cutoff));attenuation*=clamp((dot(-l,normalize(light.forward))-outer)/max(inner-outer,.0001),0,1);}
         float nl=max(dot(n,l),0),nv=max(dot(n,v),.0001);if(nl<=0||attenuation<=0)continue;
         vec3 h=normalize(l+v),f=f0+(1-f0)*pow(1-max(dot(h,v),0),5);
         float a2=pow(rough,4),nh=max(dot(n,h),0),den=nh*nh*(a2-1)+1;
         float distribution=a2/max(3.14159265*den*den,.00001),k=(rough+1)*(rough+1)/8;
         float g=nv/(nv*(1-k)+k)*nl/(nl*(1-k)+k);
-        result+=((1-f)*albedo*(1-metal)/3.14159265+distribution*g*f/(4*nv*max(nl,.0001)))*light.color*light.intensity*attenuation*nl*visible(p,n,l,light.type==1?10000:max(d-.002,.002));
+        float shadow=rect&&light.shadows==0?1.0:visible(p,n,l,light.type==1?10000:max(d-.002,.002));
+        result+=((1-f)*albedo*(1-metal)/3.14159265+distribution*g*f/(4*nv*max(nl,.0001)))*light.color*light.intensity*attenuation*nl*shadow;
     }
     return result;
 }

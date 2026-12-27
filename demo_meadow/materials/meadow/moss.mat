@@ -1,0 +1,21 @@
+{
+  "ShaderPath": "/shaders/render/portable/vegetation.shader",
+  "IsDeferred": true,
+  "BackfaceCulling": false,
+  "PbrLayers": {
+    "Version": 1,
+    "AlphaMode": "Masked",
+    "AlphaCutoff": 0.45,
+    "Layers": [
+      {
+        "AlbedoMap": "/textures/meadow/moss-1.texture",
+        "NormalMap": "/textures/meadow/moss-0.texture",
+        "NormalStrength": 0.7,
+        "Roughness": 0.9
+      }
+    ]
+  },
+  "Uniforms": {
+    "data_UBOu_Transmission": 0.12
+  }
+}

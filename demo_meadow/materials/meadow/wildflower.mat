@@ -5,16 +5,17 @@
   "PbrLayers": {
     "Version": 1,
     "AlphaMode": "Masked",
-    "AlphaCutoff": 0.28,
+    "AlphaCutoff": 0.32,
     "Layers": [
       {
-        "AlbedoMap": "/textures/meadow/wildflower.png",
+        "AlbedoMap": "/textures/meadow/wildflower.texture",
         "Roughness": 0.88
       }
     ]
   },
   "Uniforms": {
-    "data_UBOu_Transmission": 0.14
+    "data_UBOu_Transmission": 0.14,
+    "data_UBOu_PremultipliedAlbedo": 1.0
   },
   "Deformation": {
     "Mode": "Grass",

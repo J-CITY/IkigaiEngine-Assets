@@ -96,7 +96,7 @@ def build(cache, pack_id, previous):
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
                 info.file_size = source.stat().st_size
-                if source.suffix.lower() != ".vmesh":
+                if source.suffix.lower() not in {".vmesh", ".wav", ".ogg", ".flac", ".mp3"}:
                     info.compress_type = zipfile.ZIP_DEFLATED
                 with source.open("rb") as src, archive.open(info, "w") as dst:
                     shutil.copyfileobj(src, dst, 1024 * 1024)

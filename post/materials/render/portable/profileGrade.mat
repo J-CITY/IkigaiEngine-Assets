@@ -1,0 +1,11 @@
+{
+  "ShaderPath": "/shaders/render/portable/profileGrade.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Uniforms": {
+    "data_UBOGrade": {"X": 1.0, "Y": 0.0, "Z": 0.0, "W": 0.0},
+    "data_UBOShape": {"X": 0.0, "Y": 0.48, "Z": 0.5, "W": 1.0},
+    "data_UBOTint": {"X": 0.0, "Y": 0.0, "Z": 0.0, "W": 1.0}
+  }
+}

@@ -9,13 +9,13 @@
         {
           "TransformComponentType": "TransformComponent",
           "LocalPosition": {
-            "X": 0,
-            "Y": 1.7,
-            "Z": -31
+            "X": 0.32,
+            "Y": 1.39,
+            "Z": -32.2
           },
           "LocalRotation": {
-            "X": 2,
-            "Y": 0,
+            "X": 1.2,
+            "Y": -2,
             "Z": 0
           },
           "LocalScale": {
@@ -50,8 +50,8 @@
             "Z": 0
           },
           "LocalRotation": {
-            "X": 36,
-            "Y": -42,
+            "X": 18.45,
+            "Y": 181,
             "Z": 0
           },
           "LocalScale": {
@@ -63,14 +63,14 @@
         {
           "DirectionalLightType": "class IKIGAI::ECS::DirectionalLight",
           "Color": {
-            "X": 1.0,
-            "Y": 0.9,
-            "Z": 0.75
+            "X": 1,
+            "Y": 0.94,
+            "Z": 0.89
           },
-          "Intensity": 2.0,
-          "Distance": 100.0,
+          "Intensity": 7.4,
+          "Distance": 150,
           "CastShadows": true,
-          "ShadowFar": 68.0
+          "ShadowFar": 68
         }
       ]
     },
@@ -100,16 +100,16 @@
         {
           "AmbientLightType": "AmbientLight",
           "Color": {
-            "X": 0.78,
-            "Y": 0.88,
-            "Z": 1.0
+            "X": 0.88,
+            "Y": 0.93,
+            "Z": 1
           },
           "Size": {
-            "X": 160,
-            "Y": 60,
-            "Z": 160
+            "X": 180,
+            "Y": 70,
+            "Z": 180
           },
-          "Intensity": 0.38
+          "Intensity": 0.13
         }
       ]
     },
@@ -142,12 +142,12 @@
             "Component": "DirectionalLight"
           },
           "Environment": {
-            "TimeOfDay": 15.2,
+            "TimeOfDay": 16.77,
             "DayDuration": 180.0,
             "AnimateTime": false,
-            "SunAzimuth": 65,
+            "SunAzimuth": -91,
             "Clouds": "Cumulus",
-            "CloudCoverage": 0.1,
+            "CloudCoverage": 0.5,
             "CloudDarkness": 0.08,
             "Precipitation": "Clear",
             "PrecipitationIntensity": 0.0,
@@ -158,10 +158,26 @@
               "Y": 0.2
             },
             "WindSpeed": 1.2,
-            "SunIntensity": 3.4,
-            "Turbidity": 1.3,
-            "FogDensity": 8e-05,
-            "AerialPerspective": false
+            "SunIntensity": 7.4,
+            "Turbidity": 1.4,
+            "FogDensity": 0.00015,
+            "HeightFog": {
+              "Enabled": true,
+              "Density": 0.0065,
+              "BaseHeight": 3,
+              "HeightFalloff": 0.028,
+              "StartDistance": 16,
+              "MaxOpacity": 0.26,
+              "Color": {
+                "X": 0.24,
+                "Y": 0.33,
+                "Z": 0.46
+              }
+            },
+            "AerialPerspective": false,
+            "SunAngularRadius": 0.015,
+            "SunScattering": 0.52,
+            "AtmosphereDensity": 0.38
           }
         }
       ]
@@ -192,52 +208,233 @@
         {
           "SurfaceComponentType": "SurfaceComponent",
           "Surface": {
-            "TilesX": 5,
-            "TilesZ": 5,
-            "TileSize": 18,
-            "Resolution": 16,
+            "TilesX": 7,
+            "TilesZ": 7,
+            "TileSize": 24,
+            "Resolution": 32,
             "Noise": {
-              "Seed": 113,
-              "BaseHeight": 0,
-              "Amplitude": 0.27,
-              "Frequency": 0.045,
-              "Octaves": 2
+              "Seed": 64,
+              "BaseHeight": -1,
+              "Amplitude": 6.2,
+              "Frequency": 0.029,
+              "Octaves": 3,
+              "Persistence": 0.36,
+              "Lacunarity": 2.1,
+              "Warp": 3.5
             },
             "Layers": [
               {
                 "Name": "Meadow",
                 "Id": 10,
                 "Material": "/materials/meadow/meadow-floor.mat",
-                "TextureScale": 0.4
+                "TextureScale": 0.56
               },
               {
                 "Name": "Woodland",
                 "Id": 20,
                 "Material": "/materials/meadow/woodland-floor.mat",
-                "TextureScale": 0.4,
-                "MinHeight": 40
+                "TextureScale": 0.62,
+                "MinHeight": 6.8,
+                "HeightTransition": 3.5
               },
               {
                 "Name": "Flowers",
                 "Id": 30,
                 "Material": "/materials/meadow/flower-bank.mat",
-                "TextureScale": 0.4,
+                "TextureScale": 0.62,
+                "MinHeight": 40
+              },
+              {
+                "Name": "Path",
+                "Id": 40,
+                "Material": "/materials/meadow/path.mat",
+                "TextureScale": 0.76,
                 "MinHeight": 40
               }
             ],
             "LodDistances": [
-              42,
-              85
+              29,
+              52,
+              80
             ],
             "ViewDistance": 190,
             "BuildBudget": 25,
             "Version": 1,
             "Blend": {
               "Enabled": true,
-              "MapResolution": 96,
-              "BoundaryNoise": 0.15
+              "MapResolution": 256,
+              "BoundaryNoise": 0.78,
+              "NoiseFrequency": 0.12,
+              "HeightInfluence": 0.18,
+              "TransitionWidth": 0.98
             },
             "Edits": [
+              {
+                "Id": 2,
+                "Name": "Rolling hills",
+                "Strokes": [
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 10,
+                      "Y": -10
+                    },
+                    "Radius": 14,
+                    "Hardness": 0.05,
+                    "Value": 1.9
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -21,
+                      "Y": 1
+                    },
+                    "Radius": 24,
+                    "Hardness": 0.05,
+                    "Value": 4.5
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 23,
+                      "Y": 15
+                    },
+                    "Radius": 26,
+                    "Hardness": 0.05,
+                    "Value": 5.6
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -20,
+                      "Y": 40
+                    },
+                    "Radius": 36,
+                    "Hardness": 0.05,
+                    "Value": 7.1
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 18,
+                      "Y": 54
+                    },
+                    "Radius": 37,
+                    "Hardness": 0.05,
+                    "Value": 6.4
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -7,
+                      "Y": 71
+                    },
+                    "Radius": 43,
+                    "Hardness": 0.05,
+                    "Value": 8
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 49,
+                      "Y": -5
+                    },
+                    "Radius": 37,
+                    "Hardness": 0.05,
+                    "Value": 7
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -50,
+                      "Y": 12
+                    },
+                    "Radius": 38,
+                    "Hardness": 0.05,
+                    "Value": 8
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -50,
+                      "Y": 55
+                    },
+                    "Radius": 40,
+                    "Hardness": 0.05,
+                    "Value": 7
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 58,
+                      "Y": 60
+                    },
+                    "Radius": 49,
+                    "Hardness": 0.05,
+                    "Value": 10
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -3.6,
+                      "Y": -24
+                    },
+                    "Radius": 5,
+                    "Hardness": 0.16,
+                    "Value": 1.18
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -6,
+                      "Y": -21
+                    },
+                    "Radius": 5,
+                    "Hardness": 0.25,
+                    "Value": 0.58
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 6,
+                      "Y": -21
+                    },
+                    "Radius": 4,
+                    "Hardness": 0.1,
+                    "Value": 0.75
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": -4,
+                      "Y": -14
+                    },
+                    "Radius": 5,
+                    "Hardness": 0.1,
+                    "Value": 0.87
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 0,
+                      "Y": 12
+                    },
+                    "Radius": 18,
+                    "Hardness": 0.14,
+                    "Value": -2.2
+                  },
+                  {
+                    "Operation": "AddHeight",
+                    "Center": {
+                      "X": 0,
+                      "Y": 33
+                    },
+                    "Radius": 23,
+                    "Hardness": 0.1,
+                    "Value": -3.6
+                  }
+                ]
+              },
               {
                 "Id": 1,
                 "Name": "Woodland edge and wildflower patches",
@@ -305,52 +502,142 @@
                   {
                     "Operation": "PaintLayer",
                     "Center": {
-                      "X": -4,
-                      "Y": -26
+                      "X": -19,
+                      "Y": -13
                     },
-                    "Radius": 3,
-                    "Hardness": 0.7,
-                    "LayerId": 30
+                    "Radius": 10,
+                    "Hardness": 0.24,
+                    "LayerId": 20
                   },
                   {
                     "Operation": "PaintLayer",
                     "Center": {
-                      "X": 4,
+                      "X": -12,
+                      "Y": -11
+                    },
+                    "Radius": 5.7,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 25,
+                      "Y": -6
+                    },
+                    "Radius": 12,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 19,
+                      "Y": -16
+                    },
+                    "Radius": 6,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -20,
+                      "Y": -30
+                    },
+                    "Radius": 16,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 27,
+                      "Y": -29
+                    },
+                    "Radius": 18,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -49,
+                      "Y": -40
+                    },
+                    "Radius": 31,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 47,
+                      "Y": -40
+                    },
+                    "Radius": 28,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -8,
+                      "Y": -65
+                    },
+                    "Radius": 39,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 31,
+                      "Y": -68
+                    },
+                    "Radius": 34,
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -8,
                       "Y": -22
                     },
-                    "Radius": 2.8,
-                    "Hardness": 0.7,
-                    "LayerId": 30
+                    "Radius": 3.5,
+                    "Hardness": 0.24,
+                    "LayerId": 20
                   },
                   {
                     "Operation": "PaintLayer",
                     "Center": {
-                      "X": -7,
-                      "Y": -19
+                      "X": 9,
+                      "Y": -15
                     },
                     "Radius": 4,
-                    "Hardness": 0.7,
-                    "LayerId": 30
+                    "Hardness": 0.24,
+                    "LayerId": 20
                   },
                   {
                     "Operation": "PaintLayer",
                     "Center": {
-                      "X": 1,
-                      "Y": -14
-                    },
-                    "Radius": 4,
-                    "Hardness": 0.7,
-                    "LayerId": 30
-                  },
-                  {
-                    "Operation": "PaintLayer",
-                    "Center": {
-                      "X": 8,
-                      "Y": -10
+                      "X": -13,
+                      "Y": 0
                     },
                     "Radius": 5,
-                    "Hardness": 0.7,
-                    "LayerId": 30
+                    "Hardness": 0.24,
+                    "LayerId": 20
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 13,
+                      "Y": 4
+                    },
+                    "Radius": 5,
+                    "Hardness": 0.24,
+                    "LayerId": 20
                   },
                   {
                     "Operation": "PaintLayer",
@@ -381,6 +668,1074 @@
                     "Radius": 6,
                     "Hardness": 0.7,
                     "LayerId": 30
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -4,
+                      "Y": 3
+                    },
+                    "Radius": 4.7,
+                    "Hardness": 0.23,
+                    "LayerId": 30
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -10,
+                      "Y": 9
+                    },
+                    "Radius": 5.5,
+                    "Hardness": 0.23,
+                    "LayerId": 30
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 13,
+                      "Y": 9
+                    },
+                    "Radius": 5.5,
+                    "Hardness": 0.23,
+                    "LayerId": 30
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -6,
+                      "Y": 17
+                    },
+                    "Radius": 5.8,
+                    "Hardness": 0.23,
+                    "LayerId": 30
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3,
+                      "Y": 21
+                    },
+                    "Radius": 4.3,
+                    "Hardness": 0.23,
+                    "LayerId": 30
+                  }
+                ]
+              },
+              {
+                "Id": 4,
+                "Name": "Woodland floor and glade margins",
+                "Strokes": [
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 7,
+                      "Y": -26
+                    },
+                    "Radius": 6,
+                    "Hardness": 0.66,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -6,
+                      "Y": -26
+                    },
+                    "Radius": 6.5,
+                    "Hardness": 0.62,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -7,
+                      "Y": -18
+                    },
+                    "Radius": 7,
+                    "Hardness": 0.5,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 10,
+                      "Y": -18
+                    },
+                    "Radius": 6,
+                    "Hardness": 0.54,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 6,
+                      "Y": -12
+                    },
+                    "Radius": 5.6,
+                    "Hardness": 0.43,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -10,
+                      "Y": -9
+                    },
+                    "Radius": 6.6,
+                    "Hardness": 0.52,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1,
+                      "Y": -3
+                    },
+                    "Radius": 3.8,
+                    "Hardness": 0.47,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 14,
+                      "Y": -6
+                    },
+                    "Radius": 5.9,
+                    "Hardness": 0.62,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 7,
+                      "Y": 5
+                    },
+                    "Radius": 5,
+                    "Hardness": 0.58,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -5,
+                      "Y": 7
+                    },
+                    "Radius": 7,
+                    "Hardness": 0.58,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -4,
+                      "Y": -24
+                    },
+                    "Radius": 2.8,
+                    "Hardness": 0.1,
+                    "LayerId": 30,
+                    "Strength": 0.7
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 6,
+                      "Y": -20
+                    },
+                    "Radius": 2.8,
+                    "Hardness": 0.28,
+                    "LayerId": 30,
+                    "Strength": 0.65
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -5,
+                      "Y": -12
+                    },
+                    "Radius": 2.9,
+                    "Hardness": 0.14,
+                    "LayerId": 30,
+                    "Strength": 0.55
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 7,
+                      "Y": -8
+                    },
+                    "Radius": 2.7,
+                    "Hardness": 0.2,
+                    "LayerId": 30,
+                    "Strength": 0.65
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1,
+                      "Y": -28
+                    },
+                    "Radius": 1.9,
+                    "Hardness": 0.28,
+                    "LayerId": 30,
+                    "Strength": 0.62
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.4,
+                      "Y": -24.2
+                    },
+                    "Radius": 3.6,
+                    "Hardness": 0.51,
+                    "LayerId": 30,
+                    "Strength": 0.76
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1.5,
+                      "Y": -21.7
+                    },
+                    "Radius": 3.2,
+                    "Hardness": 0.42,
+                    "LayerId": 30,
+                    "Strength": 0.55
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 5.5,
+                      "Y": -22
+                    },
+                    "Radius": 2.5,
+                    "Hardness": 0.35,
+                    "LayerId": 30,
+                    "Strength": 0.67
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 5.5,
+                      "Y": -17
+                    },
+                    "Radius": 2.9,
+                    "Hardness": 0.33,
+                    "LayerId": 30,
+                    "Strength": 0.78
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.5,
+                      "Y": -26
+                    },
+                    "Radius": 2.1,
+                    "Hardness": 0.48,
+                    "LayerId": 30,
+                    "Strength": 0.75
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -0.65,
+                      "Y": -22.4
+                    },
+                    "Radius": 1.6,
+                    "Hardness": 0.3,
+                    "LayerId": 30,
+                    "Strength": 0.55
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 5,
+                      "Y": -21.2
+                    },
+                    "Radius": 2,
+                    "Hardness": 0.56,
+                    "LayerId": 30,
+                    "Strength": 0.75
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 8,
+                      "Y": -19.2
+                    },
+                    "Radius": 2.5,
+                    "Hardness": 0.47,
+                    "LayerId": 30,
+                    "Strength": 0.58
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -5.4,
+                      "Y": -18
+                    },
+                    "Radius": 2.5,
+                    "Hardness": 0.29,
+                    "LayerId": 30,
+                    "Strength": 0.62
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -7,
+                      "Y": -16.5
+                    },
+                    "Radius": 2,
+                    "Hardness": 0.46,
+                    "LayerId": 30,
+                    "Strength": 0.6
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.8,
+                      "Y": -9.7
+                    },
+                    "Radius": 2.2,
+                    "Hardness": 0.49,
+                    "LayerId": 30,
+                    "Strength": 0.7
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -5,
+                      "Y": 3
+                    },
+                    "Radius": 5.5,
+                    "Hardness": 0.67,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 5,
+                      "Y": 14
+                    },
+                    "Radius": 7.5,
+                    "Hardness": 0.45,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -3,
+                      "Y": 17
+                    },
+                    "Radius": 6.2,
+                    "Hardness": 0.55,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0,
+                      "Y": 24
+                    },
+                    "Radius": 6.7,
+                    "Hardness": 0.58,
+                    "LayerId": 20,
+                    "Strength": 1
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.4,
+                      "Y": -27.8
+                    },
+                    "Radius": 2.35,
+                    "Hardness": 0.5,
+                    "LayerId": 30,
+                    "Strength": 0.8
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.3,
+                      "Y": -27.35
+                    },
+                    "Radius": 1.9,
+                    "Hardness": 0.42,
+                    "LayerId": 30,
+                    "Strength": 0.77
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -4.8,
+                      "Y": -25.4
+                    },
+                    "Radius": 2.4,
+                    "Hardness": 0.44,
+                    "LayerId": 30,
+                    "Strength": 0.75
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 5,
+                      "Y": -25.9
+                    },
+                    "Radius": 1.5,
+                    "Hardness": 0.32,
+                    "LayerId": 30,
+                    "Strength": 0.67
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -0.6,
+                      "Y": -25.9
+                    },
+                    "Radius": 2.8,
+                    "Hardness": 0.48,
+                    "LayerId": 30,
+                    "Strength": 0.57
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -3.4,
+                      "Y": -25.1
+                    },
+                    "Radius": 1.85,
+                    "Hardness": 0.26,
+                    "LayerId": 20,
+                    "Strength": 0.88
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -0.2,
+                      "Y": -28.8
+                    },
+                    "Radius": 1.87,
+                    "Hardness": 0.32,
+                    "LayerId": 20,
+                    "Strength": 0.86
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2,
+                      "Y": -25.6
+                    },
+                    "Radius": 1.8,
+                    "Hardness": 0.32,
+                    "LayerId": 30,
+                    "Strength": 0.47
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.5,
+                      "Y": -28.2
+                    },
+                    "Radius": 1.6,
+                    "Hardness": 0.44,
+                    "LayerId": 20,
+                    "Strength": 0.91
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": 6.91,
+                      "Y": -21.47
+                    },
+                    "Radius": 1.72,
+                    "Hardness": 0.64,
+                    "Value": 0.31
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -4.97,
+                      "Y": -23.97
+                    },
+                    "Radius": 1.02,
+                    "Hardness": 0.64,
+                    "Value": 0.09
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": 17.81,
+                      "Y": -13.74
+                    },
+                    "Radius": 0.87,
+                    "Hardness": 0.64,
+                    "Value": 0.71
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -8.24,
+                      "Y": -24.34
+                    },
+                    "Radius": 1.07,
+                    "Hardness": 0.64,
+                    "Value": 0.77
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -3.05,
+                      "Y": -19.44
+                    },
+                    "Radius": 1.68,
+                    "Hardness": 0.64,
+                    "Value": 0.52
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": 8.03,
+                      "Y": -13.05
+                    },
+                    "Radius": 1.58,
+                    "Hardness": 0.64,
+                    "Value": 0.17
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -10.39,
+                      "Y": -13.79
+                    },
+                    "Radius": 1.82,
+                    "Hardness": 0.64,
+                    "Value": 0.15
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -1.9,
+                      "Y": -21.81
+                    },
+                    "Radius": 1.39,
+                    "Hardness": 0.64,
+                    "Value": 0.31
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -1.04,
+                      "Y": -24.92
+                    },
+                    "Radius": 1.92,
+                    "Hardness": 0.64,
+                    "Value": 0.58
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -4.39,
+                      "Y": -16.68
+                    },
+                    "Radius": 1.74,
+                    "Hardness": 0.64,
+                    "Value": 0.49
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -5.44,
+                      "Y": -24.8
+                    },
+                    "Radius": 0.85,
+                    "Hardness": 0.64,
+                    "Value": 0.13
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": -7.45,
+                      "Y": -17.91
+                    },
+                    "Radius": 1.53,
+                    "Hardness": 0.64,
+                    "Value": 0.22
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": 7.61,
+                      "Y": -18.83
+                    },
+                    "Radius": 1.25,
+                    "Hardness": 0.64,
+                    "Value": 0.21
+                  },
+                  {
+                    "Operation": "FoliageDensity",
+                    "Center": {
+                      "X": 6.53,
+                      "Y": -17.67
+                    },
+                    "Radius": 1.22,
+                    "Hardness": 0.64,
+                    "Value": 0.65
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1.35,
+                      "Y": -29.3
+                    },
+                    "Radius": 2.4,
+                    "Hardness": 0.4,
+                    "LayerId": 30,
+                    "Strength": 0.77
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.9,
+                      "Y": -29.3
+                    },
+                    "Radius": 2.2,
+                    "Hardness": 0.52,
+                    "LayerId": 30,
+                    "Strength": 0.7
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.6,
+                      "Y": -29.7
+                    },
+                    "Radius": 1.7,
+                    "Hardness": 0.48,
+                    "LayerId": 30,
+                    "Strength": 0.89
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 4.1,
+                      "Y": -27.9
+                    },
+                    "Radius": 2.25,
+                    "Hardness": 0.55,
+                    "LayerId": 30,
+                    "Strength": 0.84
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -0.4,
+                      "Y": -27.3
+                    },
+                    "Radius": 1.76,
+                    "Hardness": 0.54,
+                    "LayerId": 30,
+                    "Strength": 0.76
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.1,
+                      "Y": -28.15
+                    },
+                    "Radius": 1.44,
+                    "Hardness": 0.42,
+                    "LayerId": 20,
+                    "Strength": 0.7
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -4,
+                      "Y": -26.82
+                    },
+                    "Radius": 1.67,
+                    "Hardness": 0.38,
+                    "LayerId": 20,
+                    "Strength": 0.8
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1.8,
+                      "Y": -30
+                    },
+                    "Radius": 1.65,
+                    "Hardness": 0.4,
+                    "LayerId": 20,
+                    "Strength": 0.58
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0.48,
+                      "Y": -29.69
+                    },
+                    "Radius": 1.14,
+                    "Hardness": 0.4,
+                    "LayerId": 20,
+                    "Strength": 0.9
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 2.85,
+                      "Y": -29.57
+                    },
+                    "Radius": 1.13,
+                    "Hardness": 0.32,
+                    "LayerId": 20,
+                    "Strength": 0.86
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1,
+                      "Y": -27
+                    },
+                    "Radius": 1.7,
+                    "Hardness": 0.58,
+                    "LayerId": 20,
+                    "Strength": 0.82
+                  }
+                ]
+              },
+              {
+                "Id": 3,
+                "Name": "Meadow footpath",
+                "Strokes": [
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0.8,
+                      "Y": -35
+                    },
+                    "Radius": 1.51,
+                    "Hardness": 0.65,
+                    "LayerId": 40,
+                    "Strength": 0.13
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0.97,
+                      "Y": -32.99
+                    },
+                    "Radius": 1.61,
+                    "Hardness": 0.65,
+                    "LayerId": 40,
+                    "Strength": 0.64
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 1.5,
+                      "Y": -31.01
+                    },
+                    "Radius": 1.62,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 1.96,
+                      "Y": -29.02
+                    },
+                    "Radius": 1.52,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 2.52,
+                      "Y": -27.04
+                    },
+                    "Radius": 1.41,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.17,
+                      "Y": -25.1
+                    },
+                    "Radius": 1.35,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.52,
+                      "Y": -23.08
+                    },
+                    "Radius": 1.39,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.4,
+                      "Y": -21.1
+                    },
+                    "Radius": 1.5,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 2.75,
+                      "Y": -19.15
+                    },
+                    "Radius": 1.6,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 1.55,
+                      "Y": -17.5
+                    },
+                    "Radius": 1.62,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0.28,
+                      "Y": -15.9
+                    },
+                    "Radius": 1.54,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1.3,
+                      "Y": -14.58
+                    },
+                    "Radius": 1.43,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.42,
+                      "Y": -12.94
+                    },
+                    "Radius": 1.35,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -2.5,
+                      "Y": -11.01
+                    },
+                    "Radius": 1.38,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": -1.45,
+                      "Y": -9.35
+                    },
+                    "Radius": 1.49,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0.1,
+                      "Y": -8
+                    },
+                    "Radius": 1.59,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 1.84,
+                      "Y": -6.92
+                    },
+                    "Radius": 1.63,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.55,
+                      "Y": -5.79
+                    },
+                    "Radius": 1.56,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 5.12,
+                      "Y": -4.48
+                    },
+                    "Radius": 1.44,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 6.25,
+                      "Y": -2.82
+                    },
+                    "Radius": 1.36,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 7.11,
+                      "Y": -0.96
+                    },
+                    "Radius": 1.37,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 7.88,
+                      "Y": 0.94
+                    },
+                    "Radius": 1.47,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 8.42,
+                      "Y": 2.9
+                    },
+                    "Radius": 1.58,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 8.69,
+                      "Y": 4.93
+                    },
+                    "Radius": 1.63,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 8.13,
+                      "Y": 6.9
+                    },
+                    "Radius": 1.57,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 7.32,
+                      "Y": 8.76
+                    },
+                    "Radius": 1.45,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 6.22,
+                      "Y": 10.49
+                    },
+                    "Radius": 1.36,
+                    "Hardness": 0.65,
+                    "LayerId": 40
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 4.89,
+                      "Y": 12.04
+                    },
+                    "Radius": 1.37,
+                    "Hardness": 0.65,
+                    "LayerId": 40,
+                    "Strength": 0.8
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 3.47,
+                      "Y": 13.52
+                    },
+                    "Radius": 1.45,
+                    "Hardness": 0.65,
+                    "LayerId": 40,
+                    "Strength": 0.6
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 2.19,
+                      "Y": 15.11
+                    },
+                    "Radius": 1.57,
+                    "Hardness": 0.65,
+                    "LayerId": 40,
+                    "Strength": 0.4
+                  },
+                  {
+                    "Operation": "PaintLayer",
+                    "Center": {
+                      "X": 0.97,
+                      "Y": 16.76
+                    },
+                    "Radius": 1.63,
+                    "Hardness": 0.65,
+                    "LayerId": 40,
+                    "Strength": 0.2
                   }
                 ]
               }
@@ -422,84 +1777,132 @@
             {
               "Name": "grass",
               "Seed": 74,
-              "Density": 1.9,
-              "MaxInstances": 11500,
+              "Density": 1.1,
+              "MaxInstances": 7750,
               "Layers": [
                 "Meadow",
-                "Flowers"
+                "Flowers",
+                "Woodland"
               ],
-              "MinScale": 1.05,
-              "MaxScale": 1.65,
-              "ViewDistance": 40,
-              "FadeDistance": 6,
+              "MinScale": 1.46,
+              "MaxScale": 2.1,
+              "MinTint": {
+                "X": 0.7,
+                "Y": 0.78,
+                "Z": 0.5
+              },
+              "MaxTint": {
+                "X": 0.99,
+                "Y": 0.99,
+                "Z": 0.81
+              },
+              "ViewDistance": 48,
+              "FadeDistance": 9,
               "Lods": [
                 {
-                  "Distance": 40,
+                  "Distance": 4.5,
+                  "Model": "/models/meadow/grass-near.glb",
+                  "Material": "/materials/meadow/grass-near.mat"
+                },
+                {
+                  "Distance": 48,
                   "Model": "/models/meadow/grass.obj",
                   "Material": "/materials/meadow/grass.mat"
                 }
               ],
-              "CastShadows": false
+              "CastShadows": true,
+              "MaxHeight": 8.3,
+              "MaxSlope": 31,
+              "Offset": -0.06,
+              "ShadowDistance": 13
             },
             {
               "Name": "grass-dry",
               "Seed": 271,
-              "Density": 0.52,
-              "MaxInstances": 3500,
+              "Density": 0.24,
+              "MaxInstances": 1450,
               "Layers": [
                 "Meadow",
-                "Flowers"
+                "Flowers",
+                "Woodland"
               ],
-              "MinScale": 0.8,
-              "MaxScale": 1.4,
-              "ViewDistance": 35,
-              "FadeDistance": 6,
+              "MinScale": 1.1,
+              "MaxScale": 1.7,
+              "ViewDistance": 32,
+              "FadeDistance": 8,
               "Lods": [
                 {
-                  "Distance": 10,
-                  "Model": "/models/meadow/grass-dry-near.obj",
+                  "Distance": 7,
+                  "Model": "/models/meadow/grass-dry-near.glb",
                   "Material": "/materials/meadow/grass-dry-near.mat"
                 },
                 {
-                  "Distance": 35,
+                  "Distance": 32,
                   "Model": "/models/meadow/grass-dry.obj",
                   "Material": "/materials/meadow/grass-dry.mat"
                 }
               ],
-              "CastShadows": false
+              "CastShadows": true,
+              "MaxHeight": 8,
+              "MaxSlope": 31,
+              "Offset": -0.035,
+              "ShadowDistance": 9,
+              "MinTint": {
+                "X": 0.66,
+                "Y": 0.64,
+                "Z": 0.44
+              },
+              "MaxTint": {
+                "X": 0.95,
+                "Y": 0.94,
+                "Z": 0.79
+              }
             },
             {
               "Name": "grass-blades",
               "Seed": 4935,
-              "Density": 0.37,
-              "MaxInstances": 1450,
+              "Density": 9.4,
+              "MaxInstances": 2400,
               "Layers": [
-                "Meadow",
                 "Flowers"
               ],
-              "MinScale": 0.88,
-              "MaxScale": 1.55,
-              "ViewDistance": 12,
-              "FadeDistance": 3,
+              "MinScale": 1.33,
+              "MaxScale": 2.12,
+              "MinTint": {
+                "X": 0.72,
+                "Y": 0.82,
+                "Z": 0.52
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 0.98,
+                "Z": 0.83
+              },
+              "ViewDistance": 17,
+              "FadeDistance": 4,
               "Lods": [
                 {
-                  "Distance": 12,
-                  "Model": "/models/meadow/grass-near.obj",
-                  "Material": "/materials/meadow/grass-near.mat"
+                  "Distance": 17,
+                  "Model": "/models/meadow/grass.obj",
+                  "Material": "/materials/meadow/grass.mat"
                 }
               ],
-              "CastShadows": false
+              "CastShadows": true,
+              "MaxHeight": 5.7,
+              "MaxSlope": 26,
+              "Offset": -0.046,
+              "ShadowDistance": 10
             },
             {
               "Name": "wildflower",
               "Seed": 116,
-              "Density": 0.78,
-              "MaxInstances": 1400,
+              "Density": 0.36,
+              "MaxInstances": 150,
               "Layers": [
                 "Flowers"
               ],
-              "MinScale": 0.75,
-              "MaxScale": 1.1,
+              "MinScale": 0.64,
+              "MaxScale": 1.08,
               "ViewDistance": 30,
               "FadeDistance": 6,
               "Lods": [
@@ -509,18 +1912,21 @@
                   "Material": "/materials/meadow/wildflower.mat"
                 }
               ],
-              "CastShadows": false
+              "CastShadows": true,
+              "MaxSlope": 26,
+              "Offset": -0.035,
+              "ShadowDistance": 17
             },
             {
               "Name": "lupine",
               "Seed": 583,
-              "Density": 0.86,
-              "MaxInstances": 1350,
+              "Density": 0.14,
+              "MaxInstances": 43,
               "Layers": [
                 "Flowers"
               ],
-              "MinScale": 0.62,
-              "MaxScale": 1.0,
+              "MinScale": 0.57,
+              "MaxScale": 1.05,
               "ViewDistance": 34,
               "FadeDistance": 6,
               "Lods": [
@@ -530,18 +1936,21 @@
                   "Material": "/materials/meadow/lupine.mat"
                 }
               ],
-              "CastShadows": false
+              "CastShadows": true,
+              "MaxSlope": 26,
+              "Offset": -0.035,
+              "ShadowDistance": 17
             },
             {
               "Name": "beech",
-              "Seed": 906,
-              "Density": 0.008,
-              "MaxInstances": 40,
+              "Seed": 58,
+              "Density": 0.005,
+              "MaxInstances": 52,
               "Layers": [
                 "Woodland"
               ],
-              "MinScale": 0.55,
-              "MaxScale": 0.86,
+              "MinScale": 0.44,
+              "MaxScale": 0.87,
               "ViewDistance": 150,
               "MaterialBindings": [
                 {
@@ -559,26 +1968,63 @@
               ],
               "Lods": [
                 {
-                  "Distance": 40,
+                  "Distance": 28,
                   "Model": "/models/meadow/beech.glb"
+                },
+                {
+                  "Distance": 78,
+                  "Model": "/models/meadow/beech-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "beech_bark_lod2",
+                      "Material": "/materials/meadow/beech_bark.mat"
+                    },
+                    {
+                      "Slot": "beech_leaves_lod2",
+                      "Material": "/materials/meadow/beech_leaves.mat"
+                    }
+                  ]
                 },
                 {
                   "Distance": 150,
                   "Model": "/models/meadow/beech-low.glb",
-                  "ImpostorAtlas": "/textures/meadow/beech/beech.frames.json"
+                  "ImpostorAtlas": "/textures/meadow/beech/beech.frames.json",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "beech_bark_lod2",
+                      "Material": "/materials/meadow/beech_bark.mat"
+                    },
+                    {
+                      "Slot": "beech_leaves_lod2",
+                      "Material": "/materials/meadow/beech_leaves.mat"
+                    }
+                  ]
                 }
-              ]
+              ],
+              "MaxSlope": 27,
+              "Offset": -0.16,
+              "MinTint": {
+                "X": 0.77,
+                "Y": 0.81,
+                "Z": 0.71
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 74
             },
             {
               "Name": "birch",
-              "Seed": 90,
-              "Density": 0.004,
-              "MaxInstances": 20,
+              "Seed": 1389,
+              "Density": 0.005,
+              "MaxInstances": 38,
               "Layers": [
                 "Woodland"
               ],
-              "MinScale": 0.72,
-              "MaxScale": 1.03,
+              "MinScale": 0.66,
+              "MaxScale": 1.08,
               "ViewDistance": 150,
               "MaterialBindings": [
                 {
@@ -596,26 +2042,71 @@
               ],
               "Lods": [
                 {
-                  "Distance": 36,
+                  "Distance": 28,
                   "Model": "/models/meadow/birch.glb"
+                },
+                {
+                  "Distance": 73,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
                 },
                 {
                   "Distance": 150,
                   "Model": "/models/meadow/birch-low.glb",
-                  "ImpostorAtlas": "/textures/meadow/birch/birch.frames.json"
+                  "ImpostorAtlas": "/textures/meadow/birch/birch.frames.json",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
                 }
-              ]
+              ],
+              "MaxSlope": 27,
+              "Offset": -0.13,
+              "MinTint": {
+                "X": 0.85,
+                "Y": 0.87,
+                "Z": 0.73
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 74
             },
             {
               "Name": "Young beech",
-              "Seed": 817,
-              "Density": 0.009,
-              "MaxInstances": 36,
+              "Seed": 1146,
+              "Density": 0.008,
+              "MaxInstances": 48,
               "Layers": [
                 "Woodland"
               ],
-              "MinScale": 0.22,
-              "MaxScale": 0.45,
+              "MinScale": 0.1,
+              "MaxScale": 0.32,
               "ViewDistance": 120,
               "MaterialBindings": [
                 {
@@ -633,13 +2124,653 @@
               ],
               "Lods": [
                 {
-                  "Distance": 24,
+                  "Distance": 17,
                   "Model": "/models/meadow/beech.glb"
+                },
+                {
+                  "Distance": 62,
+                  "Model": "/models/meadow/beech-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "beech_bark_lod2",
+                      "Material": "/materials/meadow/beech_bark.mat"
+                    },
+                    {
+                      "Slot": "beech_leaves_lod2",
+                      "Material": "/materials/meadow/beech_leaves.mat"
+                    }
+                  ]
                 },
                 {
                   "Distance": 120,
                   "Model": "/models/meadow/beech-low.glb",
-                  "ImpostorAtlas": "/textures/meadow/beech/beech.frames.json"
+                  "ImpostorAtlas": "/textures/meadow/beech/beech.frames.json",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "beech_bark_lod2",
+                      "Material": "/materials/meadow/beech_bark.mat"
+                    },
+                    {
+                      "Slot": "beech_leaves_lod2",
+                      "Material": "/materials/meadow/beech_leaves.mat"
+                    }
+                  ]
+                }
+              ],
+              "MaxSlope": 29,
+              "Offset": -0.05,
+              "MaxHeight": 6,
+              "MinTint": {
+                "X": 0.72,
+                "Y": 0.77,
+                "Z": 0.62
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 54
+            },
+            {
+              "Name": "Young birch",
+              "Seed": 324,
+              "Density": 0.009,
+              "MaxInstances": 50,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.14,
+              "MaxScale": 0.4,
+              "ViewDistance": 120,
+              "MaterialBindings": [
+                {
+                  "Slot": "birch_bark",
+                  "Material": "/materials/meadow/birch_bark.mat"
+                },
+                {
+                  "Slot": "birch_leaves",
+                  "Material": "/materials/meadow/birch_leaves.mat"
+                },
+                {
+                  "Slot": "birch_twig",
+                  "Material": "/materials/meadow/birch_twig.mat"
+                }
+              ],
+              "Lods": [
+                {
+                  "Distance": 17,
+                  "Model": "/models/meadow/birch.glb"
+                },
+                {
+                  "Distance": 56,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
+                },
+                {
+                  "Distance": 120,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "ImpostorAtlas": "/textures/meadow/birch/birch.frames.json",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
+                }
+              ],
+              "MaxSlope": 30,
+              "Offset": -0.045,
+              "MaxHeight": 7,
+              "MinTint": {
+                "X": 0.81,
+                "Y": 0.87,
+                "Z": 0.65
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 54
+            },
+            {
+              "Name": "Ridge birch",
+              "Seed": 777,
+              "Density": 0.018,
+              "MaxInstances": 24,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.31,
+              "MaxScale": 0.48,
+              "ViewDistance": 150,
+              "MaterialBindings": [
+                {
+                  "Slot": "birch_bark",
+                  "Material": "/materials/meadow/birch_bark.mat"
+                },
+                {
+                  "Slot": "birch_leaves",
+                  "Material": "/materials/meadow/birch_leaves.mat"
+                },
+                {
+                  "Slot": "birch_twig",
+                  "Material": "/materials/meadow/birch_twig.mat"
+                }
+              ],
+              "Lods": [
+                {
+                  "Distance": 20,
+                  "Model": "/models/meadow/birch.glb"
+                },
+                {
+                  "Distance": 68,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
+                },
+                {
+                  "Distance": 150,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "ImpostorAtlas": "/textures/meadow/birch/birch.frames.json",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
+                }
+              ],
+              "MaxSlope": 23,
+              "Offset": -0.09,
+              "MinTint": {
+                "X": 0.77,
+                "Y": 0.83,
+                "Z": 0.73
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 60,
+              "MinHeight": 2.5,
+              "MaxHeight": 11
+            },
+            {
+              "Name": "Woodland edge birch",
+              "Seed": 744,
+              "Density": 0.008,
+              "MaxInstances": 34,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.32,
+              "MaxScale": 0.55,
+              "ViewDistance": 95,
+              "MaterialBindings": [
+                {
+                  "Slot": "birch_bark",
+                  "Material": "/materials/meadow/birch_bark.mat"
+                },
+                {
+                  "Slot": "birch_leaves",
+                  "Material": "/materials/meadow/birch_leaves.mat"
+                },
+                {
+                  "Slot": "birch_twig",
+                  "Material": "/materials/meadow/birch_twig.mat"
+                }
+              ],
+              "Lods": [
+                {
+                  "Distance": 17,
+                  "Model": "/models/meadow/birch.glb"
+                },
+                {
+                  "Distance": 54,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
+                },
+                {
+                  "Distance": 95,
+                  "Model": "/models/meadow/birch-low.glb",
+                  "ImpostorAtlas": "/textures/meadow/birch/birch.frames.json",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "birch_bark_lod2",
+                      "Material": "/materials/meadow/birch_bark.mat"
+                    },
+                    {
+                      "Slot": "birch_leaves_lod2",
+                      "Material": "/materials/meadow/birch_leaves.mat"
+                    },
+                    {
+                      "Slot": "birch_twig_lod2",
+                      "Material": "/materials/meadow/birch_twig.mat"
+                    }
+                  ]
+                }
+              ],
+              "MaxSlope": 30,
+              "Offset": -0.045,
+              "MaxHeight": 5,
+              "MinTint": {
+                "X": 0.81,
+                "Y": 0.87,
+                "Z": 0.65
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 54,
+              "MinHeight": -0.3
+            },
+            {
+              "Name": "Norway spruce",
+              "Seed": 213,
+              "Density": 0.004,
+              "MaxInstances": 26,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.68,
+              "MaxScale": 0.98,
+              "ViewDistance": 140,
+              "MaterialBindings": [
+                {
+                  "Slot": "spruce_branch",
+                  "Material": "/materials/meadow/spruce_branch.mat"
+                },
+                {
+                  "Slot": "spruce_deadwood",
+                  "Material": "/materials/meadow/spruce_deadwood.mat"
+                },
+                {
+                  "Slot": "spruce_needles",
+                  "Material": "/materials/meadow/spruce_needles.mat"
+                },
+                {
+                  "Slot": "spruce_bark",
+                  "Material": "/materials/meadow/spruce_bark.mat"
+                }
+              ],
+              "Lods": [
+                {
+                  "Distance": 20,
+                  "Model": "/models/meadow/spruce-near.glb"
+                },
+                {
+                  "Distance": 36,
+                  "Model": "/models/meadow/spruce.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "spruce_branch_lod1",
+                      "Material": "/materials/meadow/spruce_branch.mat"
+                    },
+                    {
+                      "Slot": "spruce_needles_lod1",
+                      "Material": "/materials/meadow/spruce_needles.mat"
+                    },
+                    {
+                      "Slot": "spruce_bark_lod1",
+                      "Material": "/materials/meadow/spruce_bark.mat"
+                    }
+                  ]
+                },
+                {
+                  "Distance": 140,
+                  "Model": "/models/meadow/spruce-low.glb",
+                  "MaterialBindings": [
+                    {
+                      "Slot": "spruce_needles_lod2",
+                      "Material": "/materials/meadow/spruce_needles.mat"
+                    },
+                    {
+                      "Slot": "spruce_bark_lod2",
+                      "Material": "/materials/meadow/spruce_bark.mat"
+                    }
+                  ]
+                }
+              ],
+              "MaxSlope": 30,
+              "Offset": -0.16,
+              "MaxHeight": 8,
+              "MinTint": {
+                "X": 0.78,
+                "Y": 0.84,
+                "Z": 0.76
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.97
+              },
+              "ShadowDistance": 64,
+              "MinHeight": -0.8
+            },
+            {
+              "Name": "shrub",
+              "Seed": 32,
+              "Density": 0.052,
+              "MaxInstances": 1060,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.25,
+              "MaxScale": 0.4,
+              "Offset": -0.04,
+              "ViewDistance": 59,
+              "FadeDistance": 10,
+              "ShadowDistance": 32,
+              "AlignToNormal": false,
+              "Lods": [
+                {
+                  "Distance": 59,
+                  "Model": "/models/meadow/shrub.glb"
+                }
+              ],
+              "MaterialBindings": [
+                {
+                  "Slot": "hazel_leaves_1",
+                  "Material": "/materials/meadow/shrub-leaves.mat"
+                },
+                {
+                  "Slot": "hazel_bark_1",
+                  "Material": "/materials/meadow/shrub-bark.mat"
+                },
+                {
+                  "Slot": "hazel_twig_1",
+                  "Material": "/materials/meadow/shrub-twig.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.7,
+                "Y": 0.78,
+                "Z": 0.6
+              },
+              "MaxTint": {
+                "X": 0.96,
+                "Y": 1,
+                "Z": 0.86
+              }
+            },
+            {
+              "Name": "fern",
+              "Seed": 43,
+              "Density": 0.165,
+              "MaxInstances": 2210,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.58,
+              "MaxScale": 1.16,
+              "Offset": -0.025,
+              "ViewDistance": 33,
+              "FadeDistance": 8,
+              "ShadowDistance": 20,
+              "AlignToNormal": false,
+              "Lods": [
+                {
+                  "Distance": 33,
+                  "Model": "/models/meadow/fern.glb",
+                  "Material": "/materials/meadow/fern.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.65,
+                "Y": 0.73,
+                "Z": 0.53
+              },
+              "MaxTint": {
+                "X": 0.94,
+                "Y": 1,
+                "Z": 0.89
+              }
+            },
+            {
+              "Name": "rock",
+              "Seed": 953,
+              "Density": 0.032,
+              "MaxInstances": 215,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.85,
+              "MaxScale": 2.66,
+              "Offset": -0.015,
+              "ViewDistance": 95,
+              "FadeDistance": 10,
+              "ShadowDistance": 64,
+              "AlignToNormal": true,
+              "Lods": [
+                {
+                  "Distance": 95,
+                  "Model": "/models/meadow/rock.glb",
+                  "Material": "/materials/meadow/rock.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.77,
+                "Y": 0.81,
+                "Z": 0.86
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 1
+              }
+            },
+            {
+              "Name": "rock-flat",
+              "Seed": 1430,
+              "Density": 0.17,
+              "MaxInstances": 150,
+              "Layers": [
+                "Flowers"
+              ],
+              "MinScale": 1.36,
+              "MaxScale": 3.92,
+              "Offset": -0.015,
+              "ViewDistance": 60,
+              "FadeDistance": 7,
+              "ShadowDistance": 48,
+              "AlignToNormal": true,
+              "Lods": [
+                {
+                  "Distance": 60,
+                  "Model": "/models/meadow/rock-flat.glb",
+                  "Material": "/materials/meadow/rock-flat.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.8,
+                "Y": 0.83,
+                "Z": 0.87
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 1
+              },
+              "MinHeight": 0.16
+            },
+            {
+              "Name": "litter",
+              "Seed": 76,
+              "Density": 0.39,
+              "MaxInstances": 1320,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.47,
+              "MaxScale": 0.92,
+              "Offset": -0.012,
+              "ViewDistance": 15,
+              "FadeDistance": 4,
+              "ShadowDistance": 7,
+              "AlignToNormal": true,
+              "Lods": [
+                {
+                  "Distance": 15,
+                  "Model": "/models/meadow/litter.glb",
+                  "Material": "/materials/meadow/litter.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.57,
+                "Y": 0.64,
+                "Z": 0.61
+              },
+              "MaxTint": {
+                "X": 0.92,
+                "Y": 0.9,
+                "Z": 0.8
+              }
+            },
+            {
+              "Name": "bilberry",
+              "Seed": 124,
+              "Density": 0.25,
+              "MaxInstances": 1710,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 1.35,
+              "MaxScale": 2.45,
+              "Offset": -0.025,
+              "ViewDistance": 20,
+              "FadeDistance": 6,
+              "ShadowDistance": 11,
+              "AlignToNormal": false,
+              "Lods": [
+                {
+                  "Distance": 20,
+                  "Model": "/models/meadow/bilberry.glb",
+                  "Material": "/materials/meadow/bilberry.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.64,
+                "Y": 0.78,
+                "Z": 0.64
+              },
+              "MaxTint": {
+                "X": 1,
+                "Y": 1,
+                "Z": 0.92
+              }
+            },
+            {
+              "Name": "moss",
+              "Seed": 430,
+              "Density": 0.165,
+              "MaxInstances": 1160,
+              "Layers": [
+                "Woodland"
+              ],
+              "MinScale": 0.73,
+              "MaxScale": 1.5,
+              "Offset": -0.01,
+              "ViewDistance": 18,
+              "FadeDistance": 6,
+              "ShadowDistance": 9,
+              "AlignToNormal": true,
+              "Lods": [
+                {
+                  "Distance": 18,
+                  "Model": "/models/meadow/moss.glb",
+                  "Material": "/materials/meadow/moss.mat"
+                }
+              ],
+              "MinTint": {
+                "X": 0.53,
+                "Y": 0.65,
+                "Z": 0.52
+              },
+              "MaxTint": {
+                "X": 0.86,
+                "Y": 0.94,
+                "Z": 0.74
+              }
+            },
+            {
+              "Name": "rose",
+              "Seed": 2169,
+              "Density": 0.09,
+              "MaxInstances": 110,
+              "Layers": [
+                "Flowers"
+              ],
+              "MinScale": 0.84,
+              "MaxScale": 1.35,
+              "Offset": -0.035,
+              "ViewDistance": 34,
+              "FadeDistance": 7,
+              "ShadowDistance": 21,
+              "AlignToNormal": false,
+              "Lods": [
+                {
+                  "Distance": 34,
+                  "Model": "/models/meadow/rose.glb",
+                  "Material": "/materials/meadow/rose.mat"
                 }
               ]
             }

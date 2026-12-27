@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "asset_browser",
+  "title": "Asset Browser",
+  "initialSize": [
+    800,
+    340
+  ],
+  "controller": {
+    "backend": "native",
+    "name": "asset_browser"
+  },
+  "children": [
+    {
+      "type": "row",
+      "id": "toolbar",
+      "children": [
+        {
+          "type": "button",
+          "id": "refresh",
+          "label": "Refresh",
+          "onClick": {
+            "command": "refresh"
+          }
+        },
+        {
+          "type": "inputText",
+          "id": "search",
+          "label": "Filter",
+          "value": {
+            "bind": "filter"
+          }
+        }
+      ]
+    },
+    {
+      "type": "custom",
+      "id": "body",
+      "widget": "asset_browser.contents"
+    }
+  ]
+}

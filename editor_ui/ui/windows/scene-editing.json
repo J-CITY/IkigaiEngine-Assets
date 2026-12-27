@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "scene_editing",
+  "title": "Scene Editing",
+  "initiallyOpen": false,
+  "initialSize": [365, 455],
+  "controller": { "backend": "native", "name": "scene_editing" },
+  "children": [
+    { "type": "text", "id": "selection", "value": { "bind": "gizmo.selection" } },
+    {
+      "type": "column", "id": "controls", "enabled": { "bind": "gizmo.idle" },
+      "children": [
+        {
+          "type": "row", "id": "transform", "children": [
+            { "type": "button", "id": "move", "label": "Move (W)", "onClick": { "command": "gizmo.move" } },
+            { "type": "button", "id": "rotate", "label": "Rotate (E)", "onClick": { "command": "gizmo.rotate" } },
+            { "type": "button", "id": "scale", "label": "Scale (R)", "enabled": { "bind": "gizmo.canScale" }, "onClick": { "command": "gizmo.scale" } }
+          ]
+        },
+        { "type": "combo", "id": "pivot", "label": "Pivot", "items": ["Active Pivot", "Selection Center"], "value": { "bind": "gizmo.pivot" } },
+        { "type": "combo", "id": "space", "label": "Space", "visible": { "bind": "gizmo.canOrient" }, "items": ["World", "Local"], "value": { "bind": "gizmo.space" } },
+        { "type": "checkbox", "id": "snap", "label": "Gizmo snap", "value": { "bind": "gizmo.snap" } },
+        {
+          "type": "row", "id": "selectionDisplay", "children": [
+            { "type": "checkbox", "id": "markers", "label": "Markers", "value": { "bind": "gizmo.markers" } },
+            { "type": "checkbox", "id": "outlines", "label": "Outlines", "value": { "bind": "gizmo.outlines" } },
+            { "type": "checkbox", "id": "bounds", "label": "Bounds", "value": { "bind": "gizmo.bounds" } }
+          ]
+        },
+        { "type": "checkbox", "id": "componentHandles", "label": "Component handles", "value": { "bind": "gizmo.componentHandles" } },
+        { "type": "custom", "id": "settings", "widget": "gizmo.settings" }
+      ]
+    },
+    { "type": "text", "id": "warning", "value": { "bind": "gizmo.warning" } }
+  ]
+}

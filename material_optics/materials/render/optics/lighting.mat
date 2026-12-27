@@ -1,0 +1,32 @@
+{
+  "ShaderPath": "/shaders/render/optics/lighting.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOAmbient": {
+      "X": 0.03,
+      "Y": 0.03,
+      "Z": 0.03
+    },
+    "data_UBOBackground": {
+      "X": 0.02,
+      "Y": 0.025,
+      "Z": 0.035
+    },
+    "style_ShadowTint": {
+      "X": 0.6,
+      "Y": 0.7,
+      "Z": 0.98
+    },
+    "style_RimTint": {
+      "X": 0.98,
+      "Y": 0.84,
+      "Z": 0.63
+    },
+    "style_RimPower": 3.0,
+    "style_UseRamp": 0.0
+  }
+}

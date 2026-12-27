@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "render_pass_inspector",
+  "title": "Render Pass Inspector",
+  "initiallyOpen": false,
+  "initialSize": [1000, 650],
+  "controller": { "backend": "native", "name": "render_diagnostics" },
+  "children": [
+    { "type": "text", "id": "status", "value": { "bind": "passes.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.40,
+      "children": [
+        { "type": "custom", "id": "passes", "widget": "passes.list" },
+        { "type": "custom", "id": "details", "widget": "passes.details" }
+      ]
+    }
+  ]
+}

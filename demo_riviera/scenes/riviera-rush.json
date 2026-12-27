@@ -1,0 +1,6607 @@
+{
+  "RenderPipeline": "/renderPipeline/environment-demo.json",
+  "Objects": [
+    {
+      "Name": "Sun",
+      "Id": 2,
+      "Components": [
+        {
+          "TransformComponentType": "class IKIGAI::ECS::TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 45,
+            "Y": -30,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "DirectionalLightType": "class IKIGAI::ECS::DirectionalLight",
+          "Color": {
+            "X": 1.0,
+            "Y": 0.9,
+            "Z": 0.75
+          },
+          "Intensity": 2.0,
+          "Distance": 100.0,
+          "CastShadows": true
+        }
+      ]
+    },
+    {
+      "Name": "Environment",
+      "Id": 20,
+      "Components": [
+        {
+          "TransformComponentType": "class IKIGAI::ECS::TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "EnvironmentComponentType": "class IKIGAI::ECS::EnvironmentComponent",
+          "Sun": {
+            "ObjectId": 2,
+            "Component": "DirectionalLight"
+          },
+          "Environment": {
+            "TimeOfDay": 14.0,
+            "DayDuration": 600,
+            "AnimateTime": false,
+            "SunAzimuth": 25.0,
+            "Clouds": "Cumulus",
+            "CloudCoverage": 0.28,
+            "CloudDarkness": 0.22,
+            "Precipitation": "Clear",
+            "PrecipitationIntensity": 0.0,
+            "MaxParticles": 1024,
+            "CollisionBudget": 64,
+            "WindDirection": {
+              "X": 1.0,
+              "Y": 0.2
+            },
+            "WindSpeed": 4,
+            "WetnessRate": 0.16,
+            "SurfaceWeatherQueryBudget": 32,
+            "CloudBottom": 420,
+            "CloudTop": 540,
+            "CloudDensity": 0.017,
+            "AtmosphereDensity": 0.58,
+            "Turbidity": 1.5,
+            "FogDensity": 7e-05,
+            "SunIntensity": 5.2
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Harbour and islands",
+      "Id": 3,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/harbour.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Yellow hatchback",
+      "Id": 4,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 129.175,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": -8.92,
+            "Y": -36.669,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/hatchback.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/car.mat"
+          ],
+          "MaterialNames": [
+            "car"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Personal best",
+      "Id": 5,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/hatchback.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/ghost.mat"
+          ],
+          "MaterialNames": [
+            "car"
+          ]
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "Left tyre smoke",
+      "Id": 6,
+      "ParentId": 4,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -0.85,
+            "Y": 0.15,
+            "Z": 1.32
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ParticleSystem3DComponentType": "ParticleSystem3DComponent",
+          "EffectPath": "/particles/vehicle/wheel.particle.json",
+          "AutoPlay": true,
+          "Seed": 1746,
+          "Parameters": {
+            "Tint": [
+              0.9,
+              0.9,
+              1,
+              0.46
+            ],
+            "Size": [
+              0.23,
+              0.23
+            ],
+            "Rate": [
+              24
+            ]
+          }
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "Right tyre smoke",
+      "Id": 7,
+      "ParentId": 4,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0.85,
+            "Y": 0.15,
+            "Z": 1.32
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ParticleSystem3DComponentType": "ParticleSystem3DComponent",
+          "EffectPath": "/particles/vehicle/wheel.particle.json",
+          "AutoPlay": true,
+          "Seed": 1747,
+          "Parameters": {
+            "Tint": [
+              0.9,
+              0.9,
+              1,
+              0.46
+            ],
+            "Size": [
+              0.23,
+              0.23
+            ],
+            "Rate": [
+              24
+            ]
+          }
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "Camera",
+      "Id": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -6.2,
+            "Y": 132.55,
+            "Z": 4.7
+          },
+          "LocalRotation": {
+            "X": 11.6,
+            "Y": 131,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "CameraComponentType": "class IKIGAI::ECS::CameraComponent",
+          "Mode": "PERSPECTIVE",
+          "Fov": 57,
+          "Near": 0.15,
+          "Far": 3500,
+          "Size": 5.0,
+          "GeometryCulling": true,
+          "GeometryBVHCulling": false,
+          "LightCulling": false
+        },
+        {
+          "IkigaiScriptComponentType": "IkigaiScriptComponent",
+          "Path": "Downhill"
+        },
+        {
+          "InputComponentType": "InputComponent",
+          "MapName": "Downhill"
+        },
+        {
+          "AudioBlendComponentType": "AudioBlendComponent",
+          "Parameters": [
+            {
+              "Name": "Audible",
+              "Initial": 0,
+              "SmoothingSeconds": 0.012
+            },
+            {
+              "Name": "Soundtrack",
+              "Initial": 0,
+              "SmoothingSeconds": 0.03
+            },
+            {
+              "Name": "Motor",
+              "Initial": 36,
+              "SmoothingSeconds": 0.012
+            },
+            {
+              "Name": "Throttle",
+              "Initial": 0,
+              "SmoothingSeconds": 0.02
+            },
+            {
+              "Name": "Slip",
+              "Initial": 0,
+              "SmoothingSeconds": 0.02
+            },
+            {
+              "Name": "RoadSpeed",
+              "Initial": 0,
+              "SmoothingSeconds": 0.03
+            }
+          ],
+          "Layers": [
+            {
+              "Source": "Race music",
+              "Curves": [
+                {
+                  "Parameter": "Audible",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "Soundtrack",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Source": "Engine",
+              "Curves": [
+                {
+                  "Parameter": "Audible",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "Motor",
+                  "Target": "Pitch",
+                  "Keys": [
+                    {
+                      "X": 34,
+                      "Y": 0.3541666666666667
+                    },
+                    {
+                      "X": 144,
+                      "Y": 1.5
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "Throttle",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0.40909090909090906
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Source": "Skid",
+              "Curves": [
+                {
+                  "Parameter": "Audible",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "Motor",
+                  "Target": "Pitch",
+                  "Keys": [
+                    {
+                      "X": 34,
+                      "Y": 0.3541666666666667
+                    },
+                    {
+                      "X": 144,
+                      "Y": 1.5
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "Slip",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 0.5,
+                      "Y": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Source": "Tyres",
+              "Curves": [
+                {
+                  "Parameter": "Audible",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "Slip",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 0.5,
+                      "Y": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Source": "Road noise",
+              "Curves": [
+                {
+                  "Parameter": "Audible",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 1,
+                      "Y": 1
+                    }
+                  ]
+                },
+                {
+                  "Parameter": "RoadSpeed",
+                  "Target": "Gain",
+                  "Keys": [
+                    {
+                      "X": 0,
+                      "Y": 0
+                    },
+                    {
+                      "X": 36,
+                      "Y": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 01",
+      "Id": 31,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 22.159744262695312,
+            "Y": 90.12211608886719,
+            "Z": -45.493690490722656
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-1.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 02",
+      "Id": 32,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -17.978931427001953,
+            "Y": 73.85700225830078,
+            "Z": -142.39405822753906
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-2.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 03",
+      "Id": 33,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -155.03713989257812,
+            "Y": 65.6035385131836,
+            "Z": -197.28602600097656
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-3.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 04",
+      "Id": 34,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -157.2522430419922,
+            "Y": 56.46802520751953,
+            "Z": -282.191650390625
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-4.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 05",
+      "Id": 35,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": -22.69518280029297,
+            "Y": 47.33251190185547,
+            "Z": -346.84832763671875
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-5.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 06",
+      "Id": 36,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 113.49543762207031,
+            "Y": 34.66896057128906,
+            "Z": -380.15386962890625
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-6.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 07",
+      "Id": 37,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 240.74517822265625,
+            "Y": 28.179990768432617,
+            "Z": -432.16827392578125
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-7.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 08",
+      "Id": 38,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 195.91909790039062,
+            "Y": 18.163034439086914,
+            "Z": -498.4085693359375
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-8.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 09",
+      "Id": 39,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 77.71736907958984,
+            "Y": 9.028074264526367,
+            "Z": -551.7487182617188
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-9.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 10",
+      "Id": 40,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 143.83978271484375,
+            "Y": -0.10688591003417969,
+            "Z": -611.4207153320312
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-10.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 11",
+      "Id": 41,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 247.84022521972656,
+            "Y": -9.241846084594727,
+            "Z": -676.4849243164062
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-11.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 12",
+      "Id": 42,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 170.25840759277344,
+            "Y": -19.258819580078125,
+            "Z": -776.030029296875
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-12.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Coastal road 13",
+      "Id": 43,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 120.88790893554688,
+            "Y": -24.61382484436035,
+            "Z": -848.770263671875
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ModelRendererType": "ModelRenderer",
+          "Path": "/models/downhill/coast-13.glb"
+        },
+        {
+          "MaterialRendererType": "MaterialRenderer",
+          "Materials": [
+            "/materials/downhill/coast.mat"
+          ],
+          "MaterialNames": [
+            "coast"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Race music",
+      "Id": 7001,
+      "ParentId": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "AudioComponentType": "AudioComponent",
+          "AudioPath": "/sounds/downhill/music.sound"
+        }
+      ]
+    },
+    {
+      "Name": "Engine",
+      "Id": 7002,
+      "ParentId": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "AudioComponentType": "AudioComponent",
+          "AudioPath": "/sounds/downhill/motor.sound"
+        }
+      ]
+    },
+    {
+      "Name": "Skid",
+      "Id": 7003,
+      "ParentId": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "AudioComponentType": "AudioComponent",
+          "AudioPath": "/sounds/downhill/skid.sound"
+        }
+      ]
+    },
+    {
+      "Name": "Tyres",
+      "Id": 7004,
+      "ParentId": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "AudioComponentType": "AudioComponent",
+          "AudioPath": "/sounds/downhill/tyres.sound"
+        }
+      ]
+    },
+    {
+      "Name": "Road noise",
+      "Id": 7005,
+      "ParentId": 1,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "AudioComponentType": "AudioComponent",
+          "AudioPath": "/sounds/downhill/road.sound"
+        }
+      ]
+    },
+    {
+      "Name": "Race HUD",
+      "Id": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorCanvasComponentType": "VectorCanvasComponent",
+          "SortingLayer": 12,
+          "DepthTest": false
+        }
+      ]
+    },
+    {
+      "Name": "HUD Timer",
+      "Id": 101,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 32,
+            "Y": 34,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 14 0 L 258 0 L 244 81 L 0 81 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ]
+    },
+    {
+      "Name": "Clock strip",
+      "Id": 102,
+      "ParentId": 101,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 5,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 4 0 L 153 0 L 149 26 L 0 26 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "Time trial",
+      "Id": 103,
+      "ParentId": 101,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 11,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "TIME TRIAL",
+          "Size": 18,
+          "Alignment": 1,
+          "WrapWidth": 142,
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time",
+      "Id": 104,
+      "ParentId": 101,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 31,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1.22,
+            "Y": 1.22,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 0",
+      "Id": 105,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 0",
+      "Id": 106,
+      "ParentId": 105,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 1",
+      "Id": 107,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 24,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 1",
+      "Id": 108,
+      "ParentId": 107,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 2",
+      "Id": 109,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 58,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 2",
+      "Id": 110,
+      "ParentId": 109,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 3",
+      "Id": 111,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 82,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 3",
+      "Id": 112,
+      "ParentId": 111,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 4",
+      "Id": 113,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 116,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 4",
+      "Id": 114,
+      "ParentId": 113,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 5",
+      "Id": 115,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 140,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 5",
+      "Id": 116,
+      "ParentId": 115,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time 6",
+      "Id": 117,
+      "ParentId": 104,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 164,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time strip 6",
+      "Id": 118,
+      "ParentId": 117,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Time punctuation",
+      "Id": 119,
+      "ParentId": 101,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 31,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1.22,
+            "Y": 1.22,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 48 10 L 53 10 L 53 15 L 48 15 Z M 48 23 L 53 23 L 53 28 L 48 28 Z M 106 28 L 111 28 L 111 33 L 106 33 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "Best",
+      "Id": 120,
+      "ParentId": 101,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 85,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 5 0 L 230 0 L 225 31 L 0 31 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ]
+    },
+    {
+      "Name": "Best title",
+      "Id": 121,
+      "ParentId": 120,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 8,
+            "Y": 7,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "BEST",
+          "Size": 20,
+          "Alignment": 1,
+          "WrapWidth": 68,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD No best",
+      "Id": 122,
+      "ParentId": 120,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 66,
+            "Y": 8,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "SET A TIME",
+          "Size": 19,
+          "Alignment": 1,
+          "WrapWidth": 158,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Best",
+      "Id": 123,
+      "ParentId": 120,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Record",
+      "Id": 124,
+      "ParentId": 123,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 86,
+            "Y": 4,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.64,
+            "Y": 0.64,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 0",
+      "Id": 125,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 0",
+      "Id": 126,
+      "ParentId": 125,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 1",
+      "Id": 127,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 24,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 1",
+      "Id": 128,
+      "ParentId": 127,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 2",
+      "Id": 129,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 58,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 2",
+      "Id": 130,
+      "ParentId": 129,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 3",
+      "Id": 131,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 82,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 3",
+      "Id": 132,
+      "ParentId": 131,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 4",
+      "Id": 133,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 116,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 4",
+      "Id": 134,
+      "ParentId": 133,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 5",
+      "Id": 135,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 140,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 5",
+      "Id": 136,
+      "ParentId": 135,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record 6",
+      "Id": 137,
+      "ParentId": 124,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 164,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record strip 6",
+      "Id": 138,
+      "ParentId": 137,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Record punctuation",
+      "Id": 139,
+      "ParentId": 123,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 86,
+            "Y": 4,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.64,
+            "Y": 0.64,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 48 10 L 53 10 L 53 15 L 48 15 Z M 48 23 L 53 23 L 53 28 L 48 28 Z M 106 28 L 111 28 L 111 33 L 106 33 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Split",
+      "Id": 140,
+      "ParentId": 101,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 120,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 5 0 L 230 0 L 225 32 L 0 32 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Split title",
+      "Id": 141,
+      "ParentId": 140,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 5,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "SPLIT",
+          "Size": 21,
+          "Alignment": 1,
+          "WrapWidth": 94,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Faster",
+      "Id": 142,
+      "ParentId": 140,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 89,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "-",
+          "Size": 23,
+          "Alignment": 1,
+          "WrapWidth": 25,
+          "Color": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Slower",
+      "Id": 143,
+      "ParentId": 140,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 89,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "+",
+          "Size": 23,
+          "Alignment": 1,
+          "WrapWidth": 25,
+          "Color": {
+            "X": 1,
+            "Y": 0.38,
+            "Z": 0.28,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta",
+      "Id": 144,
+      "ParentId": 140,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 117,
+            "Y": 4,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.66,
+            "Y": 0.66,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta 0",
+      "Id": 145,
+      "ParentId": 144,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta strip 0",
+      "Id": 146,
+      "ParentId": 145,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta 1",
+      "Id": 147,
+      "ParentId": 144,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 24,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta strip 1",
+      "Id": 148,
+      "ParentId": 147,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta 2",
+      "Id": 149,
+      "ParentId": 144,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 58,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta strip 2",
+      "Id": 150,
+      "ParentId": 149,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta 3",
+      "Id": 151,
+      "ParentId": 144,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 82,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta strip 3",
+      "Id": 152,
+      "ParentId": 151,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta 4",
+      "Id": 153,
+      "ParentId": 144,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 106,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta strip 4",
+      "Id": 154,
+      "ParentId": 153,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Delta punctuation",
+      "Id": 155,
+      "ParentId": 140,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 117,
+            "Y": 4,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.66,
+            "Y": 0.66,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 48 28 L 53 28 L 53 33 L 48 33 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Checkpoints",
+      "Id": 156,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 1014,
+            "Y": 34,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 14 0 L 234 0 L 220 81 L 0 81 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ]
+    },
+    {
+      "Name": "Checkpoint title",
+      "Id": 157,
+      "ParentId": 156,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 9,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "CHECKPOINT",
+          "Size": 22,
+          "Alignment": 1,
+          "WrapWidth": 234,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Count",
+      "Id": 158,
+      "ParentId": 156,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 47,
+            "Y": 33,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1.14,
+            "Y": 1.14,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Count 0",
+      "Id": 159,
+      "ParentId": 158,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Count strip 0",
+      "Id": 160,
+      "ParentId": 159,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "Total",
+      "Id": 161,
+      "ParentId": 156,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 68,
+            "Y": 28,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "/ 06",
+          "Size": 44,
+          "Alignment": 1,
+          "WrapWidth": 122,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Map",
+      "Id": 162,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 44,
+            "Y": 459,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Outline",
+      "Id": 163,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 80.00 218.00 L 82.87 214.87 L 85.73 211.74 L 88.60 208.62 L 91.47 205.49 L 94.31 202.35 L 96.50 198.89 L 97.22 195.05 L 96.37 191.23 L 94.03 187.85 L 90.47 185.26 L 86.12 183.64 L 81.61 182.30 L 77.10 180.96 L 72.59 179.61 L 68.09 178.27 L 63.58 176.93 L 59.07 175.59 L 54.56 174.25 L 50.06 172.91 L 45.55 171.57 L 41.04 170.23 L 36.53 168.89 L 32.03 167.55 L 27.52 166.21 L 23.01 164.87 L 18.60 163.35 L 14.88 160.92 L 12.48 157.56 L 11.72 153.73 L 12.70 149.94 L 15.28 146.68 L 19.13 144.38 L 23.64 143.08 L 28.26 141.99 L 32.87 140.91 L 37.48 139.83 L 42.09 138.75 L 46.70 137.67 L 51.32 136.59 L 55.93 135.51 L 60.54 134.43 L 65.15 133.35 L 69.76 132.27 L 74.38 131.19 L 78.85 129.72 L 82.79 126.74 L 86.36 122.73 L 89.88 118.56 L 93.66 115.15 L 97.97 113.21 L 102.89 112.99 L 108.32 114.23 L 114.03 116.24 L 119.69 118.10 L 124.97 118.91 L 129.72 118.22 L 134.33 117.14 L 138.95 116.06 L 143.56 114.98 L 148.17 113.89 L 152.78 112.81 L 157.39 111.73 L 162.00 110.64 L 166.31 108.97 L 169.51 106.09 L 171.01 102.42 L 170.56 98.56 L 168.24 95.18 L 164.44 92.84 L 159.87 91.67 L 155.20 90.78 L 150.53 89.89 L 145.85 89.00 L 141.18 88.10 L 136.51 87.21 L 131.84 86.32 L 127.16 85.43 L 122.49 84.54 L 117.82 83.64 L 113.15 82.75 L 108.47 81.86 L 103.80 80.97 L 99.23 79.80 L 95.55 77.35 L 93.59 73.82 L 93.77 69.96 L 96.03 66.56 L 99.92 64.33 L 104.51 63.22 L 109.16 62.25 L 113.81 61.28 L 118.46 60.31 L 123.11 59.35 L 127.76 58.38 L 132.41 57.41 L 137.06 56.44 L 141.71 55.47 L 146.36 54.51 L 151.01 53.54 L 155.65 52.52 L 159.97 50.86 L 163.41 48.17 L 165.56 44.70 L 166.19 40.86 L 165.22 37.06 L 162.75 33.73 L 159.10 31.23 L 154.91 29.33 L 150.67 27.49 L 146.44 25.65 L 142.21 23.81 L 137.97 21.98 L 133.78 20.07 L 130.09 17.59 L 127.20 14.49 L 125.24 10.94 L 123.77 7.22 L 122.31 3.51 M 75.91 130.83 L 80.53 129.75 L 85.14 128.67 L 89.75 127.58 L 94.36 126.50 L 98.97 125.42 L 103.59 124.34 L 108.20 123.26 L 112.81 122.18 L 117.42 121.10 L 122.03 120.02 L 126.65 118.94 L 128.18 118.58",
+          "Filled": false,
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "StrokeWidth": 12,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ]
+    },
+    {
+      "Name": "Road",
+      "Id": 164,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 80.00 218.00 L 82.87 214.87 L 85.73 211.74 L 88.60 208.62 L 91.47 205.49 L 94.31 202.35 L 96.50 198.89 L 97.22 195.05 L 96.37 191.23 L 94.03 187.85 L 90.47 185.26 L 86.12 183.64 L 81.61 182.30 L 77.10 180.96 L 72.59 179.61 L 68.09 178.27 L 63.58 176.93 L 59.07 175.59 L 54.56 174.25 L 50.06 172.91 L 45.55 171.57 L 41.04 170.23 L 36.53 168.89 L 32.03 167.55 L 27.52 166.21 L 23.01 164.87 L 18.60 163.35 L 14.88 160.92 L 12.48 157.56 L 11.72 153.73 L 12.70 149.94 L 15.28 146.68 L 19.13 144.38 L 23.64 143.08 L 28.26 141.99 L 32.87 140.91 L 37.48 139.83 L 42.09 138.75 L 46.70 137.67 L 51.32 136.59 L 55.93 135.51 L 60.54 134.43 L 65.15 133.35 L 69.76 132.27 L 74.38 131.19 L 78.85 129.72 L 82.79 126.74 L 86.36 122.73 L 89.88 118.56 L 93.66 115.15 L 97.97 113.21 L 102.89 112.99 L 108.32 114.23 L 114.03 116.24 L 119.69 118.10 L 124.97 118.91 L 129.72 118.22 L 134.33 117.14 L 138.95 116.06 L 143.56 114.98 L 148.17 113.89 L 152.78 112.81 L 157.39 111.73 L 162.00 110.64 L 166.31 108.97 L 169.51 106.09 L 171.01 102.42 L 170.56 98.56 L 168.24 95.18 L 164.44 92.84 L 159.87 91.67 L 155.20 90.78 L 150.53 89.89 L 145.85 89.00 L 141.18 88.10 L 136.51 87.21 L 131.84 86.32 L 127.16 85.43 L 122.49 84.54 L 117.82 83.64 L 113.15 82.75 L 108.47 81.86 L 103.80 80.97 L 99.23 79.80 L 95.55 77.35 L 93.59 73.82 L 93.77 69.96 L 96.03 66.56 L 99.92 64.33 L 104.51 63.22 L 109.16 62.25 L 113.81 61.28 L 118.46 60.31 L 123.11 59.35 L 127.76 58.38 L 132.41 57.41 L 137.06 56.44 L 141.71 55.47 L 146.36 54.51 L 151.01 53.54 L 155.65 52.52 L 159.97 50.86 L 163.41 48.17 L 165.56 44.70 L 166.19 40.86 L 165.22 37.06 L 162.75 33.73 L 159.10 31.23 L 154.91 29.33 L 150.67 27.49 L 146.44 25.65 L 142.21 23.81 L 137.97 21.98 L 133.78 20.07 L 130.09 17.59 L 127.20 14.49 L 125.24 10.94 L 123.77 7.22 L 122.31 3.51",
+          "Filled": false,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 6,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "Market",
+      "Id": 165,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 75.91 130.83 L 80.53 129.75 L 85.14 128.67 L 89.75 127.58 L 94.36 126.50 L 98.97 125.42 L 103.59 124.34 L 108.20 123.26 L 112.81 122.18 L 117.42 121.10 L 122.03 120.02 L 126.65 118.94 L 128.18 118.58",
+          "Filled": false,
+          "Color": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "StrokeWidth": 5,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 3
+        }
+      ]
+    },
+    {
+      "Name": "Gate 1",
+      "Id": 166,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 50.06624382129972,
+            "Y": 168.7006538643882,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gate centre 1",
+      "Id": 167,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 52.56624382129972,
+            "Y": 171.2006538643882,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 7,
+            "Y": 7
+          },
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "Gate 2",
+      "Id": 168,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 41.62735591813628,
+            "Y": 131.45544027173685,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gate centre 2",
+      "Id": 169,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 44.12735591813628,
+            "Y": 133.95544027173685,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 7,
+            "Y": 7
+          },
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "Gate 3",
+      "Id": 170,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 135.71232540519452,
+            "Y": 109.40770345223858,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gate centre 3",
+      "Id": 171,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 138.21232540519452,
+            "Y": 111.90770345223858,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 7,
+            "Y": 7
+          },
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "Gate 4",
+      "Id": 172,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 113.37569688935709,
+            "Y": 77.94166032350503,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gate centre 4",
+      "Id": 173,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 115.87569688935709,
+            "Y": 80.44166032350503,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 7,
+            "Y": 7
+          },
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "Gate 5",
+      "Id": 174,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 140.36231287216106,
+            "Y": 48.50659744723481,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gate centre 5",
+      "Id": 175,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 142.86231287216106,
+            "Y": 51.00659744723481,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 7,
+            "Y": 7
+          },
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "Gate 6",
+      "Id": 176,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 116.3095730714427,
+            "Y": -2.4894217926785984,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gate centre 6",
+      "Id": 177,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 118.8095730714427,
+            "Y": 0.010578207321401578,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 7,
+            "Y": 7
+          },
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Player",
+      "Id": 178,
+      "ParentId": 162,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 72,
+            "Y": 210,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 16,
+            "Y": 16
+          },
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 8
+        }
+      ]
+    },
+    {
+      "Name": "Pointer",
+      "Id": 179,
+      "ParentId": 178,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 2,
+            "Y": 2,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 12,
+            "Y": 12
+          },
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 9
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speedometer",
+      "Id": 180,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 1036,
+            "Y": 476,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 2,
+          "Size": {
+            "X": 208,
+            "Y": 208
+          },
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "Order": 1
+        }
+      ]
+    },
+    {
+      "Name": "Scale",
+      "Id": 181,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 11,
+            "Y": 11,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorShapeComponentType": "VectorShapeComponent",
+          "Shape": 4,
+          "Size": {
+            "X": 186,
+            "Y": 186
+          },
+          "Filled": false,
+          "StrokeWidth": 8,
+          "StrokeColor": {
+            "X": 0.32,
+            "Y": 0.41,
+            "Z": 0.52,
+            "W": 1
+          },
+          "StartAngle": 135,
+          "EndAngle": 405,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "Ticks",
+      "Id": 182,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 48.14 159.86 L 39.65 168.35 M 31.01 134.23 L 19.93 138.82 M 25.00 104.00 L 13.00 104.00 M 31.01 73.77 L 19.93 69.18 M 48.14 48.14 L 39.65 39.65 M 73.77 31.01 L 69.18 19.93 M 104.00 25.00 L 104.00 13.00 M 134.23 31.01 L 138.82 19.93 M 159.86 48.14 L 168.35 39.65 M 176.99 73.77 L 188.07 69.18 M 183.00 104.00 L 195.00 104.00 M 176.99 134.23 L 188.07 138.82 M 159.86 159.86 L 168.35 168.35",
+          "Filled": false,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 3,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 3
+        }
+      ]
+    },
+    {
+      "Name": "HUD Needle",
+      "Id": 183,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 104,
+            "Y": 104,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 72 -3 L 99 0 L 72 3 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 4
+        }
+      ]
+    },
+    {
+      "Name": "Gear plate",
+      "Id": 184,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 78,
+            "Y": 47,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 4 0 L 52 0 L 48 26 L 0 26 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "HUD Gear",
+      "Id": 185,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 98,
+            "Y": 49,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.61,
+            "Y": 0.61,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Gear 0",
+      "Id": 186,
+      "ParentId": 185,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Gear strip 0",
+      "Id": 187,
+      "ParentId": 186,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed",
+      "Id": 188,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 49,
+            "Y": 82,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1.62,
+            "Y": 1.62,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed 0",
+      "Id": 189,
+      "ParentId": 188,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed strip 0",
+      "Id": 190,
+      "ParentId": 189,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed 1",
+      "Id": 191,
+      "ParentId": 188,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 24,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed strip 1",
+      "Id": 192,
+      "ParentId": 191,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed 2",
+      "Id": 193,
+      "ParentId": 188,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 48,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Speed strip 2",
+      "Id": 194,
+      "ParentId": 193,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "Units",
+      "Id": 195,
+      "ParentId": 180,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 4,
+            "Y": 144,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "KM/H",
+          "Size": 19,
+          "Alignment": 1,
+          "WrapWidth": 200,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Title",
+      "Id": 196,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 450,
+            "Y": 35,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 380 0 L 373 44 L 0 44 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": true
+    },
+    {
+      "Name": "HUD Title text",
+      "Id": 197,
+      "ParentId": 196,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 10.0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "RIVIERA RUSH",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 368,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "HUD Left",
+      "Id": 198,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 450,
+            "Y": 35,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 380 0 L 373 44 L 0 44 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Left text",
+      "Id": 199,
+      "ParentId": 198,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 10.0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "<<   LEFT   /   80 KM/H",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 368,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "HUD Right",
+      "Id": 200,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 450,
+            "Y": 35,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 380 0 L 373 44 L 0 44 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Right text",
+      "Id": 201,
+      "ParentId": 200,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 10.0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "RIGHT   >>   /   90 KM/H",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 368,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "HUD Market entry",
+      "Id": 202,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 450,
+            "Y": 35,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 380 0 L 373 44 L 0 44 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Market entry text",
+      "Id": 203,
+      "ParentId": 202,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 10.0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "MARKET   >>   KEEP RIGHT",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 368,
+          "Color": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "HUD Shortcut",
+      "Id": 204,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 450,
+            "Y": 35,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 380 0 L 373 44 L 0 44 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Shortcut text",
+      "Id": 205,
+      "ParentId": 204,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 10.0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "MARKET   /   SHORTCUT",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 368,
+          "Color": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "Order": 2
+        }
+      ]
+    },
+    {
+      "Name": "HUD Start",
+      "Id": 206,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 318,
+            "Y": 610,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 13 0 L 644 0 L 631 76 L 0 76 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ]
+    },
+    {
+      "Name": "HUD Keys",
+      "Id": 207,
+      "ParentId": 206,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 5,
+            "Y": 11,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "W   /   START RUN",
+          "Size": 26,
+          "Alignment": 1,
+          "WrapWidth": 634,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Keyboard",
+      "Id": 208,
+      "ParentId": 206,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 46,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "A D STEER    S BRAKE    SPACE DRIFT    R RETRY    M MUSIC    P PAUSE",
+          "Size": 18,
+          "Alignment": 1,
+          "WrapWidth": 632,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Trigger",
+      "Id": 209,
+      "ParentId": 206,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 5,
+            "Y": 11,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "RT  OR  W    /    START RUN",
+          "Size": 26,
+          "Alignment": 1,
+          "WrapWidth": 634,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ],
+      "IsActive": true
+    },
+    {
+      "Name": "HUD Pad",
+      "Id": 210,
+      "ParentId": 206,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 6,
+            "Y": 46,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "LS STEER    LT BRAKE    A DRIFT    Y RETRY    X MUSIC    MENU PAUSE",
+          "Size": 18,
+          "Alignment": 1,
+          "WrapWidth": 632,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ],
+      "IsActive": true
+    },
+    {
+      "Name": "HUD Drift",
+      "Id": 211,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 520,
+            "Y": 634,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 240 0 L 233 42 L 0 42 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 1
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "Drift title",
+      "Id": 212,
+      "ParentId": 211,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 10,
+            "Y": 9,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "DRIFT",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 93,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Angle",
+      "Id": 213,
+      "ParentId": 211,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 106,
+            "Y": 6,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.84,
+            "Y": 0.84,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Angle 0",
+      "Id": 214,
+      "ParentId": 213,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Angle strip 0",
+      "Id": 215,
+      "ParentId": 214,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "HUD Angle 1",
+      "Id": 216,
+      "ParentId": 213,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 24,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Angle strip 1",
+      "Id": 217,
+      "ParentId": 216,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 6
+        }
+      ]
+    },
+    {
+      "Name": "Drift units",
+      "Id": 218,
+      "ParentId": 211,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 149,
+            "Y": 9,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "DEG",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 72,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 5
+        }
+      ]
+    },
+    {
+      "Name": "HUD Result",
+      "Id": 219,
+      "ParentId": 100,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 408,
+            "Y": 242,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 31 0 L 464 0 L 433 184 L 0 184 Z",
+          "Filled": true,
+          "Color": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeColor": {
+            "X": 0.035,
+            "Y": 0.075,
+            "Z": 0.15,
+            "W": 0.9
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 10
+        }
+      ],
+      "IsActive": false
+    },
+    {
+      "Name": "HUD Paused",
+      "Id": 220,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 20,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "PAUSED",
+          "Size": 45,
+          "Alignment": 1,
+          "WrapWidth": 432,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 11
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finished",
+      "Id": 221,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 20,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "FINISH",
+          "Size": 45,
+          "Alignment": 1,
+          "WrapWidth": 432,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 11
+        }
+      ]
+    },
+    {
+      "Name": "HUD New best",
+      "Id": 222,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 20,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "NEW BEST",
+          "Size": 45,
+          "Alignment": 1,
+          "WrapWidth": 432,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 11
+        }
+      ]
+    },
+    {
+      "Name": "HUD Resume keys",
+      "Id": 223,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 76,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "P  /  RESUME",
+          "Size": 23,
+          "Alignment": 1,
+          "WrapWidth": 432,
+          "Color": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "Order": 11
+        }
+      ]
+    },
+    {
+      "Name": "HUD Resume pad",
+      "Id": 224,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 76,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "MENU  /  RESUME",
+          "Size": 23,
+          "Alignment": 1,
+          "WrapWidth": 432,
+          "Color": {
+            "X": 0.19,
+            "Y": 1,
+            "Z": 0.82,
+            "W": 1
+          },
+          "Order": 11
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish status",
+      "Id": 225,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 143,
+            "Y": 70,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Retry plate",
+      "Id": 226,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 92,
+            "Y": 119,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 7 0 L 280 0 L 273 42 L 0 42 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 11
+        }
+      ]
+    },
+    {
+      "Name": "HUD Retry keys",
+      "Id": 227,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 92,
+            "Y": 129,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "R   /   RESTART",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 280,
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Retry pad",
+      "Id": 228,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 92,
+            "Y": 129,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "Y   /   RESTART",
+          "Size": 24,
+          "Alignment": 1,
+          "WrapWidth": 280,
+          "Color": {
+            "X": 0.03,
+            "Y": 0.06,
+            "Z": 0.13,
+            "W": 1
+          },
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time",
+      "Id": 229,
+      "ParentId": 225,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.97,
+            "Y": 0.97,
+            "Z": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 0",
+      "Id": 230,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 0",
+      "Id": 231,
+      "ParentId": 230,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 1",
+      "Id": 232,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 24,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 1",
+      "Id": 233,
+      "ParentId": 232,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 2",
+      "Id": 234,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 58,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 2",
+      "Id": 235,
+      "ParentId": 234,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 3",
+      "Id": 236,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 82,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 3",
+      "Id": 237,
+      "ParentId": 236,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 4",
+      "Id": 238,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 116,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 4",
+      "Id": 239,
+      "ParentId": 238,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 5",
+      "Id": 240,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 140,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 5",
+      "Id": 241,
+      "ParentId": 240,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time 6",
+      "Id": 242,
+      "ParentId": 229,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 164,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "ClipComponentType": "ClipComponent",
+          "Width": 20,
+          "Height": 36
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time strip 6",
+      "Id": 243,
+      "ParentId": 242,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "PathAsset": "/gui/riviera-digits.json",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Finish time punctuation",
+      "Id": 244,
+      "ParentId": 225,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 0.97,
+            "Y": 0.97,
+            "Z": 1
+          }
+        },
+        {
+          "VectorPathComponentType": "VectorPathComponent",
+          "Commands": "M 48 10 L 53 10 L 53 15 L 48 15 Z M 48 23 L 53 23 L 53 28 L 48 28 Z M 106 28 L 111 28 L 111 33 L 106 33 Z",
+          "Filled": true,
+          "Color": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeColor": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1,
+            "W": 1
+          },
+          "StrokeWidth": 0,
+          "Cap": 2,
+          "Join": 2,
+          "Order": 12
+        }
+      ]
+    },
+    {
+      "Name": "HUD Session best",
+      "Id": 245,
+      "ParentId": 219,
+      "Components": [
+        {
+          "TransformComponentType": "TransformComponent",
+          "LocalPosition": {
+            "X": 16,
+            "Y": 20,
+            "Z": 0
+          },
+          "LocalRotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "LocalScale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          }
+        },
+        {
+          "SdfTextComponentType": "SdfTextComponent",
+          "Text": "BEST  /  NOT SAVED",
+          "Size": 34,
+          "Alignment": 1,
+          "WrapWidth": 432,
+          "Color": {
+            "X": 1,
+            "Y": 0.84,
+            "Z": 0.1,
+            "W": 1
+          },
+          "Order": 11
+        }
+      ],
+      "IsActive": false
+    }
+  ]
+}

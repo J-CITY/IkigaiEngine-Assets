@@ -1,0 +1,16 @@
+{
+  "ShaderPath": "/shaders/render/baked/indirect.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOAmbient": {"X": 0.03, "Y": 0.03, "Z": 0.03},
+    "data_UBOBackground": {"X": 0.02, "Y": 0.025, "Z": 0.035},
+    "data_UBOLightmapSettings": {"X": 0, "Y": 0, "Z": 0, "W": 0},
+    "data_UBOProbeOrigin": {"X": 0, "Y": 0, "Z": 0, "W": 0},
+    "data_UBOProbeSpacing": {"X": 1, "Y": 1, "Z": 1, "W": 0},
+    "data_UBOProbeCount": {"X": 0, "Y": 0, "Z": 0, "W": 0}
+  }
+}

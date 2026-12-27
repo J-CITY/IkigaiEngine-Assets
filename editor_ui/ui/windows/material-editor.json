@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "material_editor",
+  "title": "Material Editor",
+  "initiallyOpen": false,
+  "initialSize": [940, 670],
+  "controller": { "backend": "native", "name": "material_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "material.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "material.path" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "material.open" } },
+        { "type": "button", "id": "new", "label": "New", "onClick": { "command": "material.new" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "material.reload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "actions", "children": [
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "material.save" } },
+        { "type": "button", "id": "copy", "label": "Save As", "onClick": { "command": "material.saveAs" } },
+        { "type": "button", "id": "child", "label": "Save as Child", "onClick": { "command": "material.child" } },
+        { "type": "button", "id": "apply", "label": "Apply to All", "onClick": { "command": "material.apply" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "material.undo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "material.redo" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "material.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.40,
+      "children": [
+        { "type": "custom", "id": "preview", "widget": "material.preview" },
+        { "type": "custom", "id": "properties", "widget": "material.properties" }
+      ]
+    }
+  ]
+}

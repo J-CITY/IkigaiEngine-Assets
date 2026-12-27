@@ -1,0 +1,13 @@
+{
+  "id": "demo_riviera",
+  "platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "requires": [
+    "vehicle",
+    "weather",
+    "environment"
+  ]
+}

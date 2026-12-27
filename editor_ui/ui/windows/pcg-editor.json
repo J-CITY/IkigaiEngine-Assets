@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "pcg_editor",
+  "title": "Procedural Content Graph",
+  "initiallyOpen": false,
+  "initialSize": [1180, 780],
+  "controller": { "backend": "native", "name": "pcg_editor" },
+  "children": [
+    { "type": "text", "id": "document", "value": { "bind": "pcg.title" } },
+    {
+      "type": "row", "id": "source", "children": [
+        { "type": "inputText", "id": "path", "label": "Asset", "value": { "bind": "pcg.path" }, "enabled": { "bind": "pcg.editable" } },
+        { "type": "button", "id": "open", "label": "Open", "onClick": { "command": "pcg.open" }, "enabled": { "bind": "pcg.editable" } },
+        { "type": "button", "id": "reload", "label": "Reload", "onClick": { "command": "pcg.reload" }, "enabled": { "bind": "pcg.canReload" } }
+      ]
+    },
+    {
+      "type": "row", "id": "documentCommands", "children": [
+        { "type": "button", "id": "new", "label": "New Graph", "onClick": { "command": "pcg.new" }, "enabled": { "bind": "pcg.editable" } },
+        { "type": "button", "id": "save", "label": "Save", "onClick": { "command": "pcg.save" }, "enabled": { "bind": "pcg.canSave" } },
+        { "type": "button", "id": "saveAs", "label": "Save As", "onClick": { "command": "pcg.saveAs" }, "enabled": { "bind": "pcg.canSave" } },
+        { "type": "button", "id": "undo", "label": "Undo", "onClick": { "command": "pcg.undo" }, "enabled": { "bind": "pcg.canUndo" } },
+        { "type": "button", "id": "redo", "label": "Redo", "onClick": { "command": "pcg.redo" }, "enabled": { "bind": "pcg.canRedo" } },
+        { "type": "button", "id": "bake", "label": "Bake to Scene", "onClick": { "command": "pcg.bake" }, "enabled": { "bind": "pcg.canBake" } }
+      ]
+    },
+    { "type": "text", "id": "status", "value": { "bind": "pcg.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.65,
+      "children": [
+        {
+          "type": "split", "id": "graphAndDiagnostics", "direction": "vertical", "ratio": 0.78,
+          "children": [
+            { "type": "custom", "id": "canvas", "widget": "pcg.canvas" },
+            { "type": "custom", "id": "diagnostics", "widget": "pcg.diagnostics" }
+          ]
+        },
+        {
+          "type": "split", "id": "inspectorAndPreview", "direction": "vertical", "ratio": 0.52,
+          "children": [
+            { "type": "custom", "id": "inspector", "widget": "pcg.inspector" },
+            { "type": "custom", "id": "preview", "widget": "pcg.preview" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 {
-  "ShaderPath": "/shaders/render/portable/vegetation.shader",
+  "ShaderPath": "/shaders/meadow/tree.shader",
+  "UseSurfaceGeometryShader": true,
   "IsDeferred": true,
   "BackfaceCulling": true,
   "PbrLayers": {
@@ -8,17 +9,38 @@
     "AlphaCutoff": 0.5,
     "Layers": [
       {
-        "Roughness": 0.699999988079071,
+        "Roughness": 0.87,
         "Color": {
-          "X": 1,
-          "Y": 1,
-          "Z": 1,
+          "X": 0.48,
+          "Y": 0.56,
+          "Z": 0.6,
           "W": 1
         },
-        "AlbedoMap": "/textures/meadow/beech-1.png",
-        "NormalMap": "/textures/meadow/beech-0.png"
+        "AlbedoMap": "/textures/meadow/beech-bark-diff.texture",
+        "NormalMap": "/textures/meadow/beech-bark-nor_gl.texture",
+        "NormalStrength": 0.95,
+        "Tiling": {
+          "X": 1,
+          "Y": 1.6666667
+        }
+      },
+      {
+        "BlendMode": "Detail",
+        "NormalMap": "/textures/meadow/bark-detail.texture",
+        "HeightMap": "/textures/meadow/bark-cavity.texture",
+        "NormalStrength": 0.3,
+        "AmbientOcclusion": 0.57,
+        "Tiling": {
+          "X": 3,
+          "Y": 10
+        }
       }
     ]
   },
-  "Uniforms": {}
+  "Uniforms": {
+    "tree_UBOu_Birch": 0.0,
+    "tree_UBOu_ConeProfile": 0.0,
+    "tree_UBOu_NormalBlend": 0.0,
+    "tree_UBOu_Occlusion": 0.85
+  }
 }

@@ -1,0 +1,11 @@
+{
+  "Type": "SOUND",
+  "Volume": 0.88,
+  "InitialGain": 0,
+  "State": "PLAY",
+  "Pan": 0,
+  "Is3D": false,
+  "IsLooped": true,
+  "Bus": "Music",
+  "PathSoundSource": "/sounds/downhill/music.wav"
+}

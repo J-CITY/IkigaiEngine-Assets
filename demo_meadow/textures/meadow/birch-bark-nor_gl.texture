@@ -1,0 +1,9 @@
+{
+  "PathTexture": ["/textures/meadow/birch-bark-nor_gl.png"],
+  "Channels": 4,
+  "PixelType": "RGBA_INT",
+  "UseMipmap": true,
+  "MipMapCount": 11,
+  "WrapS": "REPEAT",
+  "WrapT": "REPEAT"
+}

@@ -1,0 +1,8 @@
+{
+  "ShaderPath": "/shaders/render/projected/composite.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "Uniforms": {}
+}

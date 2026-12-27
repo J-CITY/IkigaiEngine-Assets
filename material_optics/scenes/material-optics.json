@@ -1,0 +1,163 @@
+{
+  "RenderPipeline": "/renderPipeline/material-optics.json",
+  "Objects": [
+    {
+      "Name": "Camera",
+      "Id": 1,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0, "Y": 2.3, "Z": -7.35}, "LocalRotation": {"X": 1.2, "Y": 0, "Z": 0}, "LocalScale": {"X": 1, "Y": 1, "Z": 1}},
+        {"CameraComponentType": "CameraComponent", "Mode": "PERSPECTIVE", "Fov": 40.0, "Near": 0.1, "Far": 80.0, "Size": 5.0, "GeometryCulling": false, "GeometryBVHCulling": false, "LightCulling": false}
+      ]
+    },
+    {
+      "Name": "Warm key",
+      "Id": 2,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0, "Y": 0, "Z": 0}, "LocalRotation": {"X": 32, "Y": -28, "Z": 0}, "LocalScale": {"X": 1, "Y": 1, "Z": 1}},
+        {"DirectionalLightType": "DirectionalLight", "Color": {"X": 1.0, "Y": 0.93, "Z": 0.85}, "Intensity": 3.3, "Distance": 60.0, "CastShadows": true, "ShadowNear": 0.1, "ShadowFar": 40.0}
+      ]
+    },
+    {
+      "Name": "Cool fill",
+      "Id": 3,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 4.6, "Y": 3.9, "Z": -1.35}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 1, "Y": 1, "Z": 1}},
+        {"PointLightType": "PointLight", "Color": {"X": 0.48, "Y": 0.72, "Z": 1.0}, "Intensity": 8.0, "Constant": 1.0, "Linear": 0.15, "Quadratic": 0.16}
+      ]
+    },
+    {
+      "Name": "Warm edge",
+      "Id": 4,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": -4.2, "Y": 3.5, "Z": 1.45}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 1, "Y": 1, "Z": 1}},
+        {"PointLightType": "PointLight", "Color": {"X": 1.0, "Y": 0.46, "Z": 0.23}, "Intensity": 7.0, "Constant": 1.0, "Linear": 0.18, "Quadratic": 0.22}
+      ]
+    },
+    {
+      "Name": "clearCoat",
+      "Id": 5,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": -2.43, "Y": 3.2, "Z": 0}, "LocalRotation": {"X": 0, "Y": 15, "Z": 0}, "LocalScale": {"X": 0.95, "Y": 0.95, "Z": 0.95}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/sphere.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/render/optics/clearCoat.mat"]}
+      ]
+    },
+    {
+      "Name": "brushedMetal",
+      "Id": 6,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0.0, "Y": 3.2, "Z": 0}, "LocalRotation": {"X": 0, "Y": 15, "Z": 0}, "LocalScale": {"X": 0.95, "Y": 0.95, "Z": 0.95}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/sphere.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/render/optics/brushedMetal.mat"]}
+      ]
+    },
+    {
+      "Name": "thinFilm",
+      "Id": 7,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 2.43, "Y": 3.2, "Z": 0}, "LocalRotation": {"X": 0, "Y": 15, "Z": 0}, "LocalScale": {"X": 0.95, "Y": 0.95, "Z": 0.95}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/sphere.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/render/optics/thinFilm.mat"]}
+      ]
+    },
+    {
+      "Name": "toon",
+      "Id": 8,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": -2.43, "Y": 1.0, "Z": 0}, "LocalRotation": {"X": 0, "Y": 15, "Z": 0}, "LocalScale": {"X": 0.95, "Y": 0.95, "Z": 0.95}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/sphere.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/render/optics/toon.mat"]}
+      ]
+    },
+    {
+      "Name": "wax",
+      "Id": 9,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0.0, "Y": 1.0, "Z": 0}, "LocalRotation": {"X": 0, "Y": 15, "Z": 0}, "LocalScale": {"X": 0.95, "Y": 0.95, "Z": 0.95}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/sphere.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/render/optics/wax.mat"]}
+      ]
+    },
+    {
+      "Name": "glass",
+      "Id": 10,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 2.43, "Y": 1.0, "Z": 0}, "LocalRotation": {"X": 0, "Y": 15, "Z": 0}, "LocalScale": {"X": 0.95, "Y": 0.95, "Z": 0.95}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/sphere.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/render/optics/glass.mat"]}
+      ]
+    },
+    {
+      "Name": "Bottom shelf",
+      "Id": 11,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0, "Y": -0.06, "Z": 0.4}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 5, "Y": 0.11, "Z": 1.65}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Stone.mat"]}
+      ]
+    },
+    {
+      "Name": "Middle shelf",
+      "Id": 12,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0, "Y": 2.14, "Z": 0.4}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 5, "Y": 0.11, "Z": 1.65}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Stone.mat"]}
+      ]
+    },
+    {
+      "Name": "Backdrop",
+      "Id": 13,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 0, "Y": 2, "Z": 2.25}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 8, "Y": 6, "Z": 0.1}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Stone.mat"]}
+      ]
+    },
+    {
+      "Name": "Refraction stripe 1",
+      "Id": 14,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 2.23, "Y": 1.02, "Z": 1.85}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 0.085, "Y": 1.03, "Z": 0.05}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Ochre.mat"]}
+      ]
+    },
+    {
+      "Name": "Refraction stripe 2",
+      "Id": 15,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 2.65, "Y": 1.02, "Z": 1.85}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 0.085, "Y": 1.03, "Z": 0.05}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Ochre.mat"]}
+      ]
+    },
+    {
+      "Name": "Refraction stripe 3",
+      "Id": 16,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 3.07, "Y": 1.02, "Z": 1.85}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 0.085, "Y": 1.03, "Z": 0.05}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Ochre.mat"]}
+      ]
+    },
+    {
+      "Name": "Refraction stripe 4",
+      "Id": 17,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 3.49, "Y": 1.02, "Z": 1.85}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 0.085, "Y": 1.03, "Z": 0.05}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Ochre.mat"]}
+      ]
+    },
+    {
+      "Name": "Refraction stripe 5",
+      "Id": 18,
+      "Components": [
+        {"TransformComponentType": "TransformComponent", "LocalPosition": {"X": 3.91, "Y": 1.02, "Z": 1.85}, "LocalRotation": {"X": 0, "Y": 0, "Z": 0}, "LocalScale": {"X": 0.085, "Y": 1.03, "Z": 0.05}},
+        {"ModelRendererType": "ModelRenderer", "Path": "/models/weather/cube.obj"},
+        {"MaterialRendererType": "MaterialRenderer", "MaterialNames": ["default"], "Materials": ["/materials/lighting-demo/Ochre.mat"]}
+      ]
+    }
+  ]
+}

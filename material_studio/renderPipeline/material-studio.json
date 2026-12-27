@@ -1,0 +1,200 @@
+{
+  "##parent": "/renderPipeline/material-optics.json",
+  "##patch": [
+    {
+      "op": "replace",
+      "path": "/Name",
+      "value": "MaterialStudio"
+    },
+    { "op": "test", "path": "/Stages/11/Name", "value": "SSR" },
+    { "op": "add", "path": "/Stages/11/Enabled", "value": false },
+    { "op": "test", "path": "/Stages/12/Name", "value": "SSGI" },
+    { "op": "add", "path": "/Stages/12/Enabled", "value": false },
+    {
+      "op": "add",
+      "path": "/ProjectedDecals",
+      "value": {
+        "Enabled": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "ExposureMeter",
+        "Size": "FIXED",
+        "Scale": 1,
+        "History": false,
+        "Resource": {
+          "Width": 32,
+          "Height": 18,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "NEAREST",
+          "MagFilter": "NEAREST"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "ExposureHistogram",
+        "Size": "FIXED",
+        "Scale": 1,
+        "History": false,
+        "Resource": {
+          "Width": 64,
+          "Height": 1,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "NEAREST",
+          "MagFilter": "NEAREST"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Textures/-",
+      "value": {
+        "Name": "ExposureHistory",
+        "Size": "FIXED",
+        "Scale": 1,
+        "History": true,
+        "Resource": {
+          "Width": 1,
+          "Height": 1,
+          "TexType": "TEXTURE_2D",
+          "PixelType": "RGBA_FLOAT",
+          "IsFloat": true,
+          "UseMipmap": false,
+          "Channels": 4,
+          "MinFilter": "NEAREST",
+          "MagFilter": "NEAREST"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/FrameBuffers/-",
+      "value": {
+        "Name": "ExposureMeter",
+        "Textures": [
+          "ExposureMeter"
+        ],
+        "Depth": ""
+      }
+    },
+    {
+      "op": "add",
+      "path": "/FrameBuffers/-",
+      "value": {
+        "Name": "ExposureHistogram",
+        "Textures": [
+          "ExposureHistogram"
+        ],
+        "Depth": ""
+      }
+    },
+    {
+      "op": "add",
+      "path": "/FrameBuffers/-",
+      "value": {
+        "Name": "ExposureHistory",
+        "Textures": [
+          "ExposureHistory"
+        ],
+        "Depth": ""
+      }
+    },
+    {
+      "op": "test",
+      "path": "/Stages/28/Name",
+      "value": "colorGrading"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/28/Material",
+      "value": "/materials/render/portable/profileGrade.mat"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/28/Enabled",
+      "value": true
+    },
+    {
+      "op": "test",
+      "path": "/Stages/26/Name",
+      "value": "Tonemap"
+    },
+    {
+      "op": "replace",
+      "path": "/Stages/26",
+      "value": {
+        "Name": "Tonemap",
+        "Draw": "QUAD",
+        "Material": "/materials/render/portable/tonemapExposure.mat",
+        "FrameBuffer": "Display",
+        "Uniforms": {
+          "Scene": "Motion",
+          "Bloom": "Bloom",
+          "AdaptedExposure": "ExposureHistory"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Stages/26",
+      "value": {
+        "Name": "ExposureMeter",
+        "Draw": "QUAD",
+        "Material": "/materials/render/portable/exposureMeter.mat",
+        "FrameBuffer": "ExposureMeter",
+        "Uniforms": {
+          "Scene": "Motion"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Stages/27",
+      "value": {
+        "Name": "ExposureHistogram",
+        "Draw": "QUAD",
+        "Material": "/materials/render/portable/exposureHistogram.mat",
+        "FrameBuffer": "ExposureHistogram",
+        "Uniforms": {
+          "Meter": "ExposureMeter"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/Stages/28",
+      "value": {
+        "Name": "AutoExposure",
+        "Draw": "QUAD",
+        "Material": "/materials/render/portable/autoExposure.mat",
+        "FrameBuffer": "ExposureHistory",
+        "Uniforms": {
+          "Histogram": "ExposureHistogram",
+          "PreviousExposure": "ExposureHistoryPrevious"
+        },
+        "ClearColor": true,
+        "ClearDepth": false
+      }
+    }
+  ]
+}

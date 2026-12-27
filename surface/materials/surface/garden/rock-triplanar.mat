@@ -1,0 +1,14 @@
+{
+  "##parent": "/materials/surface/garden/rock.mat",
+  "##patch": [
+    { "op": "test", "path": "/PbrLayers/Layers/0/AlbedoMap", "value": "/textures/surface/garden/rock.png" },
+    { "op": "replace", "path": "/PbrLayers/Layers/0/AlbedoMap", "value": "/textures/surface/garden/rock.texture" },
+    { "op": "replace", "path": "/PbrLayers/Layers/0/NormalMap", "value": "/textures/surface/garden/rock-normal.texture" },
+    { "op": "replace", "path": "/PbrLayers/Layers/0/HeightMap", "value": "/textures/surface/garden/rock-height.texture" },
+    {
+      "op": "add",
+      "path": "/PbrLayers/Layers/0/Mapping",
+      "value": { "Projection": "WorldTriplanar", "Sharpness": 4.0 }
+    }
+  ]
+}

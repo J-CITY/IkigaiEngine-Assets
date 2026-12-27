@@ -306,18 +306,18 @@
     },
     {
       "Name": "AO",
-      "Scale": 0.5,
+      "Scale": 1,
       "History": false,
       "Resource": {
         "Width": 0,
         "Height": 0,
         "TexType": "TEXTURE_2D",
-        "PixelType": "RGBA_FLOAT",
+        "PixelType": "R_FLOAT",
         "IsFloat": true,
         "UseMipmap": false,
-        "Channels": 4,
-        "MinFilter": "LINEAR",
-        "MagFilter": "LINEAR"
+        "Channels": 1,
+        "MinFilter": "NEAREST",
+        "MagFilter": "NEAREST"
       }
     },
     {
@@ -499,6 +499,38 @@
     {
       "Name": "Bloom",
       "Scale": 0.5,
+      "History": false,
+      "Resource": {
+        "Width": 0,
+        "Height": 0,
+        "TexType": "TEXTURE_2D",
+        "PixelType": "RGBA_FLOAT",
+        "IsFloat": true,
+        "UseMipmap": false,
+        "Channels": 4,
+        "MinFilter": "LINEAR",
+        "MagFilter": "LINEAR"
+      }
+    },
+    {
+      "Name": "SunScattering",
+      "Scale": 0.5,
+      "History": false,
+      "Resource": {
+        "Width": 0,
+        "Height": 0,
+        "TexType": "TEXTURE_2D",
+        "PixelType": "RGBA_FLOAT",
+        "IsFloat": true,
+        "UseMipmap": false,
+        "Channels": 4,
+        "MinFilter": "LINEAR",
+        "MagFilter": "LINEAR"
+      }
+    },
+    {
+      "Name": "SunlitScene",
+      "Scale": 1,
       "History": false,
       "Resource": {
         "Width": 0,
@@ -17717,6 +17749,20 @@
       "Depth": "Depth"
     },
     {
+      "Name": "SunScattering",
+      "Textures": [
+        "SunScattering"
+      ],
+      "Depth": ""
+    },
+    {
+      "Name": "SunlitScene",
+      "Textures": [
+        "SunlitScene"
+      ],
+      "Depth": ""
+    },
+    {
       "Name": "Optional_volumetricLight",
       "Textures": [
         "Optional_volumetricLight"
@@ -18669,7 +18715,7 @@
     {
       "Name": "SSAO",
       "Draw": "QUAD",
-      "Material": "/materials/render/portable/ssao.mat",
+      "Material": "/materials/weather/contactAO.mat",
       "FrameBuffer": "AO",
       "Uniforms": {
         "Depth": "Depth",
@@ -18946,12 +18992,50 @@
       "ClearDepth": false
     },
     {
+      "Name": "SunScattering",
+      "Draw": "QUAD",
+      "Material": "/materials/weather/sunScattering.mat",
+      "FrameBuffer": "SunScattering",
+      "Uniforms": {
+        "Depth": "Depth",
+        "DirectionalShadow": "DirectionalShadow",
+        "engine_AtmosphereTransmittance": "AtmosphereTransmittance",
+        "engine_AtmosphereSkyView": "AtmosphereSkyView",
+        "engine_AtmosphereAerial": "AtmosphereAerial"
+      },
+      "ClearColor": true,
+      "ClearDepth": false,
+      "ClearValue": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0,
+        "W": 1
+      }
+    },
+    {
+      "Name": "SunScatteringCompose",
+      "Draw": "QUAD",
+      "Material": "/materials/render/portable/volumetricCompose.mat",
+      "FrameBuffer": "SunlitScene",
+      "Uniforms": {
+        "Scene": "CloudScene",
+        "Volume": "SunScattering",
+        "Depth": "Depth",
+        "LowDepth": "Depth"
+      },
+      "ClearColor": true,
+      "ClearDepth": false,
+      "Bypass": {
+        "SunlitScene": "CloudScene"
+      }
+    },
+    {
       "Name": "volumetricLight",
       "Draw": "QUAD",
       "Material": "/materials/render/portable/volumetricLight.mat",
       "FrameBuffer": "Optional_volumetricLight",
       "Uniforms": {
-        "Scene": "CloudScene",
+        "Scene": "SunlitScene",
         "Depth": "Depth",
         "DirectionalShadow": "DirectionalShadow",
         "SpotShadow": "SpotShadow",
@@ -18961,7 +19045,7 @@
       "ClearDepth": false,
       "Enabled": false,
       "Bypass": {
-        "Optional_volumetricLight": "CloudScene"
+        "Optional_volumetricLight": "SunlitScene"
       }
     },
     {
@@ -19015,7 +19099,7 @@
     {
       "Name": "TAA",
       "Draw": "QUAD",
-      "Material": "/materials/weather/taa.mat",
+      "Material": "/materials/weather/foliageTaa.mat",
       "FrameBuffer": "History",
       "Uniforms": {
         "Current": "Optional_fog",

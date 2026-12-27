@@ -7,14 +7,18 @@
     "AlphaMode": "Opaque",
     "Layers": [
       {
-        "AlbedoMap": "/textures/meadow/soil.texture",
+        "AlbedoMap": "/textures/meadow/terrain/leafy_grass_diff.texture",
         "Color": {
-          "X": 0.53,
-          "Y": 0.72,
-          "Z": 0.38,
+          "X": 0.63,
+          "Y": 0.89,
+          "Z": 0.58,
           "W": 1
         },
-        "Roughness": 0.94
+        "Roughness": 1,
+        "NormalMap": "/textures/meadow/terrain/leafy_grass_nor_gl.texture",
+        "OrmMap": "/textures/meadow/terrain/leafy_grass_arm.texture",
+        "HeightMap": "/textures/meadow/terrain/leafy_grass_disp.texture",
+        "NormalStrength": 1.02
       }
     ]
   },

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "frame_debugger",
+  "title": "Frame Debugger",
+  "initiallyOpen": false,
+  "initialSize": [1000, 650],
+  "controller": { "backend": "native", "name": "render_diagnostics" },
+  "children": [
+    { "type": "button", "id": "capture", "label": "Capture next frame", "onClick": { "command": "frame.capture" }, "enabled": { "bind": "frame.canCapture" } },
+    { "type": "text", "id": "status", "value": { "bind": "frame.status" } },
+    {
+      "type": "split", "id": "workspace", "direction": "horizontal", "ratio": 0.50,
+      "children": [
+        { "type": "custom", "id": "events", "widget": "frame.events" },
+        { "type": "custom", "id": "details", "widget": "frame.details" }
+      ]
+    }
+  ]
+}

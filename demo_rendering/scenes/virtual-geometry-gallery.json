@@ -245,7 +245,7 @@
         {
           "VirtualMeshRendererType": "VirtualMeshRenderer",
           "Path": "/models/geometry-gallery/engraved-ring.vmesh",
-          "VisibilityBuffers": false,
+          "VisibilityBuffers": true,
           "Materials": [
             "/materials/rendering-demos/bronze.mat",
             "/materials/rendering-demos/bronze.mat"
@@ -279,7 +279,8 @@
         {
           "VirtualMeshRendererType": "VirtualMeshRenderer",
           "Path": "/models/geometry-gallery/engraved-ring.vmesh",
-          "VisibilityBuffers": false,
+          "StreamPages": true,
+          "VisibilityBuffers": true,
           "Materials": [
             "/materials/rendering-demos/jade.mat",
             "/materials/rendering-demos/jade.mat"
@@ -313,7 +314,8 @@
         {
           "VirtualMeshRendererType": "VirtualMeshRenderer",
           "Path": "/models/geometry-gallery/engraved-ring.vmesh",
-          "VisibilityBuffers": false,
+          "StreamPages": true,
+          "VisibilityBuffers": true,
           "Materials": [
             "/materials/rendering-demos/violet.mat",
             "/materials/rendering-demos/violet.mat"

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../assets/engine/ui/view.schema.json",
+  "version": 1,
+  "id": "build_manager",
+  "title": "Build Manager",
+  "initiallyOpen": false,
+  "initialSize": [880, 620],
+  "controller": { "backend": "native", "name": "build_manager" },
+  "children": [
+    {
+      "type": "column",
+      "id": "target",
+      "enabled": { "bind": "build.idle" },
+      "children": [
+        {
+          "type": "combo", "id": "configuration", "label": "Configuration",
+          "items": ["Debug", "Release"], "value": { "bind": "build.configuration" }
+        },
+        {
+          "type": "combo", "id": "platform", "label": "Platform",
+          "items": ["Windows", "Linux", "macOS", "Web", "Android", "iOS", "Quest"], "value": { "bind": "build.platform" }
+        },
+        { "type": "custom", "id": "backends", "widget": "build.backends" }
+      ]
+    },
+    {
+      "type": "row",
+      "id": "actions",
+      "enabled": { "bind": "build.canStart" },
+      "children": [
+        { "type": "button", "id": "validate", "label": "Validate", "onClick": { "command": "build.validate" } },
+        { "type": "button", "id": "cook", "label": "Cook", "onClick": { "command": "build.cook" } },
+        { "type": "button", "id": "build", "label": "Build", "onClick": { "command": "build.build" } },
+        { "type": "button", "id": "build-run", "label": "Build & Run", "onClick": { "command": "build.run" }, "enabled": { "bind": "build.canRun" } }
+      ]
+    },
+    { "type": "separator", "id": "import-separator" },
+    { "type": "custom", "id": "import", "widget": "build.import" },
+    { "type": "separator", "id": "report-separator" },
+    { "type": "custom", "id": "report", "widget": "build.report" }
+  ]
+}

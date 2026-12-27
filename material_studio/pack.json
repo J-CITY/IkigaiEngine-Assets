@@ -1,0 +1,5 @@
+{
+  "id": "material_studio",
+  "platforms": ["windows", "linux", "macos"],
+  "requires": ["material_optics", "decals", "post", "surface"]
+}

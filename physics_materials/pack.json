@@ -1,0 +1,7 @@
+{
+  "id": "physics_materials",
+  "platforms": [
+    "*"
+  ],
+  "requires": []
+}

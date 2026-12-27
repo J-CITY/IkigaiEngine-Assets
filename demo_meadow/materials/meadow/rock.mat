@@ -1,0 +1,25 @@
+{
+  "ShaderPath": "/shaders/render/portable/vegetation.shader",
+  "IsDeferred": true,
+  "BackfaceCulling": true,
+  "PbrLayers": {
+    "Version": 1,
+    "AlphaMode": "Opaque",
+    "Layers": [
+      {
+        "AlbedoMap": "/textures/meadow/rock-2.texture",
+        "NormalMap": "/textures/meadow/rock-0.texture",
+        "NormalStrength": 0.8,
+        "Roughness": 0.72,
+        "Color": {
+          "X": 0.8,
+          "Y": 0.72,
+          "Z": 0.64,
+          "W": 1
+        },
+        "OrmMap": "/textures/meadow/rock-1.texture"
+      }
+    ]
+  },
+  "Uniforms": {}
+}

@@ -1,0 +1,5 @@
+{
+  "id": "material_optics",
+  "platforms": ["windows", "linux", "macos"],
+  "requires": ["post"]
+}

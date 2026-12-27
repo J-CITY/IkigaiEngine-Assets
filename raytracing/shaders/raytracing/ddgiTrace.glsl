@@ -15,6 +15,7 @@ layout(set=3,binding=1) uniform sampler2D PreviousIrradiance;
 layout(set=3,binding=2) uniform sampler2D PreviousDistance;
 struct Light {vec3 pos;float cutoff;vec3 forward;float outerCutoff;vec3 color;float constant;int type;float linear;float quadratic;float intensity;float radius;int shadows;float nearPlane,farPlane;};
 layout(std430,set=0,binding=3) readonly buffer Lights {Light lights[];} engine_Lights;
+#include "../render/lib/rectEmitter.glsl"
 layout(push_constant) uniform Grid {vec4 OriginSpacing;ivec4 CountsRays;vec4 Options;} grid;
 void main() {
     ivec2 coord=ivec2(gl_LaunchIDEXT.xy);
@@ -44,9 +45,13 @@ void main() {
         vec3 p=hit.P,n=hit.N,albedo=hit.Albedo;distance=hit.T;
         color+=hit.Emissive;
         for(int i=0;i<engine_Lights.lights.length();++i) {
-            Light light=engine_Lights.lights[i];if(light.type<0||light.type>2||light.intensity<=0)continue;
-            vec3 delta=light.pos-p;float d=max(length(delta),.001);vec3 l=light.type==1?normalize(-light.forward):delta/d;
+            Light light=engine_Lights.lights[i];
+            bool rect = light.type == RECT_LIGHT;
+            if(light.type<0||(!rect&&light.type>2)||light.intensity<=0)continue;
+            vec3 delta=(rect?rectSample(light,vec2(randomFloat(),randomFloat())):light.pos)-p;
+            float d=max(length(delta),.001);vec3 l=light.type==1?normalize(-light.forward):delta/d;
             float attenuation=light.type==1?1:1/max(light.constant+light.linear*d+light.quadratic*d*d,.001);
+            if(rect) attenuation=rectSampleWeight(light,p,l,d);
             if(light.type==2){float outer=cos(radians(light.outerCutoff)),inner=cos(radians(light.cutoff));attenuation*=clamp((dot(-l,normalize(light.forward))-outer)/max(inner-outer,.0001),0,1);}
             visibility=1;
             if(light.shadows!=0){visibility=0;traceRayEXT(SceneAS,gl_RayFlagsTerminateOnFirstHitEXT|gl_RayFlagsSkipClosestHitShaderEXT,255,0,0,1,p+n*grid.Options.z,.001,l,light.type==1?grid.Options.y:max(d-.002,.002),1);}

@@ -9,9 +9,19 @@ struct Light {vec3 pos;float cutoff;vec3 forward;float outerCutoff;vec3 color;fl
 #define RT_LIGHTS_INSTANCE engine_Lights
 #endif
 layout(std430,set=0,binding=RT_LIGHTS_BINDING) readonly buffer Lights {Light lights[];} RT_LIGHTS_INSTANCE;
+#include "../render/lib/rectEmitter.glsl"
 float rtLightVisibility(vec3 p,vec3 n,vec3 l,float distance);
+bool rtDirectLightEnabled(Light light) {
+    return light.intensity > 0.0 && ((light.type >= 0 && light.type <= 2) || light.type == RECT_LIGHT);
+}
 float rtLightAttenuation(Light light,vec3 p,out vec3 l,out float d) {
     vec3 delta=light.pos-p;d=max(length(delta),.001);l=light.type==1?normalize(-light.forward):delta/d;
+    // Secondary surface caches share one visibility ray per light. Use a
+    // bounded center estimate there to prevent near-field energy spikes.
+    if (light.type == RECT_LIGHT) {
+        float weight = rectSampleWeight(light, p, l, d);
+        return weight / (1.0 + weight / 3.14159265);
+    }
     float attenuation=light.type==1?1:1/max(light.constant+light.linear*d+light.quadratic*d*d,.001);
     if(light.type==2){float outer=cos(radians(light.outerCutoff)),inner=cos(radians(light.cutoff));attenuation*=clamp((dot(-l,normalize(light.forward))-outer)/max(inner-outer,.0001),0,1);}
     return attenuation;
@@ -19,7 +29,7 @@ float rtLightAttenuation(Light light,vec3 p,out vec3 l,out float d) {
 vec3 rtAccumulateDiffuseLight(vec3 result,vec3 p,vec3 n,vec3 albedo,out uint visibleShadowLights) {
     visibleShadowLights=0u;
     for(int i=0;i<RT_LIGHTS_INSTANCE.lights.length();++i) {
-        Light light=RT_LIGHTS_INSTANCE.lights[i];if(light.type<0||light.type>2||light.intensity<=0)continue;
+        Light light=RT_LIGHTS_INSTANCE.lights[i];if(!rtDirectLightEnabled(light))continue;
         vec3 l;float d,attenuation=rtLightAttenuation(light,p,l,d);
         float nl=max(dot(n,l),0);if(nl<=0||attenuation<=0)continue;
         float shadow=light.shadows!=0?rtLightVisibility(p,n,l,light.type==1?10000:d-.002):1;
@@ -43,7 +53,7 @@ vec3 rtDirectBrdf(vec3 n,vec3 v,vec3 l,float nl,float nv,vec3 a,vec3 f0,float ro
 vec3 rtAccumulateDirectLight(vec3 result,vec3 p,vec3 n,vec3 v,vec3 a,float rough,float metal) {
     vec3 f0=mix(vec3(.04),a,metal);
     for(int i=0;i<RT_LIGHTS_INSTANCE.lights.length();++i) {
-        Light light=RT_LIGHTS_INSTANCE.lights[i];if(light.type<0||light.type>2||light.intensity<=0)continue;
+        Light light=RT_LIGHTS_INSTANCE.lights[i];if(!rtDirectLightEnabled(light))continue;
         vec3 l;float d,attenuation=rtLightAttenuation(light,p,l,d);
         float nl=max(dot(n,l),0),nv=max(dot(n,v),.0001);if(nl<=0||attenuation<=0)continue;
         float shadow=light.shadows!=0?rtLightVisibility(p,n,l,light.type==1?10000:d-.002):1;

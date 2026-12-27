@@ -1,20 +1,18 @@
 {
-  "ShaderPath": "/shaders/render/portable/vegetation.shader",
+  "ShaderPath": "/shaders/meadow/grass.shader",
+  "UseSurfaceGeometryShader": true,
   "IsDeferred": true,
   "BackfaceCulling": false,
-  "PbrLayers": {
-    "Version": 1,
-    "AlphaMode": "Masked",
-    "AlphaCutoff": 0.32,
-    "Layers": [
-      {
-        "AlbedoMap": "/textures/meadow/grass-dry-blades.png",
-        "Roughness": 0.88
-      }
-    ]
-  },
   "Uniforms": {
-    "data_UBOu_Transmission": 0.14
+    "data_UBOu_Transmission": 0.38,
+    "data_UBOu_Albedo": {
+      "X": 0.225,
+      "Y": 0.2,
+      "Z": 0.085,
+      "W": 1
+    },
+    "data_UBOu_Metallic": 0.0,
+    "data_UBOu_Roughness": 0.88
   },
   "Deformation": {
     "Mode": "Grass",

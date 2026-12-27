@@ -57,8 +57,8 @@ struct Vertex {
     vec2 UV;
     mat3 TBN;
 };
-Vertex loadVertex(uint index, mat3 normalMatrix) {
-    uint first = index * 7u;
+Vertex loadVertex(uint vertexBase, uint index, mat3 normalMatrix) {
+    uint first = vertexBase + index * 7u;
     vec3 p = vec3(uintBitsToFloat(engine_VgResolveVertices.Words[first]),
         uintBitsToFloat(engine_VgResolveVertices.Words[first + 1u]), uintBitsToFloat(engine_VgResolveVertices.Words[first + 2u]));
     vec3 n = decodeNormal(engine_VgResolveVertices.Words[first + 3u]);
@@ -83,13 +83,14 @@ void main() {
     uvec4 draw = engine_VgDraws.Items[id.x];
     VgCluster cluster = engine_VgResolveClusters.Items[draw.y];
     if (uint(id.y) >= cluster.IndexCount / 3u) discard;
-    uint index = cluster.IndexOffset + uint(id.y) * 3u;
+    // draw.zw are word bases in a leased page, zero for resident assets.
+    uint index = draw.w + cluster.IndexOffset + uint(id.y) * 3u;
     VgInstance instance = engine_VgInstances.Items[draw.x];
     Vertex vertices[3];
     vec4 world[3], clip[3], previousClip[3];
     vec2 pixel[3];
     for (uint i = 0; i < 3u; ++i) {
-        vertices[i] = loadVertex(engine_VgResolveIndices.Items[index + i], mat3(instance.Normal));
+        vertices[i] = loadVertex(draw.z, engine_VgResolveIndices.Items[index + i], mat3(instance.Normal));
         vec4 local = vec4(vertices[i].Position, 1.0);
         world[i] = instance.World * local;
         clip[i] = engine_UBO.Projection * engine_UBO.View * world[i];

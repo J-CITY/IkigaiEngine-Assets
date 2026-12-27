@@ -1,0 +1,140 @@
+{
+  "RenderPipeline": "/renderPipeline/vector-sdf.json",
+  "Objects": [
+    {"Name":"Camera","Id":1,"IsActive":true, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":180,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"CameraComponentType":"class IKIGAI::ECS::CameraComponent","Mode":"PERSPECTIVE","Fov":60,"Near":0.1,"Far":100,"Size":5,"GeometryCulling":false,"GeometryBVHCulling":false,"LightCulling":false}
+    ]},
+    {"Name":"World panel","Id":2,"IsActive":true,"ParentId":0, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-0.406,"Y":0.474,"Z":-2},"LocalRotation":{"X":0,"Y":16,"Z":0},"LocalScale":{"X":0.00343,"Y":0.00343,"Z":0.00343}},
+      {"VectorCanvasComponentType":"class IKIGAI::ECS::VectorCanvasComponent","WorldSpace":true,"DepthTest":true},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"RoundedRectangle","Width":440,"Height":264,"Radius":30},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":440,"Y":264},"Color":{"X":0.06,"Y":0.096,"Z":0.16,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Band","Id":3,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":440,"Y":7},"Color":{"X":0.33,"Y":0.94,"Z":0.78,"W":1},"Order":2,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Channel","Id":4,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":32,"Y":-34,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"WORLD SPACE    /    01","Size":17,"Color":{"X":0.33,"Y":0.94,"Z":0.78,"W":1},"Order":6}
+    ]},
+    {"Name":"Title","Id":5,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":30,"Y":-72,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Панель в 3D","Size":38,"Color":{"X":0.91,"Y":0.96,"Z":1,"W":1},"Order":6}
+    ]},
+    {"Name":"Hint","Id":6,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":32,"Y":-129,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Нажмите на переключатель","Size":20,"Color":{"X":0.63,"Y":0.73,"Z":0.87,"W":1},"Order":6}
+    ]},
+    {"Name":"Toggle","Id":7,"IsActive":true,"ParentId":2, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":30,"Y":-178,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"RoundedRectangle","Width":380,"Height":58,"Radius":22},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":380,"Y":58},"Color":{"X":0.12,"Y":0.19,"Z":0.29,"W":1},"Order":3,"Radii":{"X":0,"Y":0}},
+      {"InteractionComponentType":"class IKIGAI::ECS::InteractionComponent","Width":380,"Height":58,"Focusable":true},
+      {"CheckboxComponentType":"class IKIGAI::ECS::CheckboxComponent","Mark":"Mark","Checked":false}
+    ]},
+    {"Name":"Option","Id":8,"IsActive":true,"ParentId":7, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":23,"Y":-14,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"Подсветка","Size":22,"Color":{"X":0.91,"Y":0.96,"Z":1,"W":1},"Order":6}
+    ]},
+    {"Name":"Slot","Id":9,"IsActive":true,"ParentId":7, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":322,"Y":-12,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":1,"Size":{"X":34,"Y":34},"Color":{"X":0.06,"Y":0.096,"Z":0.16,"W":1},"Order":4,"Radii":{"X":10,"Y":10}}
+    ]},
+    {"Name":"Mark","Id":10,"IsActive":true,"ParentId":7, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":327,"Y":-17,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Alpha","Width":24,"Height":24,"AlphaTexture":"/textures/Debug/Editor/cube-white.png","HitThreshold":0.2},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":24,"Y":24},"Color":{"X":0.33,"Y":0.94,"Z":0.78,"W":1},"Order":5,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Screen","Id":20,"IsActive":true,"ParentId":0, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":42,"Y":94,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorCanvasComponentType":"class IKIGAI::ECS::VectorCanvasComponent","WorldSpace":false}
+    ]},
+    {"Name":"Screen heading","Id":21,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"SdfTextComponentType":"class IKIGAI::ECS::SdfTextComponent","Text":"МАСКИ    /    2D","Size":18,"Color":{"X":0.63,"Y":0.73,"Z":0.87,"W":1},"Order":6}
+    ]},
+    {"Name":"Circle","Id":30,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":52,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Circle","Width":112,"Height":112},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":112},"Color":{"X":0.12,"Y":0.19,"Z":0.29,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Horizon","Id":31,"IsActive":true,"ParentId":30, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-8,"Y":45,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":132,"Y":80},"Color":{"X":0.18,"Y":0.43,"Z":0.88,"W":1},"Order":2,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Moon","Id":32,"IsActive":true,"ParentId":30, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":55,"Y":10,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Ellipse","Width":45,"Height":45},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":45,"Y":45},"Color":{"X":0.91,"Y":0.96,"Z":1,"W":1},"Order":3,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Ridge","Id":33,"IsActive":true,"ParentId":30, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M -10 100 L 33 56 L 68 89 L 94 72 L 130 110 L 130 120 L -10 120 Z","Color":{"X":0.06,"Y":0.096,"Z":0.16,"W":1},"Order":4,"Filled":true}
+    ]},
+    {"Name":"Rounded","Id":40,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":204,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"RoundedRectangle","Width":112,"Height":112,"Radius":21},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":112},"Color":{"X":0.12,"Y":0.19,"Z":0.29,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Horizon","Id":41,"IsActive":true,"ParentId":40, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-8,"Y":45,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":132,"Y":80},"Color":{"X":0.33,"Y":0.94,"Z":0.78,"W":1},"Order":2,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Moon","Id":42,"IsActive":true,"ParentId":40, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":55,"Y":10,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Ellipse","Width":45,"Height":45},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":45,"Y":45},"Color":{"X":0.91,"Y":0.96,"Z":1,"W":1},"Order":3,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Ridge","Id":43,"IsActive":true,"ParentId":40, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M -10 100 L 33 56 L 68 89 L 94 72 L 130 110 L 130 120 L -10 120 Z","Color":{"X":0.06,"Y":0.096,"Z":0.16,"W":1},"Order":4,"Filled":true}
+    ]},
+    {"Name":"Hexagon","Id":50,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":356,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Polygon","Width":112,"Height":112,"Points":[{"X":0.5,"Y":0},{"X":1,"Y":0.24},{"X":1,"Y":0.76},{"X":0.5,"Y":1},{"X":0,"Y":0.76},{"X":0,"Y":0.24}]},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":112},"Color":{"X":0.12,"Y":0.19,"Z":0.29,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Horizon","Id":51,"IsActive":true,"ParentId":50, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":-8,"Y":45,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":132,"Y":80},"Color":{"X":1,"Y":0.73,"Z":0.36,"W":1},"Order":2,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Moon","Id":52,"IsActive":true,"ParentId":50, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":55,"Y":10,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Ellipse","Width":45,"Height":45},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":45,"Y":45},"Color":{"X":0.91,"Y":0.96,"Z":1,"W":1},"Order":3,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Ridge","Id":53,"IsActive":true,"ParentId":50, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":0,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":5,"Points":"M -10 100 L 33 56 L 68 89 L 94 72 L 130 110 L 130 120 L -10 120 Z","Color":{"X":0.06,"Y":0.096,"Z":0.16,"W":1},"Order":4,"Filled":true}
+    ]},
+    {"Name":"Star","Id":60,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":135,"Y":52,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Polygon","Width":112,"Height":112,"Points":[{"X":0.5,"Y":0},{"X":0.65,"Y":0.32},{"X":1,"Y":0.38},{"X":0.75,"Y":0.62},{"X":0.81,"Y":1},{"X":0.5,"Y":0.82},{"X":0.19,"Y":1},{"X":0.25,"Y":0.62},{"X":0,"Y":0.38},{"X":0.35,"Y":0.32}]},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":112},"Color":{"X":0.33,"Y":0.94,"Z":0.78,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Star band","Id":61,"IsActive":true,"ParentId":60, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":60,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":52},"Color":{"X":0.18,"Y":0.43,"Z":0.88,"W":1},"Order":3,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Alpha cube","Id":62,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":135,"Y":204,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Alpha","Width":112,"Height":112,"AlphaTexture":"/textures/Debug/Editor/cube-white.png","HitThreshold":0.2},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":112},"Color":{"X":1,"Y":0.73,"Z":0.36,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Cube band","Id":63,"IsActive":true,"ParentId":62, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":48,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":64},"Color":{"X":0.33,"Y":0.94,"Z":0.78,"W":1},"Order":3,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Ellipse","Id":64,"IsActive":true,"ParentId":20, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":135,"Y":374,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"ClipComponentType":"class IKIGAI::ECS::ClipComponent","Shape":"Ellipse","Width":112,"Height":76},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":76},"Color":{"X":0.18,"Y":0.43,"Z":0.88,"W":1},"Order":1,"Radii":{"X":0,"Y":0}}
+    ]},
+    {"Name":"Ellipse band","Id":65,"IsActive":true,"ParentId":64, "Components": [
+      {"TransformComponentType":"class IKIGAI::ECS::TransformComponent","LocalPosition":{"X":0,"Y":38,"Z":0},"LocalRotation":{"X":0,"Y":0,"Z":0},"LocalScale":{"X":1,"Y":1,"Z":1}},
+      {"VectorShapeComponentType":"class IKIGAI::ECS::VectorShapeComponent","Shape":0,"Size":{"X":112,"Y":60},"Color":{"X":0.12,"Y":0.19,"Z":0.29,"W":1},"Order":3,"Radii":{"X":0,"Y":0}}
+    ]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "ShaderPath": "/shaders/render/portable/specularAA.shader",
+  "DepthTest": false,
+  "DepthWriting": false,
+  "BackfaceCulling": false,
+  "Blendable": false,
+  "GpuInstances": 1,
+  "Uniforms": {
+    "data_UBOVarianceScale": 0.14,
+    "data_UBOMaxVariance": 0.012
+  }
+}

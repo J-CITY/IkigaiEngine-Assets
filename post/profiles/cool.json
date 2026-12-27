@@ -1,0 +1,11 @@
+{
+  "Lut": "/textures/grading/cool.cube",
+  "Saturation": 0.8,
+  "Vignette": 0.32,
+  "Compensation": -0.25,
+  "VignetteColor": {
+    "X": 0.01,
+    "Y": 0.02,
+    "Z": 0.05
+  }
+}
