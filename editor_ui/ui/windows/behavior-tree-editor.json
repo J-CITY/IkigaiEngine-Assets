@@ -1,6 +1,7 @@
 {
   "$schema": "../../../../assets/engine/ui/view.schema.json",
   "version": 1,
+  "scope": "editor",
   "id": "behavior_tree_editor",
   "title": "Behavior Tree Editor",
   "initiallyOpen": false,

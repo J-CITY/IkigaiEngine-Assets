@@ -1,6 +1,7 @@
 {
   "$schema": "../../../../assets/engine/ui/view.schema.json",
   "version": 1,
+  "scope": "editor",
   "id": "render_pipeline_editor",
   "title": "Render Graph Editor",
   "initiallyOpen": false,

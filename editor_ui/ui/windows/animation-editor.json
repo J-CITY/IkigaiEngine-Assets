@@ -1,6 +1,7 @@
 {
   "$schema": "../../../../assets/engine/ui/view.schema.json",
   "version": 1,
+  "scope": "editor",
   "id": "animation_editor",
   "title": "Animation Editor",
   "initiallyOpen": true,
